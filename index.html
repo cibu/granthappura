@@ -3300,7 +3300,7 @@ html[data-theme="dark"] .modal-abstract {
   font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: var(--ink);
-  min-width: 40px;
+  min-width: 48px;
   text-align: center;
 }
 
@@ -4024,6 +4024,746 @@ html[data-theme="dark"] .blog-card {
   }
 }
 
+/* Suggest a Correction Dialog */
+.correction-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  background: rgba(14, 21, 34, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.correction-card {
+  width: min(540px, 100%);
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg, 0 22px 54px rgba(14, 21, 34, 0.28));
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.correction-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.correction-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.correction-item-name {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--soft);
+  line-height: 1.35;
+}
+
+.correction-close-btn {
+  flex: 0 0 auto;
+}
+
+.correction-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--soft);
+  background: color-mix(in srgb, var(--tint) 65%, var(--paper));
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px 11px;
+}
+
+.correction-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.correction-chip {
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.correction-chip:hover {
+  border-color: var(--teal);
+  color: var(--teal-d);
+  background: color-mix(in srgb, var(--teal) 10%, var(--white));
+}
+
+.correction-field-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: -6px;
+}
+
+.correction-char-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  font-size: 11.5px;
+  color: var(--mute);
+  min-width: 72px;
+  text-align: right;
+}
+
+.correction-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  resize: vertical;
+  min-height: 106px;
+}
+
+.correction-textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 20%, transparent);
+}
+
+.correction-api-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--soft);
+  cursor: pointer;
+  user-select: none;
+}
+
+.correction-api-preview {
+  margin: -6px 0 0;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--tint) 50%, var(--paper));
+  color: var(--soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.correction-api-preview.is-muted {
+  opacity: 0.42;
+  text-decoration: line-through;
+}
+
+.correction-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.correction-direct-link {
+  font-size: 12.5px;
+  color: var(--teal-d);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.correction-direct-link:hover {
+  text-decoration: underline;
+}
+
+.correction-foot-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.correction-submit-btn {
+  border: none;
+  cursor: pointer;
+}
+
+.correction-submit-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .correction-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .correction-foot-btns {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* Interactive Visual User Guide Modal */
+.guide-modal {
+  max-width: 980px;
+  height: min(86vh, 820px);
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-modal-bar {
+  flex: 0 0 auto;
+}
+
+.guide-kbd-hint {
+  font-size: 12px;
+  color: var(--mute);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.guide-modal kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.guide-shell {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.guide-nav {
+  border-right: 1px solid var(--line);
+  background: color-mix(in srgb, var(--tint) 42%, var(--paper));
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.guide-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--soft);
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.guide-nav-btn:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.guide-nav-btn.is-active {
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--line-strong);
+  box-shadow: 0 1px 2px rgba(27, 42, 65, 0.06);
+}
+
+.guide-nav-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--teal-d);
+  min-width: 18px;
+}
+
+.guide-body {
+  padding: 22px 26px 32px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  position: relative;
+}
+
+.guide-hero {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+
+.guide-hero-kicker {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--teal-d);
+}
+
+.guide-hero-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.guide-hero-lead {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.guide-section {
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 6px;
+}
+
+.guide-sec-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.guide-sec-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--teal) 14%, var(--white));
+  border: 1px solid color-mix(in srgb, var(--teal) 32%, var(--line));
+  color: var(--teal-d);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.guide-sec-title {
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.guide-sec-sub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.guide-diagram-card {
+  margin: 0 0 14px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tint) 30%, var(--paper));
+}
+
+.guide-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gsvg-surface {
+  fill: var(--white);
+}
+
+.gsvg-tint {
+  fill: color-mix(in srgb, var(--tint) 60%, var(--paper));
+}
+
+.gsvg-pill-teal {
+  fill: color-mix(in srgb, var(--teal) 15%, var(--white));
+  stroke: var(--teal);
+  stroke-width: 1.2;
+}
+
+.gsvg-pill-saff {
+  fill: color-mix(in srgb, var(--saff) 20%, var(--white));
+  stroke: var(--saff);
+  stroke-width: 1.2;
+}
+
+.gsvg-pill-txt {
+  fill: var(--ink);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.gsvg-mono {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+}
+
+.gsvg-body {
+  fill: var(--ink);
+  font-family: var(--font-body);
+}
+
+.gsvg-kicker {
+  fill: var(--teal-d);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.gsvg-muted {
+  fill: var(--soft);
+  font-family: var(--font-body);
+}
+
+.guide-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.guide-card {
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.guide-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.guide-card-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.guide-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.guide-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.guide-try-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--line-strong));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--teal) 7%, var(--paper));
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.3;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.guide-try-pill:hover {
+  border-color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 16%, var(--white));
+  color: var(--teal-d);
+}
+
+.guide-pill-go {
+  color: var(--teal-d);
+  font-size: 11px;
+}
+
+.guide-tristate-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.guide-tristate-step {
+  flex: 1 1 0;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--soft);
+}
+
+.guide-tristate-step strong {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.guide-tristate-step.is-inc {
+  border-color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 9%, var(--white));
+}
+
+.guide-tristate-step.is-exc {
+  border-color: #c94c4c;
+  background: color-mix(in srgb, #c94c4c 8%, var(--white));
+}
+
+.guide-tristate-step.is-exc strong {
+  text-decoration: line-through;
+  color: #b43636;
+}
+
+.guide-tristate-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--mute);
+}
+
+.guide-tristate-arrow {
+  align-self: center;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.guide-lens-row {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.guide-tag {
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.guide-mock-series {
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  margin-bottom: 12px;
+}
+
+.guide-mock-series-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 9px;
+}
+
+.guide-mock-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--saff) 20%, var(--white));
+  color: var(--ink);
+}
+
+.guide-mock-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.guide-mock-strip span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+.guide-mock-strip .gms-hit {
+  background: color-mix(in srgb, var(--teal) 16%, var(--white));
+  border: 1px solid var(--teal);
+  color: var(--teal-d);
+  font-weight: 600;
+}
+
+.guide-mock-strip .gms-gap {
+  background: var(--paper);
+  border: 1px dashed var(--line-strong);
+  color: var(--mute);
+}
+
+.guide-mock-cap {
+  margin: 0;
+  font-size: 12px;
+  color: var(--soft);
+}
+
+.guide-demo-bar {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--line));
+  background: color-mix(in srgb, var(--teal) 7%, var(--paper));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.guide-demo-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.guide-demo-btn {
+  border: none;
+  cursor: pointer;
+}
+
+.guide-kbd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.guide-kbd-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--white);
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.guide-offline-note {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--saff) 11%, var(--paper));
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .guide-modal {
+    height: 92vh;
+  }
+  .guide-kbd-hint {
+    display: none;
+  }
+  .guide-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .guide-nav {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .guide-nav-btn {
+    width: auto;
+    white-space: nowrap;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .guide-body {
+    padding: 16px 15px 24px;
+  }
+  .guide-grid-2,
+  .guide-kbd-grid {
+    grid-template-columns: 1fr;
+  }
+  .guide-tristate-row {
+    flex-direction: column;
+  }
+  .guide-tristate-arrow {
+    display: none;
+  }
+}
+
 </style>
   <script>
     try {
@@ -4049,6 +4789,18 @@ html[data-theme="dark"] .blog-card {
         </div>
 
         <div class="header-actions">
+          <button
+            type="button"
+            id="btn-guide"
+            class="btn-secondary btn-compact"
+            title="Open interactive user guide (?)"
+          >
+            <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3.5 4.5h4.8a2.2 2.2 0 0 1 1.7.8 2.2 2.2 0 0 1 1.7-.8h4.8v11h-4.8a1.8 1.8 0 0 0-1.7.9 1.8 1.8 0 0 0-1.7-.9H3.5v-11Zm6.5.8v11.1" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span class="btn-label">Guide</span>
+          </button>
+
           <button
             type="button"
             id="btn-share"
@@ -4266,6 +5018,15 @@ html[data-theme="dark"] .blog-card {
         <span aria-hidden="true">·</span>
         <button
           type="button"
+          id="btn-footer-guide"
+          class="footer-action-link"
+          title="Open interactive user guide (?)"
+        >
+          User guide
+        </button>
+        <span aria-hidden="true">·</span>
+        <button
+          type="button"
           id="btn-download-app"
           class="footer-action-link"
           title="Download this entire archive app as one self-contained HTML file"
@@ -4294,6 +5055,21 @@ html[data-theme="dark"] .blog-card {
       <div class="modal-scroll">
         <div class="modal-layout" id="modal-content"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- Interactive Editorial User Guide Modal -->
+  <div id="guide-modal-backdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="guide-modal-heading">
+    <div class="item-modal guide-modal">
+      <div class="panel-stripe stripe-saff" aria-hidden="true"></div>
+      <div class="modal-bar guide-modal-bar">
+        <span class="modal-eyebrow" id="guide-modal-heading">User Guide · ഗ്രന്ഥപ്പുര</span>
+        <div class="modal-bar-right">
+          <span class="guide-kbd-hint">Press <kbd>?</kbd> anytime</span>
+          <button type="button" id="guide-close" class="modal-close" aria-label="Close user guide">×</button>
+        </div>
+      </div>
+      <div class="guide-shell" id="guide-shell"></div>
     </div>
   </div>
 
@@ -4693,15 +5469,20 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (plTokens[i].includes(qlt)) return true;
       }
     }
-    // Compound query matching spaced words (e.g. "പത്മനാഭമേനോൻ" vs "Padmanabha Menon")
+    // Compound query matching spaced words (e.g. "പത്മനാഭമേനോൻ" vs "Padmanabha Menon"),
+    // requiring the query to actually span past word 1 into word 2.
     if (qt.length >= 7) {
       for (let i = 0; i + 1 < pkTokens.length; i++) {
-        const pair = pkTokens[i] + pkTokens[i + 1];
-        if (pair.startsWith(qt)) return true;
+        if (pkTokens[i].length < qt.length && (pkTokens[i] + pkTokens[i + 1]).startsWith(qt)) {
+          return true;
+        }
       }
-      for (let i = 0; i + 1 < plTokens.length; i++) {
-        const pair = plTokens[i] + plTokens[i + 1];
-        if (pair.startsWith(qlt)) return true;
+      if (qlt.length >= 5) {
+        for (let i = 0; i + 1 < plTokens.length; i++) {
+          if (plTokens[i].length < qlt.length && (plTokens[i] + plTokens[i + 1]).startsWith(qlt)) {
+            return true;
+          }
+        }
       }
     }
     return false;
@@ -4805,8 +5586,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     }
 
-    // Compound single-word query matching two adjacent spaced tokens
-    // (e.g. "പത്മനാഭമേനോൻ" matching "Padmanabha" + "Menon")
+    // Compound single-word query matching two directly adjacent spaced tokens
+    // (e.g. "പത്മനാഭമേനോൻ" matching "Padmanabha" + "Menon"). Require the query
+    // to genuinely span past word 1 into word 2 so an already-complete single-word
+    // match (e.g. "manorama" -> "മനോരമ") never spills onto the following word.
     if (compoundPks.length > 0) {
       const wordIdxs = [];
       for (let i = 0; i < cores.length; i++) {
@@ -4815,6 +5598,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       for (let w = 0; w + 1 < wordIdxs.length; w++) {
         const i1 = wordIdxs[w];
         const i2 = wordIdxs[w + 1];
+        if (i2 !== i1 + 2) continue;
         const pk1 = cores[i1].prof.pkTokens[0] || '';
         const pk2 = cores[i2].prof.pkTokens[0] || '';
         const pl1 = cores[i1].prof.plTokens[0] || '';
@@ -4823,7 +5607,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const pairPk = pk1 + pk2;
         const pairPl = pl1 + pl2;
         for (let c = 0; c < compoundPks.length; c++) {
-          if (pairPk.startsWith(compoundPks[c].pk) || pairPl.startsWith(compoundPks[c].pl)) {
+          const cpk = compoundPks[c].pk;
+          const cpl = compoundPks[c].pl;
+          const spansPk = pk1.length < cpk.length && pairPk.startsWith(cpk);
+          const spansPl = cpl.length >= 5 && pl1.length < cpl.length && pairPl.startsWith(cpl);
+          if (spansPk || spansPl) {
             matches[i1] = true;
             matches[i2] = true;
             break;
@@ -5875,6 +6663,375 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     return { vx: clampNormCoord(m[1]), vy: clampNormCoord(m[2]) };
   }
 
+  // Ultra-compact bit-packed document permalink codec (?p=<base64url>):
+  // Packs itemId, page, mode, fullscreen, zoom, viewport center, and all
+  // annotations (with 7-bit ASCII and 8-bit Malayalam+ASCII text codecs)
+  // directly into RFC 3986 unreserved base64url characters (zero percent-encoding).
+  const B64U = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  const B64U_INV = new Int8Array(128).fill(-1);
+  for (let i = 0; i < B64U.length; i++) B64U_INV[B64U.charCodeAt(i)] = i;
+  const ANNOT_TYPE_LIST = ['b', 'u', 'a', 't'];
+  const ANNOT_COLOR_LIST = ['r', 's', 't', 'k'];
+
+  function createBitWriter() {
+    const bits = [];
+    return {
+      write(val, nBits) {
+        const v = val >>> 0;
+        for (let i = nBits - 1; i >= 0; i--) {
+          bits.push((v >>> i) & 1);
+        }
+      },
+      toBase64Url() {
+        let out = '';
+        for (let i = 0; i < bits.length; i += 6) {
+          let chunk = 0;
+          for (let j = 0; j < 6; j++) {
+            chunk = (chunk << 1) | (i + j < bits.length ? bits[i + j] : 0);
+          }
+          out += B64U[chunk];
+        }
+        return out;
+      },
+    };
+  }
+
+  function createBitReader(token) {
+    if (!token || typeof token !== 'string' || token.length < 2 || token.length > 4000) return null;
+    const bits = new Uint8Array(token.length * 6);
+    for (let i = 0; i < token.length; i++) {
+      const code = token.charCodeAt(i);
+      const val = code < 128 ? B64U_INV[code] : -1;
+      if (val < 0) return null;
+      const base = i * 6;
+      bits[base] = (val >>> 5) & 1;
+      bits[base + 1] = (val >>> 4) & 1;
+      bits[base + 2] = (val >>> 3) & 1;
+      bits[base + 3] = (val >>> 2) & 1;
+      bits[base + 4] = (val >>> 1) & 1;
+      bits[base + 5] = val & 1;
+    }
+    let pos = 0;
+    let failed = false;
+    return {
+      read(nBits) {
+        if (failed || pos + nBits > bits.length) {
+          failed = true;
+          return 0;
+        }
+        let v = 0;
+        for (let i = 0; i < nBits; i++) v = v * 2 + bits[pos++];
+        return v;
+      },
+      isCleanEnd() {
+        if (failed) return false;
+        const rem = bits.length - pos;
+        if (rem < 0 || rem >= 6) return false;
+        for (let i = pos; i < bits.length; i++) {
+          if (bits[i] !== 0) return false;
+        }
+        return true;
+      },
+    };
+  }
+
+  function writeCompactPos(w, v) {
+    const n = Math.max(1, Math.min(66080, Math.round(Number(v) || 1)));
+    if (n <= 32) {
+      w.write(0, 1);
+      w.write(n - 1, 5);
+    } else if (n <= 544) {
+      w.write(2, 2);
+      w.write(n - 33, 9);
+    } else {
+      w.write(3, 2);
+      w.write(n - 545, 16);
+    }
+  }
+
+  function readCompactPos(r) {
+    if (r.read(1) === 0) return r.read(5) + 1;
+    if (r.read(1) === 0) return r.read(9) + 33;
+    return r.read(16) + 545;
+  }
+
+  function writeCompactItemId(w, itemId) {
+    if (itemId >= 1 && itemId <= 1024) {
+      w.write(0, 2);
+      w.write(itemId - 1, 10);
+    } else if (itemId >= 1025 && itemId <= 33792) {
+      w.write(1, 2);
+      w.write(itemId - 1025, 15);
+    } else if (itemId >= 1000000 && itemId <= 1065535) {
+      w.write(2, 2);
+      w.write(itemId - 1000000, 16);
+    } else {
+      w.write(3, 2);
+      w.write(Math.max(0, Math.min(16777215, itemId - 1)), 24);
+    }
+  }
+
+  function readCompactItemId(r) {
+    const tag = r.read(2);
+    if (tag === 0) return r.read(10) + 1;
+    if (tag === 1) return r.read(15) + 1025;
+    if (tag === 2) return r.read(16) + 1000000;
+    return r.read(24) + 1;
+  }
+
+  function encodeCompactTextSymbols(str) {
+    const clean = String(str || '').replace(/\r\n/g, '\n').trim().slice(0, MAX_ANNOT_TEXT_LEN);
+    if (!clean) return null;
+    // Try 7-bit printable ASCII + newline first (0 -> \n, 1..95 -> 0x20..0x7E)
+    const ascii = [];
+    let isAscii = true;
+    for (let i = 0; i < clean.length; i++) {
+      const c = clean.charCodeAt(i);
+      if (c === 0x0a) ascii.push(0);
+      else if (c >= 0x20 && c <= 0x7e) ascii.push(c - 0x1f);
+      else {
+        isAscii = false;
+        break;
+      }
+    }
+    if (isAscii) return { codec: 0, width: 7, vals: ascii };
+
+    // Try 8-bit Malayalam + ASCII + ZWNJ/ZWJ (3x smaller than UTF-8 for Malayalam!)
+    const ml = [];
+    let isMl = true;
+    for (let i = 0; i < clean.length; i++) {
+      const c = clean.charCodeAt(i);
+      if (c === 0x0a || (c >= 0x20 && c <= 0x7e)) ml.push(c);
+      else if (c === 0x200c) ml.push(1);
+      else if (c === 0x200d) ml.push(2);
+      else if (c >= 0x0d00 && c <= 0x0d7f) ml.push(0x80 + (c - 0x0d00));
+      else {
+        isMl = false;
+        break;
+      }
+    }
+    if (isMl) return { codec: 1, width: 8, vals: ml };
+
+    // General lossless UTF-8 fallback for all other Unicode scripts
+    const bytes = new TextEncoder().encode(clean);
+    if (!bytes.length || bytes.length > 576) return null;
+    return { codec: 2, width: 8, vals: Array.from(bytes) };
+  }
+
+  function decodeCompactTextSymbols(codec, vals) {
+    if (!vals || !vals.length) return '';
+    if (codec === 0) {
+      let s = '';
+      for (let i = 0; i < vals.length; i++) {
+        const v = vals[i];
+        if (v === 0) s += '\n';
+        else if (v >= 1 && v <= 95) s += String.fromCharCode(v + 0x1f);
+      }
+      return s.trim().slice(0, MAX_ANNOT_TEXT_LEN);
+    }
+    if (codec === 1) {
+      let s = '';
+      for (let i = 0; i < vals.length; i++) {
+        const b = vals[i];
+        if (b === 1) s += '\u200c';
+        else if (b === 2) s += '\u200d';
+        else if (b >= 0x80) s += String.fromCharCode(0x0d00 + (b - 0x80));
+        else if (b === 0x0a || (b >= 0x20 && b <= 0x7e)) s += String.fromCharCode(b);
+      }
+      return s.trim().slice(0, MAX_ANNOT_TEXT_LEN);
+    }
+    if (codec === 2) {
+      try {
+        return new TextDecoder().decode(new Uint8Array(vals)).replace(/\r\n/g, '\n').trim().slice(0, MAX_ANNOT_TEXT_LEN);
+      } catch (_) {
+        return '';
+      }
+    }
+    return '';
+  }
+
+  function encodeDocPermalink(opts) {
+    if (!opts) return '';
+    const itemId = Math.round(Number(opts.itemId) || 0);
+    if (!Number.isFinite(itemId) || itemId <= 0) return '';
+    const page = Math.max(1, Math.min(66081, Math.round(Number(opts.page) || 1)));
+    const isPdf = opts.mode === 'pdf' || opts.viewMode === 'pdf';
+    const fullscreen = Boolean(opts.fullscreen);
+    const zRaw = Number(opts.zoomPct ?? opts.zoom ?? 100);
+    const zoom = Number.isFinite(zRaw)
+      ? Math.max(50, Math.min(2000, Math.round(zRaw / 5) * 5))
+      : 100;
+    const vp =
+      opts.viewport &&
+      Number.isFinite(Number(opts.viewport.vx)) &&
+      Number.isFinite(Number(opts.viewport.vy))
+        ? { vx: clampNormCoord(opts.viewport.vx), vy: clampNormCoord(opts.viewport.vy) }
+        : null;
+
+    const cleanAnns = [];
+    const rawAnns = Array.isArray(opts.annotations) ? opts.annotations : [];
+    for (let i = 0; i < rawAnns.length && cleanAnns.length < MAX_ANNOTATIONS; i++) {
+      const a = rawAnns[i];
+      if (!a || !VALID_ANNOT_TYPES.has(a.type)) continue;
+      const apg = Math.max(1, Math.min(66080, Math.round(Number(a.page) || 1)));
+      const x1 = clampNormCoord(a.x1);
+      const y1 = clampNormCoord(a.y1);
+      const color = VALID_ANNOT_COLORS.has(a.color) ? a.color : 'r';
+      if (a.type === 't') {
+        const enc = encodeCompactTextSymbols(a.text);
+        if (!enc) continue;
+        cleanAnns.push({ page: apg, type: 't', color, x1, y1, enc });
+      } else {
+        const x2 = clampNormCoord(a.x2);
+        const y2 = clampNormCoord(a.y2);
+        if (Math.hypot(x2 - x1, y2 - y1) < 5) continue;
+        cleanAnns.push({ page: apg, type: a.type, color, x1, y1, x2, y2 });
+      }
+    }
+
+    const hasPage = page > 1;
+    const hasView = zoom !== 100 || vp !== null;
+    const hasAnns = cleanAnns.length > 0;
+
+    const w = createBitWriter();
+    w.write(hasPage ? 1 : 0, 1);
+    w.write(hasView ? 1 : 0, 1);
+    w.write(fullscreen ? 1 : 0, 1);
+    w.write(isPdf ? 1 : 0, 1);
+    w.write(hasAnns ? 1 : 0, 1);
+    writeCompactItemId(w, itemId);
+    if (hasPage) writeCompactPos(w, page - 1);
+    if (hasView) {
+      const hasZoom = zoom !== 100;
+      w.write(hasZoom ? 1 : 0, 1);
+      if (hasZoom) w.write(Math.round((zoom - 50) / 5), 9);
+      w.write(vp ? 1 : 0, 1);
+      if (vp) {
+        w.write(vp.vx, 10);
+        w.write(vp.vy, 10);
+      }
+    }
+    if (hasAnns) {
+      const cnt = cleanAnns.length;
+      if (cnt <= 8) {
+        w.write(0, 1);
+        w.write(cnt - 1, 3);
+      } else {
+        w.write(1, 1);
+        w.write(cnt - 9, 7);
+      }
+      let prevPage = page;
+      for (let i = 0; i < cnt; i++) {
+        const a = cleanAnns[i];
+        w.write(ANNOT_TYPE_LIST.indexOf(a.type), 2);
+        w.write(ANNOT_COLOR_LIST.indexOf(a.color), 2);
+        if (a.page === prevPage) {
+          w.write(1, 1);
+        } else {
+          w.write(0, 1);
+          writeCompactPos(w, a.page);
+          prevPage = a.page;
+        }
+        w.write(a.x1, 10);
+        w.write(a.y1, 10);
+        if (a.type === 't') {
+          w.write(a.enc.codec, 2);
+          const len = a.enc.vals.length;
+          if (len <= 64) {
+            w.write(0, 1);
+            w.write(len - 1, 6);
+          } else {
+            w.write(1, 1);
+            w.write(len - 65, 9);
+          }
+          for (let j = 0; j < len; j++) w.write(a.enc.vals[j], a.enc.width);
+        } else if (a.type === 'u') {
+          w.write(a.x2, 10);
+          if (a.y2 === a.y1) {
+            w.write(1, 1);
+          } else {
+            w.write(0, 1);
+            w.write(a.y2, 10);
+          }
+        } else {
+          w.write(a.x2, 10);
+          w.write(a.y2, 10);
+        }
+      }
+    }
+    return w.toBase64Url();
+  }
+
+  function decodeDocPermalink(token) {
+    const r = createBitReader(token);
+    if (!r) return null;
+    const hasPage = r.read(1) === 1;
+    const hasView = r.read(1) === 1;
+    const fullscreen = r.read(1) === 1;
+    const isPdf = r.read(1) === 1;
+    const hasAnns = r.read(1) === 1;
+    const itemId = readCompactItemId(r);
+    const page = hasPage ? readCompactPos(r) + 1 : 1;
+    let zoom = 100;
+    let viewport = null;
+    if (hasView) {
+      if (r.read(1) === 1) {
+        const zIdx = r.read(9);
+        zoom = Math.max(50, Math.min(2000, 50 + zIdx * 5));
+      }
+      if (r.read(1) === 1) {
+        viewport = { vx: clampNormCoord(r.read(10)), vy: clampNormCoord(r.read(10)) };
+      }
+    }
+    const annotations = [];
+    if (hasAnns) {
+      const cnt = r.read(1) === 0 ? r.read(3) + 1 : r.read(7) + 9;
+      if (cnt > MAX_ANNOTATIONS) return null;
+      let prevPage = page;
+      for (let i = 0; i < cnt; i++) {
+        const type = ANNOT_TYPE_LIST[r.read(2)];
+        const color = ANNOT_COLOR_LIST[r.read(2)];
+        const apg = r.read(1) === 1 ? prevPage : readCompactPos(r);
+        prevPage = apg;
+        const x1 = clampNormCoord(r.read(10));
+        const y1 = clampNormCoord(r.read(10));
+        if (type === 't') {
+          const codec = r.read(2);
+          if (codec > 2) return null;
+          const len = r.read(1) === 0 ? r.read(6) + 1 : r.read(9) + 65;
+          if (len > 576) return null;
+          const width = codec === 0 ? 7 : 8;
+          const vals = new Array(len);
+          for (let j = 0; j < len; j++) vals[j] = r.read(width);
+          const text = decodeCompactTextSymbols(codec, vals);
+          if (text) annotations.push({ page: apg, type: 't', x1, y1, color, text });
+        } else if (type === 'u') {
+          const x2 = clampNormCoord(r.read(10));
+          const y2 = r.read(1) === 1 ? y1 : clampNormCoord(r.read(10));
+          if (Math.hypot(x2 - x1, y2 - y1) >= 5) {
+            annotations.push({ page: apg, type: 'u', x1, y1, x2, y2, color });
+          }
+        } else {
+          const x2 = clampNormCoord(r.read(10));
+          const y2 = clampNormCoord(r.read(10));
+          if (Math.hypot(x2 - x1, y2 - y1) >= 5) {
+            annotations.push({ page: apg, type, x1, y1, x2, y2, color });
+          }
+        }
+      }
+    }
+    if (!r.isCleanEnd() || itemId <= 0) return null;
+    return {
+      itemId,
+      viewMode: isPdf ? 'pdf' : 'iiif',
+      page,
+      zoom,
+      viewport,
+      fullscreen,
+      annotations,
+    };
+  }
+
   return {
     MEDIA_TYPE_LABELS,
     LANGUAGE_LABELS,
@@ -5893,6 +7050,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     parseAnnotations,
     serializeViewportParam,
     parseViewportParam,
+    encodeDocPermalink,
+    decodeDocPermalink,
   };
 });
 
@@ -6036,6 +7195,23 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   const ITEM_URL_SLUG_DEFAULT = 'https://gpura.org/items/';
   const IDB_CATALOG_KEY = 'latest_v3';
   const UMBRELLA_COLLECTION_IDS = new Set(['49', '50']);
+  const DOC_ZOOM_MIN = 50;
+  const DOC_ZOOM_MAX = 2000;
+
+  function roundZoomPct(val) {
+    const step = val > 1000 ? 50 : val > 400 ? 25 : val > 200 ? 10 : 5;
+    return Math.max(DOC_ZOOM_MIN, Math.min(DOC_ZOOM_MAX, Math.round(val / step) * step));
+  }
+
+  function stepZoomPct(curPct, dir, factor = 1.32) {
+    const raw = dir > 0 ? curPct * factor : curPct / factor;
+    let next = roundZoomPct(raw);
+    if (next === curPct) {
+      const minBump = curPct >= 1000 ? 50 : curPct >= 400 ? 25 : curPct >= 200 ? 10 : 5;
+      next = Math.max(DOC_ZOOM_MIN, Math.min(DOC_ZOOM_MAX, curPct + (dir > 0 ? minBump : -minBump)));
+    }
+    return next;
+  }
 
   function normalizeGpuraOrigin(url) {
     return String(url || '').replace(/^https?:\/\/beta\.(gpura\.org)/i, 'https://$1');
@@ -6341,8 +7517,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
   async function copyTextToClipboard(text) {
     if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return;
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch (_) {}
     }
     const ta = document.createElement('textarea');
     ta.value = text;
@@ -6351,7 +7529,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     document.body.appendChild(ta);
     ta.focus();
     ta.select();
-    document.execCommand('copy');
+    try {
+      document.execCommand('copy');
+    } catch (_) {}
     document.body.removeChild(ta);
   }
 
@@ -6900,47 +8080,45 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     return `${location.origin}${location.pathname}${qs ? '?' + qs : ''}`;
   }
 
-  const DOC_LINK_KEYS = ['item', 'v', 'pg', 'z', 'vp', 'fs', 'ann'];
+  const DOC_LINK_KEYS = ['p', 'item', 'v', 'pg', 'z', 'vp', 'fs', 'ann'];
 
   function buildDocumentPermalink(opts) {
-    const params = new URLSearchParams();
     if (!opts || !opts.itemId) return buildShareableUrl();
-    params.set('item', String(opts.itemId));
-    if (opts.mode === 'pdf') params.set('v', 'pdf');
-    const annStr = P.serializeAnnotations(opts.annotations || []);
-    const pg = Math.max(1, Math.round(Number(opts.page) || 1));
-    const z = Math.round(Number(opts.zoomPct) || 100);
-    const vpStr = P.serializeViewportParam(opts.viewport);
-    if (pg > 1 || annStr || vpStr || z !== 100) params.set('pg', String(pg));
-    if (z !== 100 && z >= 75 && z <= 400) params.set('z', String(z));
-    if (vpStr) params.set('vp', vpStr);
-    if (opts.fullscreen) params.set('fs', '1');
-    if (annStr) params.set('ann', annStr);
-    const qs = params.toString();
+    const token = P.encodeDocPermalink(opts);
+    if (!token) return buildShareableUrl();
     if (location.protocol === 'file:') {
-      return `${location.href.split('#')[0]}#${qs}`;
+      return `${location.href.split('#')[0]}#p=${token}`;
     }
-    return `${location.origin}${location.pathname}?${qs}`;
+    return `${location.origin}${location.pathname}?p=${token}`;
   }
 
   function replaceBrowserWithQs(qs) {
     if (!history.replaceState) return;
-    if (location.protocol === 'file:') {
-      history.replaceState(null, '', qs ? `#${qs}` : location.pathname);
-      return;
+    try {
+      if (location.protocol === 'file:') {
+        history.replaceState(null, '', qs ? `#${qs}` : location.pathname);
+        return;
+      }
+      history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+    } catch (_) {
+      // Safari throws SecurityError if replaceState exceeds 100 calls / 30s
     }
-    history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
   }
 
   function parseDocDeepLink(params) {
-    if (!params || !params.has('item')) return null;
+    if (!params) return null;
+    if (params.has('p')) {
+      const compact = P.decodeDocPermalink(params.get('p'));
+      if (compact) return compact;
+    }
+    if (!params.has('item')) return null;
     const itemId = parseInt(params.get('item'), 10);
     if (!Number.isFinite(itemId) || itemId <= 0) return null;
     const viewMode = params.get('v') === 'pdf' ? 'pdf' : 'iiif';
     const pgRaw = parseInt(params.get('pg') || '1', 10);
     const page = Number.isFinite(pgRaw) && pgRaw >= 1 ? pgRaw : 1;
     const zRaw = parseInt(params.get('z') || '100', 10);
-    const zoom = Number.isFinite(zRaw) ? Math.max(75, Math.min(400, zRaw)) : 100;
+    const zoom = Number.isFinite(zRaw) ? Math.max(DOC_ZOOM_MIN, Math.min(DOC_ZOOM_MAX, zRaw)) : 100;
     const viewport = P.parseViewportParam(params.get('vp') || '');
     const fullscreen = params.get('fs') === '1';
     const annotations = P.parseAnnotations(params.get('ann') || '');
@@ -10354,7 +11532,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
    */
   function renderDocumentViewer(container, opts) {
     if (!container) return;
-    const { itemId, pageBases, pdfFile, itemTitle, itemSlug, deepLink } = opts;
+    const { itemId, pageBases, iiifManifest, pdfFile, itemTitle, itemSlug, deepLink } = opts;
     const hasIiif = Array.isArray(pageBases) && pageBases.length > 0;
     const hasPdf = Boolean(pdfFile && pdfFile.url);
     if (!hasIiif && !hasPdf) return;
@@ -10374,7 +11552,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     let displayedIdx = -1; // 0-based page index currently rendered on screen
     let iiifLoadSeq = 0;
     let zoomPct = deepLink && deepLink.zoom ? deepLink.zoom : 100;
-    let currentImgRes = zoomPct >= 140 ? 2400 : 1100;
+    const desiredIiifRes = (pct) => (pct >= 300 ? Infinity : pct >= 140 ? 2400 : 1100);
+    let currentImgRes = desiredIiifRes(zoomPct);
     let nativePdfLoaded = false;
     let resolvedDirectPdfUrl = '';
     let pdfDoc = null;
@@ -10382,6 +11561,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     let pdfRenderTask = null;
     let pdfRenderSeq = 0;
     let pdfCanvasRenderTimer = null;
+    let lastPdfRenderKey = '';
     let destroyed = false;
 
     // Shared normalized annotations across all pages of this item
@@ -10421,6 +11601,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             <button type="button" class="doc-link-btn" id="doc-permalink-btn" title="Copy permalink to this exact page, zoom, view, and annotations">
               <span id="doc-permalink-label">🔗 Permalink</span>
               <span class="doc-link-count is-hidden" id="doc-permalink-count"></span>
+            </button>
+            <button type="button" class="doc-link-btn doc-suggest-btn" id="doc-suggest-btn" title="Report a scan or metadata issue on gpura.org">
+              ✎ Suggest correction
             </button>
             <button type="button" class="doc-expand-btn" id="doc-expand-btn" title="Toggle wide modal layout">
               ⤢ Expand
@@ -10540,6 +11723,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const permalinkBtn = container.querySelector('#doc-permalink-btn');
     const permalinkLabel = container.querySelector('#doc-permalink-label');
     const permalinkCount = container.querySelector('#doc-permalink-count');
+    const viewerSuggestBtn = container.querySelector('#doc-suggest-btn');
     const fsToastEl = container.querySelector('#doc-fs-toast');
 
     const stripEl = container.querySelector('#iiif-strip');
@@ -10688,7 +11872,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     // ---- Annotation SVG rendering & interaction ----
 
-    const renderMarkSvg = (m, idx, isDraft) => {
+    const getAnnotUnitPerPx = () => {
+      const rect = annotSvg.getBoundingClientRect();
+      const renderedW =
+        rect && rect.width > 40
+          ? rect.width
+          : Math.max(320, (stageEl.clientWidth || 780) - 24) * (zoomPct / 100);
+      return 1000 / Math.max(1, renderedW);
+    };
+
+    const renderMarkSvg = (m, idx, isDraft, uPerPx) => {
       const pal = ANNOT_PALETTE[m.color] || ANNOT_PALETTE.r;
       const sx1 = m.x1;
       const sy1 = (m.y1 * aspectH) / 1000;
@@ -10698,8 +11891,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const cls = `annot-mark${isSel ? ' is-selected' : ''}`;
       const dataAttr = isDraft ? 'data-draft="1"' : `data-annot-idx="${idx}"`;
 
-      const handleR = (7.2 / Math.sqrt(Math.max(1, zoomPct / 100))).toFixed(2);
-      const handleSw = (2.2 / Math.sqrt(Math.max(1, zoomPct / 100))).toFixed(2);
+      // Constant screen-pixel dimensions irrespective of page zoom (50% to 2000%) or modal width
+      const handleR = (5.5 * uPerPx).toFixed(2);
+      const handleSw = (1.8 * uPerPx).toFixed(2);
+      const hitW = (15 * uPerPx).toFixed(2);
       const renderHandle = (hx, hy, name) =>
         `<circle class="annot-handle" data-annot-idx="${idx}" data-handle="${name}" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${handleR}" fill="#faf7f2" stroke="#1f7a8c" stroke-width="${handleSw}" />`;
 
@@ -10708,6 +11903,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const ry = Math.min(sy1, sy2);
         const rw = Math.max(1, Math.abs(sx2 - sx1));
         const rh = Math.max(1, Math.abs(sy2 - sy1));
+        const cornerR = (3 * uPerPx).toFixed(2);
+        const haloW = (5.2 * uPerPx).toFixed(2);
+        const mainW = (2.6 * uPerPx).toFixed(2);
         const handles = isSel
           ? [
               renderHandle(rx, ry, 'nw'),
@@ -10718,23 +11916,25 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           : '';
         return `
           <g class="${cls}" ${dataAttr}>
-            <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="4" fill="none" stroke="transparent" stroke-width="18" />
-            <rect class="annot-halo" x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="4" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="8" />
-            <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="4" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="4.2" />
+            <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="${cornerR}" fill="none" stroke="transparent" stroke-width="${hitW}" />
+            <rect class="annot-halo" x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="${cornerR}" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="${haloW}" />
+            <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="${cornerR}" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="${mainW}" />
             ${handles}
           </g>
         `;
       }
 
       if (m.type === 'u') {
+        const haloW = (5.6 * uPerPx).toFixed(2);
+        const mainW = (2.8 * uPerPx).toFixed(2);
         const handles = isSel
           ? renderHandle(sx1, sy1, 'p1') + renderHandle(sx2, sy2, 'p2')
           : '';
         return `
           <g class="${cls}" ${dataAttr}>
-            <line x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="transparent" stroke-width="20" stroke-linecap="round" />
-            <line class="annot-halo" x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="rgba(255,255,255,0.78)" stroke-width="8.5" stroke-linecap="round" />
-            <line x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="${pal.stroke}" stroke-width="4.8" stroke-linecap="round" />
+            <line x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="transparent" stroke-width="${hitW}" stroke-linecap="round" />
+            <line class="annot-halo" x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="rgba(255,255,255,0.78)" stroke-width="${haloW}" stroke-linecap="round" />
+            <line x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="${pal.stroke}" stroke-width="${mainW}" stroke-linecap="round" />
             ${handles}
           </g>
         `;
@@ -10745,9 +11945,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           .split('\n')
           .filter((ln, li, arr) => ln.length > 0 || (li > 0 && li < arr.length - 1));
         const safeLines = lines.length ? lines : [' '];
-        const fontSize = (15 / Math.sqrt(Math.max(1, zoomPct / 100))).toFixed(2);
-        const strokeW = (2.1 / Math.sqrt(Math.max(1, zoomPct / 100))).toFixed(2);
-        const rx = (5.5 / Math.sqrt(Math.max(1, zoomPct / 100))).toFixed(2);
+        const fontSize = (13.5 * uPerPx).toFixed(2);
+        const strokeW = (1.6 * uPerPx).toFixed(2);
+        const rx = (4.5 * uPerPx).toFixed(2);
         const tspans = safeLines
           .map(
             (ln, li) =>
@@ -10756,18 +11956,18 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           .join('');
         return `
           <g class="${cls} annot-text-mark" ${dataAttr}>
-            <rect class="annot-halo annot-text-bg" x="${sx1 - 8}" y="${sy1 - 16}" width="80" height="24" rx="${rx}" fill="rgba(250, 247, 242, 0.94)" stroke="${pal.stroke}" stroke-width="${strokeW}" />
+            <rect class="annot-halo annot-text-bg" x="${sx1 - 8 * uPerPx}" y="${sy1 - 16 * uPerPx}" width="${80 * uPerPx}" height="${24 * uPerPx}" rx="${rx}" fill="rgba(250, 247, 242, 0.94)" stroke="${pal.stroke}" stroke-width="${strokeW}" />
             <text class="annot-text-label" x="${sx1}" y="${sy1}" fill="${pal.stroke}" style="font-size:${fontSize}px">${tspans}</text>
           </g>
         `;
       }
 
-      // Arrow ('a'): shaft + crisp triangular arrowhead polygon
+      // Arrow ('a'): shaft + crisp constant-screen-size triangular arrowhead polygon
       const dx = sx2 - sx1;
       const dy = sy2 - sy1;
       const dist = Math.hypot(dx, dy);
       const ang = Math.atan2(dy, dx);
-      const headLen = Math.min(30, Math.max(15, dist * 0.28));
+      const headLen = Math.min(16 * uPerPx, Math.max(7 * uPerPx, dist * 0.6));
       const headW = headLen * 0.44;
       const shaftEndX = sx2 - Math.cos(ang) * headLen * 0.72;
       const shaftEndY = sy2 - Math.sin(ang) * headLen * 0.72;
@@ -10776,15 +11976,18 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const rx = sx2 - Math.cos(ang) * headLen + Math.sin(ang) * headW;
       const ry = sy2 - Math.sin(ang) * headLen - Math.cos(ang) * headW;
       const pts = `${sx2.toFixed(1)},${sy2.toFixed(1)} ${lx.toFixed(1)},${ly.toFixed(1)} ${rx.toFixed(1)},${ry.toFixed(1)}`;
+      const haloW = (5.2 * uPerPx).toFixed(2);
+      const headHaloW = (2.4 * uPerPx).toFixed(2);
+      const mainW = (2.6 * uPerPx).toFixed(2);
       const arrowHandles = isSel
         ? renderHandle(sx1, sy1, 'p1') + renderHandle(sx2, sy2, 'p2')
         : '';
       return `
         <g class="${cls}" ${dataAttr}>
-          <line x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="transparent" stroke-width="20" stroke-linecap="round" />
-          <line class="annot-halo" x1="${sx1}" y1="${sy1}" x2="${shaftEndX.toFixed(1)}" y2="${shaftEndY.toFixed(1)}" stroke="rgba(255,255,255,0.78)" stroke-width="8.2" stroke-linecap="round" />
-          <polygon class="annot-halo" points="${pts}" fill="rgba(255,255,255,0.78)" stroke="rgba(255,255,255,0.78)" stroke-width="3.5" stroke-linejoin="round" />
-          <line x1="${sx1}" y1="${sy1}" x2="${shaftEndX.toFixed(1)}" y2="${shaftEndY.toFixed(1)}" stroke="${pal.stroke}" stroke-width="4.4" stroke-linecap="round" />
+          <line x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="transparent" stroke-width="${hitW}" stroke-linecap="round" />
+          <line class="annot-halo" x1="${sx1}" y1="${sy1}" x2="${shaftEndX.toFixed(1)}" y2="${shaftEndY.toFixed(1)}" stroke="rgba(255,255,255,0.78)" stroke-width="${haloW}" stroke-linecap="round" />
+          <polygon class="annot-halo" points="${pts}" fill="rgba(255,255,255,0.78)" stroke="rgba(255,255,255,0.78)" stroke-width="${headHaloW}" stroke-linejoin="round" />
+          <line x1="${sx1}" y1="${sy1}" x2="${shaftEndX.toFixed(1)}" y2="${shaftEndY.toFixed(1)}" stroke="${pal.stroke}" stroke-width="${mainW}" stroke-linecap="round" />
           <polygon points="${pts}" fill="${pal.stroke}" />
           ${arrowHandles}
         </g>
@@ -10802,22 +12005,22 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     const renderAnnotations = () => {
       const pg = currentPageNum();
+      const uPerPx = getAnnotUnitPerPx();
       const parts = [];
       let pageCount = 0;
       for (let i = 0; i < annotations.length; i++) {
         if (annotations[i].page === pg) {
           pageCount++;
-          parts.push(renderMarkSvg(annotations[i], i, false));
+          parts.push(renderMarkSvg(annotations[i], i, false, uPerPx));
         }
       }
       if (draftAnnot && draftAnnot.page === pg) {
-        parts.push(renderMarkSvg(draftAnnot, -1, true));
+        parts.push(renderMarkSvg(draftAnnot, -1, true, uPerPx));
       }
       annotSvg.setAttribute('viewBox', `0 0 1000 ${aspectH}`);
       annotSvg.innerHTML = parts.join('');
 
       // Dynamically size each text annotation pill around the exact rendered glyphs (including Malayalam)
-      const zoomScaleDiv = Math.sqrt(Math.max(1, zoomPct / 100));
       annotSvg.querySelectorAll('.annot-text-mark').forEach((g) => {
         const textEl = g.querySelector('.annot-text-label');
         const bgEl = g.querySelector('.annot-text-bg');
@@ -10825,8 +12028,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         try {
           const bb = textEl.getBBox();
           if (bb.width > 0 && bb.height > 0) {
-            const padX = 9 / zoomScaleDiv;
-            const padY = 5 / zoomScaleDiv;
+            const padX = 7 * uPerPx;
+            const padY = 4 * uPerPx;
             bgEl.setAttribute('x', (bb.x - padX).toFixed(1));
             bgEl.setAttribute('y', (bb.y - padY).toFixed(1));
             bgEl.setAttribute('width', (bb.width + padX * 2).toFixed(1));
@@ -11272,10 +12475,34 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (!expandBtn) return;
       expandBtn.textContent = isExpanded() ? '⤡ Compact' : '⤢ Expand';
     };
+    // Keep annotation strokes constant screen-pixel width across Expand, Fullscreen & viewport resizes
+    let surfaceResizeObserver = null;
+    let lastObservedSvgW = 0;
+    let annotResizeRaf = 0;
+    if (typeof ResizeObserver !== 'undefined' && surfaceEl) {
+      surfaceResizeObserver = new ResizeObserver(() => {
+        if (destroyed) return;
+        const w = Math.round(annotSvg.getBoundingClientRect().width);
+        if (w > 40 && Math.abs(w - lastObservedSvgW) >= 2) {
+          lastObservedSvgW = w;
+          if (!annotResizeRaf) {
+            annotResizeRaf = requestAnimationFrame(() => {
+              annotResizeRaf = 0;
+              if (!destroyed) renderAnnotations();
+            });
+          }
+        }
+      });
+      surfaceResizeObserver.observe(surfaceEl);
+    }
+
     if (expandBtn && modalCard) {
       expandBtn.addEventListener('click', () => {
         modalCard.classList.toggle('is-expanded');
         syncExpandBtn();
+        requestAnimationFrame(() => {
+          if (!destroyed) renderAnnotations();
+        });
       });
       syncExpandBtn();
     }
@@ -11311,6 +12538,23 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       fsBtn.addEventListener('click', () => {
         if (isViewerFullscreen()) exitFullscreen();
         else enterFullscreen(true);
+      });
+    }
+
+    if (viewerSuggestBtn) {
+      viewerSuggestBtn.addEventListener('click', () => {
+        const currentItem = ITEMS_BY_ID.get(Number(itemId));
+        if (currentItem) {
+          const curPageObj = mode === 'iiif' && pageBases[activeIdx] ? pageBases[activeIdx] : null;
+          openSuggestCorrectionDialog(currentItem, {
+            page: currentPageNum(),
+            mode,
+            iiifImageUrl: curPageObj ? iiifUrlForPage(curPageObj, 'max') : '',
+            iiifManifest: iiifManifest || '',
+            pdfUrl: pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '',
+            fromViewer: true,
+          });
+        }
       });
     }
 
@@ -11461,7 +12705,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const baseVp = page.getViewport({ scale: 1 });
         const stageWidth = Math.max(420, (stageEl.clientWidth || 780) - 24);
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const desiredPxW = Math.min(2600, Math.round(stageWidth * (zoomPct / 100) * dpr));
+        const pageAspect = Math.max(0.25, baseVp.height / Math.max(1, baseVp.width));
+        const maxPxWByArea = Math.floor(Math.sqrt(16000000 / pageAspect));
+        const maxPxWByHeight = Math.floor(4096 / pageAspect);
+        const maxSafePxW = Math.max(1200, Math.min(4096, maxPxWByArea, maxPxWByHeight));
+        const desiredPxW = Math.min(maxSafePxW, Math.round(stageWidth * (zoomPct / 100) * dpr));
+        const renderKey = `${safeIdx}:${desiredPxW}`;
+        if (!resetScrollOnFinish && renderKey === lastPdfRenderKey && displayedIdx === safeIdx) {
+          hidePageLoader();
+          return;
+        }
         const renderScale = Math.max(0.75, desiredPxW / Math.max(1, baseVp.width));
         const vp = page.getViewport({ scale: renderScale });
 
@@ -11484,6 +12737,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         pdfCanvas.width = offCanvas.width;
         pdfCanvas.height = offCanvas.height;
         pdfCanvas.getContext('2d', { alpha: false }).drawImage(offCanvas, 0, 0);
+        lastPdfRenderKey = renderKey;
         displayedIdx = safeIdx;
         pdfLoadingNote.classList.add('is-hidden');
         surfaceEl.classList.remove('is-hidden');
@@ -11548,7 +12802,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (destroyed || mySeq !== iiifLoadSeq || mode !== 'iiif') return;
         if (!triedMax) {
           triedMax = true;
-          currentImgRes = 2400;
+          currentImgRes = Infinity;
           pre.src = maxUrl;
         } else {
           hidePageLoader();
@@ -11565,32 +12819,35 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       showPageLoader(resetScrollOnFinish ? `Loading page ${idx + 1}…` : 'Sharpening scan…');
     };
 
-    const applyZoom = (nextPct, anchorRatioX, anchorRatioY, preservePending) => {
+    const applyZoom = (nextPct, anchorRatioX, anchorRatioY, preservePending, viewOffsetX, viewOffsetY) => {
       if (!preservePending) pendingViewport = null;
-      const clamped = Math.max(75, Math.min(400, Math.round(nextPct / 5) * 5));
+      const clamped = Math.max(DOC_ZOOM_MIN, Math.min(DOC_ZOOM_MAX, Math.round(nextPct / 5) * 5));
       const prevScrollW = Math.max(1, stageEl.scrollWidth);
       const prevScrollH = Math.max(1, stageEl.scrollHeight);
+      const vxOff = viewOffsetX !== undefined ? viewOffsetX : stageEl.clientWidth / 2;
+      const vyOff = viewOffsetY !== undefined ? viewOffsetY : stageEl.clientHeight / 2;
       const relX =
         anchorRatioX !== undefined
           ? anchorRatioX
-          : (stageEl.scrollLeft + stageEl.clientWidth / 2) / prevScrollW;
+          : (stageEl.scrollLeft + vxOff) / prevScrollW;
       const relY =
         anchorRatioY !== undefined
           ? anchorRatioY
-          : (stageEl.scrollTop + stageEl.clientHeight / 2) / prevScrollH;
+          : (stageEl.scrollTop + vyOff) / prevScrollH;
 
       zoomPct = clamped;
       zoomReadout.textContent = `${zoomPct}%`;
-      zoomOutBtn.disabled = zoomPct <= 75;
-      zoomInBtn.disabled = zoomPct >= 400;
+      zoomOutBtn.disabled = zoomPct <= DOC_ZOOM_MIN;
+      zoomInBtn.disabled = zoomPct >= DOC_ZOOM_MAX;
       surfaceEl.style.width = `${zoomPct}%`;
       stageEl.classList.toggle('is-zoomed', activeTool === 'pan' && zoomPct > 100);
       renderAnnotations();
 
       if (mode === 'iiif') {
-        if (zoomPct >= 140 && currentImgRes < 2400 && displayedIdx >= 0) {
-          currentImgRes = 2400;
-          loadIiifPageImage(displayedIdx, 2400, false);
+        const targetRes = desiredIiifRes(zoomPct);
+        if (targetRes > currentImgRes && displayedIdx >= 0) {
+          currentImgRes = targetRes;
+          loadIiifPageImage(displayedIdx, targetRes === Infinity ? 'max' : targetRes, false);
         }
       } else if (mode === 'pdf' && !pdfUseNative && pdfDoc) {
         clearTimeout(pdfCanvasRenderTimer);
@@ -11602,8 +12859,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (!preservePending) {
         requestAnimationFrame(() => {
           if (zoomPct > 100) {
-            stageEl.scrollLeft = Math.max(0, relX * stageEl.scrollWidth - stageEl.clientWidth / 2);
-            stageEl.scrollTop = Math.max(0, relY * stageEl.scrollHeight - stageEl.clientHeight / 2);
+            stageEl.scrollLeft = Math.max(0, relX * stageEl.scrollWidth - vxOff);
+            stageEl.scrollTop = Math.max(0, relY * stageEl.scrollHeight - vyOff);
           } else {
             stageEl.scrollLeft = 0;
             stageEl.scrollTop = 0;
@@ -11630,7 +12887,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const pageChanged = idx !== displayedIdx;
       activeIdx = idx;
       const pageObj = pageBases[idx];
-      currentImgRes = zoomPct >= 140 ? 2400 : 1100;
+      currentImgRes = desiredIiifRes(zoomPct);
       pageInput.value = String(idx + 1);
       pageInput.max = String(iiifTotal);
       pageTotalEl.textContent = `/ ${iiifTotal}`;
@@ -11651,7 +12908,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           }
         }
       });
-      loadIiifPageImage(idx, currentImgRes, !isInitialMount && pageChanged);
+      loadIiifPageImage(idx, currentImgRes === Infinity ? 'max' : currentImgRes, !isInitialMount && pageChanged);
     };
 
     let renderedThumbs = 0;
@@ -11778,6 +13035,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       closeTextEditor();
       iiifLoadSeq++;
       displayedIdx = -1;
+      lastPdfRenderKey = '';
       hidePageLoader();
       mode = nextMode;
       pdfUseNative = false;
@@ -11828,11 +13086,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     });
 
-    zoomOutBtn.addEventListener('click', () => applyZoom(zoomPct - 35));
-    zoomInBtn.addEventListener('click', () => applyZoom(zoomPct + 35));
+    zoomOutBtn.addEventListener('click', () => applyZoom(stepZoomPct(zoomPct, -1)));
+    zoomInBtn.addEventListener('click', () => applyZoom(stepZoomPct(zoomPct, 1)));
     zoomFitBtn.addEventListener('click', () => applyZoom(100));
 
-    // Double-click toggles 100% <-> 240% zoom right where clicked (Pan mode only)
+    // Double-click cycles 100% -> 250% -> 600% -> 100% right where clicked (Pan mode only)
     stageEl.addEventListener('dblclick', (e) => {
       if (activeTool !== 'pan') return;
       if (
@@ -11845,17 +13103,22 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const rect = stageEl.getBoundingClientRect();
       const rx = (stageEl.scrollLeft + (e.clientX - rect.left)) / Math.max(1, stageEl.scrollWidth);
       const ry = (stageEl.scrollTop + (e.clientY - rect.top)) / Math.max(1, stageEl.scrollHeight);
-      applyZoom(zoomPct > 115 ? 100 : 240, rx, ry);
+      const target = zoomPct <= 115 ? 250 : zoomPct <= 350 ? 600 : 100;
+      applyZoom(target, rx, ry);
     });
 
-    // Ctrl/Meta + scroll wheel smoothly zooms the document page
+    // Ctrl/Meta + scroll wheel smoothly zooms anchored right under the pointer
     stageEl.addEventListener(
       'wheel',
       (e) => {
         if (!e.ctrlKey && !e.metaKey) return;
         e.preventDefault();
-        const delta = e.deltaY < 0 ? 25 : -25;
-        applyZoom(zoomPct + delta);
+        const rect = stageEl.getBoundingClientRect();
+        const ptrX = e.clientX - rect.left;
+        const ptrY = e.clientY - rect.top;
+        const rx = (stageEl.scrollLeft + ptrX) / Math.max(1, stageEl.scrollWidth);
+        const ry = (stageEl.scrollTop + ptrY) / Math.max(1, stageEl.scrollHeight);
+        applyZoom(stepZoomPct(zoomPct, e.deltaY < 0 ? 1 : -1, 1.16), rx, ry, false, ptrX, ptrY);
       },
       { passive: false }
     );
@@ -11901,7 +13164,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (!pdfUseNative) loadPage(activeIdx + delta);
       },
       zoomBy: (delta) => {
-        if (!pdfUseNative) applyZoom(zoomPct + delta);
+        if (!pdfUseNative) applyZoom(stepZoomPct(zoomPct, delta >= 0 ? 1 : -1));
       },
       resetZoom: () => {
         if (!pdfUseNative) applyZoom(100);
@@ -11919,6 +13182,14 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         clearTimeout(fsToastTimer);
         clearTimeout(copyFlashTimer);
         clearTimeout(pdfCanvasRenderTimer);
+        if (annotResizeRaf) {
+          cancelAnimationFrame(annotResizeRaf);
+          annotResizeRaf = 0;
+        }
+        if (surfaceResizeObserver) {
+          surfaceResizeObserver.disconnect();
+          surfaceResizeObserver = null;
+        }
         if (stripObserver) {
           stripObserver.disconnect();
           stripObserver = null;
@@ -12365,6 +13636,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           <button type="button" class="btn-secondary" id="btn-copy-cite">
             Copy Citation
           </button>
+          <button type="button" class="btn-secondary modal-correction-btn" id="btn-suggest-correction" title="Report a metadata or scan issue via gpura.org">
+            ✎ Suggest correction
+          </button>
         </div>
       </div>
 
@@ -12393,6 +13667,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         }. Granthappura Digital Archive, ${it.itemUrl}`;
         await copyTextToClipboard(cite);
         showToast('Citation copied to clipboard');
+      });
+    }
+
+    const suggestBtn = document.getElementById('btn-suggest-correction');
+    if (suggestBtn) {
+      suggestBtn.addEventListener('click', () => {
+        openSuggestCorrectionDialog(it, { fromViewer: false });
       });
     }
 
@@ -12454,6 +13735,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               renderDocumentViewer(viewerSlot, {
                 itemId: it.id,
                 pageBases: bases,
+                iiifManifest: firstIiif.manifest || '',
                 pdfFile,
                 itemTitle: it.displayTitle,
                 itemSlug: it.slug,
@@ -12464,6 +13746,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             renderDocumentViewer(viewerSlot, {
               itemId: it.id,
               pageBases: [],
+              iiifManifest: '',
               pdfFile,
               itemTitle: it.displayTitle,
               itemSlug: it.slug,
@@ -12516,7 +13799,659 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     );
   }
 
+  // -------------------------------------------------------------------------
+  // Suggest a Correction Dialog (Hands Off Cleanly to gpura.org)
+  // -------------------------------------------------------------------------
+
+  let activeCorrectionOverlay = null;
+
+  function closeSuggestCorrectionDialog() {
+    if (!activeCorrectionOverlay) return false;
+    activeCorrectionOverlay.remove();
+    activeCorrectionOverlay = null;
+    return true;
+  }
+
+  function openSuggestCorrectionDialog(item, ctx = {}) {
+    if (!item) return;
+    closeSuggestCorrectionDialog();
+
+    const targetUrl = item.itemUrl || `https://gpura.org/item/${item.id}`;
+    const directSuggestUrl = `${targetUrl}${targetUrl.includes('?') ? '&' : '?'}suggest=1`;
+    const apiBase = normalizeGpuraOrigin(CATALOG.betaApiBase || API_BASE_DEFAULT);
+    const recordApiUrl = item.slug ? `${apiBase}/items/${encodeURIComponent(item.slug)}/` : targetUrl;
+    const pgNum = ctx.fromViewer && ctx.page ? Number(ctx.page) : 0;
+    const initialDraft = pgNum > 0 ? `Page ${pgNum}: ` : '';
+
+    // Build precise API & asset reference lines for the record/page being reported
+    const apiContextLines = [`Record API: ${recordApiUrl}`];
+    if (pgNum > 0) {
+      if (ctx.mode === 'pdf' && ctx.pdfUrl) {
+        apiContextLines.push(`Page ${pgNum} PDF: ${ctx.pdfUrl}`);
+      } else if (ctx.iiifImageUrl) {
+        apiContextLines.push(`Page ${pgNum} IIIF: ${ctx.iiifImageUrl}`);
+        if (ctx.iiifManifest) apiContextLines.push(`IIIF Manifest: ${ctx.iiifManifest}`);
+      }
+    }
+    const apiFooterText = apiContextLines.join('\n');
+
+    const chips = [
+      {
+        label: 'Title / spelling',
+        prefix: `title (currently "${item.title}"): `,
+      },
+      {
+        label: 'Publication year',
+        prefix: `year (currently ${item.year !== null ? item.year : 'null'}): `,
+      },
+      {
+        label: 'Author',
+        prefix: `authors (currently ${item.authors.length ? '"' + item.authors.join(', ') + '"' : 'empty'}): `,
+      },
+      {
+        label: 'Language',
+        prefix: `languages (currently ${item.langs.join(', ')}): `,
+      },
+      {
+        label: pgNum > 0 ? `Scan (p. ${pgNum})` : 'Scan / page issue',
+        prefix: pgNum > 0 ? `Page ${pgNum} scan issue: ` : 'Page scan issue: ',
+      },
+    ];
+
+    const overlay = document.createElement('div');
+    overlay.className = 'correction-backdrop';
+    overlay.id = 'correction-backdrop';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'correction-dialog-title');
+    overlay.innerHTML = `
+      <div class="correction-card">
+        <div class="correction-head">
+          <div>
+            <h3 class="correction-title" id="correction-dialog-title">Suggest a correction</h3>
+            <p class="correction-item-name">${formatScriptHtml(item.displayTitle)}${item.year ? ` (${escapeHtml(String(item.year))})` : ''}</p>
+          </div>
+          <button type="button" class="modal-close correction-close-btn" id="correction-close" aria-label="Close">×</button>
+        </div>
+        <p class="correction-note">
+          Describe what should be fixed. We’ll copy your note (with exact gpura.org API references) and open this record on gpura.org so you can paste it into their <strong>Suggest correction</strong> box and complete Cloudflare verification.
+        </p>
+        <div class="correction-chips" role="group" aria-label="Quick issue templates">
+          ${chips
+            .map(
+              (c) =>
+                `<button type="button" class="correction-chip" data-prefix="${escapeHtml(c.prefix)}">${escapeHtml(c.label)}</button>`
+            )
+            .join('')}
+        </div>
+        <label class="correction-field-label" for="correction-textarea">
+          <span>Correction</span>
+          <span class="correction-char-count" id="correction-char-count">0 / 5000</span>
+        </label>
+        <textarea
+          id="correction-textarea"
+          class="correction-textarea"
+          rows="5"
+          maxlength="5000"
+          placeholder="Spotted a mistake in this record? Describe what should be fixed…"
+        >${escapeHtml(initialDraft)}</textarea>
+        <label class="correction-api-toggle">
+          <input type="checkbox" id="correction-include-api" checked />
+          <span>Attach exact API URL &amp; page reference</span>
+        </label>
+        <pre class="correction-api-preview" id="correction-api-preview">${escapeHtml(apiFooterText)}</pre>
+        <div class="correction-foot">
+          <a class="correction-direct-link" href="${escapeHtml(directSuggestUrl)}" target="_blank" rel="noopener noreferrer">
+            Open gpura.org directly ↗
+          </a>
+          <div class="correction-foot-btns">
+            <button type="button" class="btn-secondary" id="correction-cancel">Cancel</button>
+            <button type="button" class="btn-primary-link correction-submit-btn" id="correction-submit" ${initialDraft.trim() ? '' : 'disabled'}>
+              Copy note &amp; open gpura.org ↗
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const mountRoot = document.fullscreenElement || document.body;
+    mountRoot.appendChild(overlay);
+    activeCorrectionOverlay = overlay;
+
+    const textarea = overlay.querySelector('#correction-textarea');
+    const includeApiChk = overlay.querySelector('#correction-include-api');
+    const apiPreview = overlay.querySelector('#correction-api-preview');
+    const charCount = overlay.querySelector('#correction-char-count');
+    const submitBtn = overlay.querySelector('#correction-submit');
+    const closeBtn = overlay.querySelector('#correction-close');
+    const cancelBtn = overlay.querySelector('#correction-cancel');
+    const directLink = overlay.querySelector('.correction-direct-link');
+
+    const buildFinalNote = () => {
+      const userBody = textarea.value.trim();
+      if (!userBody) return '';
+      if (!includeApiChk.checked) return userBody.slice(0, 5000);
+      const sep = '\n\n';
+      const maxUser = Math.max(0, 5000 - sep.length - apiFooterText.length);
+      return `${userBody.slice(0, maxUser)}${sep}${apiFooterText}`;
+    };
+
+    const syncTextareaState = () => {
+      const fullLen = buildFinalNote().length;
+      charCount.textContent = `${fullLen} / 5000`;
+      submitBtn.disabled = !textarea.value.trim();
+      apiPreview.classList.toggle('is-muted', !includeApiChk.checked);
+    };
+    syncTextareaState();
+
+    const submitAndOpen = () => {
+      const text = buildFinalNote();
+      if (!text) return;
+      // Copy synchronously-initiated inside the click gesture, and open the tab
+      // synchronously with ?suggest=1&body=... so popup blockers never suppress gpura.org
+      // and deep-link prefill works automatically once gpura.org enables it.
+      copyTextToClipboard(text).catch(() => {});
+      let openHref = directSuggestUrl;
+      try {
+        const u = new URL(targetUrl);
+        u.searchParams.set('suggest', '1');
+        u.searchParams.set('body', text.length <= 1500 ? text : text.slice(0, 1500));
+        openHref = u.toString();
+      } catch (_) {}
+      window.open(openHref, '_blank', 'noopener,noreferrer');
+      closeSuggestCorrectionDialog();
+      showToast('Correction copied — click "Suggest correction" on gpura.org and paste');
+    };
+
+    textarea.addEventListener('input', syncTextareaState);
+    includeApiChk.addEventListener('change', syncTextareaState);
+    textarea.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && textarea.value.trim()) {
+        e.preventDefault();
+        submitAndOpen();
+      }
+    });
+
+    overlay.querySelectorAll('.correction-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const prefix = chip.dataset.prefix || '';
+        const cur = textarea.value;
+        if (!cur.trim()) {
+          textarea.value = prefix;
+        } else if (!cur.includes(prefix.trim())) {
+          textarea.value = `${cur.replace(/\s+$/, '')}\n${prefix}`;
+        }
+        syncTextareaState();
+        textarea.focus();
+        textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+      });
+    });
+
+    closeBtn.addEventListener('click', closeSuggestCorrectionDialog);
+    cancelBtn.addEventListener('click', closeSuggestCorrectionDialog);
+    directLink.addEventListener('click', () => {
+      showToast('Opened gpura.org — click "Suggest correction" on the item page');
+      closeSuggestCorrectionDialog();
+    });
+    submitBtn.addEventListener('click', submitAndOpen);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeSuggestCorrectionDialog();
+    });
+
+    requestAnimationFrame(() => {
+      textarea.focus();
+      textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Interactive Visual User Guide Modal
+  // -------------------------------------------------------------------------
+
+  const elGuideBackdrop = document.getElementById('guide-modal-backdrop');
+  const elGuideShell = document.getElementById('guide-shell');
+  const elGuideClose = document.getElementById('guide-close');
+  let guideRendered = false;
+
+  function isGuideOpen() {
+    return Boolean(elGuideBackdrop && !elGuideBackdrop.classList.contains('is-hidden'));
+  }
+
+  function closeUserGuide() {
+    if (!isGuideOpen()) return false;
+    elGuideBackdrop.classList.add('is-hidden');
+    if (state.modalItemId === null) {
+      document.body.style.overflow = '';
+    }
+    return true;
+  }
+
+  function buildUserGuideHtml() {
+    const queryPill = (q, label) =>
+      `<button type="button" class="guide-try-pill" data-guide-query="${escapeHtml(q)}" title="Try this query live">${formatScriptHtml(label || q)} <span class="guide-pill-go" aria-hidden="true">↗</span></button>`;
+
+    const navItems = [
+      { id: 'guide-search', num: '01', label: 'Smart Search' },
+      { id: 'guide-charts', num: '02', label: 'Interactive Charts' },
+      { id: 'guide-results', num: '03', label: 'Series & Results' },
+      { id: 'guide-viewer', num: '04', label: 'Viewer & Annotations' },
+      { id: 'guide-shortcuts', num: '05', label: 'Shortcuts & Offline' },
+    ];
+
+    return `
+      <nav class="guide-nav" aria-label="Guide sections">
+        ${navItems
+          .map(
+            (n, i) =>
+              `<button type="button" class="guide-nav-btn${i === 0 ? ' is-active' : ''}" data-guide-target="${n.id}"><span class="guide-nav-num">${n.num}</span><span>${n.label}</span></button>`
+          )
+          .join('')}
+      </nav>
+      <div class="guide-body" id="guide-body">
+        <header class="guide-hero">
+          <p class="guide-hero-kicker">Interactive Reference · ${ITEMS.length.toLocaleString()} Archive Records</p>
+          <h2 class="guide-hero-title">Exploring Granthappura</h2>
+          <p class="guide-hero-lead">
+            Search Kerala’s digital archive in plain English, Malayalam, or phonetic Manglish, slice the catalog visually with interactive charts, inspect high-resolution scans up to 2000% zoom, and share annotated page permalinks. Click any example query below to run it live.
+          </p>
+        </header>
+
+        <!-- 01. Smart Search -->
+        <section class="guide-section" id="guide-search">
+          <div class="guide-sec-head">
+            <span class="guide-sec-num">01</span>
+            <div>
+              <h3 class="guide-sec-title">Natural-Language &amp; Cross-Script Search</h3>
+              <p class="guide-sec-sub">Type naturally on every keystroke — dates, spans, page bounds, languages, collections, and authors parse instantly into editable filter chips.</p>
+            </div>
+          </div>
+
+          <figure class="guide-diagram-card">
+            <svg class="guide-svg" viewBox="0 0 640 132" role="img" aria-label="Diagram showing a plain-English query parsed into structured chips and phonetic cross-script matches">
+              <rect x="8" y="10" width="252" height="40" rx="6" class="gsvg-surface" stroke="var(--teal)" stroke-width="1.4"/>
+              <text x="22" y="34" class="gsvg-mono" font-size="11.5">books by pathmanabha before 1930</text>
+              <path d="M266 30 H298" stroke="var(--saff)" stroke-width="1.8" stroke-linecap="round"/>
+              <polygon points="304,30 296,25 296,35" fill="var(--saff)"/>
+              <rect x="310" y="14" width="66" height="32" rx="16" class="gsvg-pill-teal"/>
+              <text x="343" y="34" text-anchor="middle" class="gsvg-pill-txt">Books</text>
+              <rect x="384" y="14" width="140" height="32" rx="16" class="gsvg-pill-teal"/>
+              <text x="454" y="34" text-anchor="middle" class="gsvg-pill-txt">Author: pathmanabha</text>
+              <rect x="532" y="14" width="100" height="32" rx="16" class="gsvg-pill-saff"/>
+              <text x="582" y="34" text-anchor="middle" class="gsvg-pill-txt">Year ≤ 1929</text>
+
+              <rect x="8" y="68" width="624" height="54" rx="7" class="gsvg-tint"/>
+              <text x="22" y="88" class="gsvg-kicker" font-size="10.5">Cross-script phonetic bridge</text>
+              <rect x="22" y="95" width="94" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <text x="69" y="109" text-anchor="middle" class="gsvg-mono" font-size="10.2">pathmanabha</text>
+              <rect x="122" y="95" width="90" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <text x="167" y="109" text-anchor="middle" class="gsvg-mono" font-size="10.2">padmanabha</text>
+              <rect x="218" y="95" width="76" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <text x="256" y="109" text-anchor="middle" class="gsvg-body" font-size="10.8">പത്മനാഭ</text>
+              <path d="M302 105 H348" stroke="var(--teal)" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <polygon points="354,105 346,100 346,110" fill="var(--teal)"/>
+              <rect x="360" y="92" width="260" height="25" rx="5" class="gsvg-surface" stroke="var(--saff)" stroke-width="1.3"/>
+              <text x="490" y="108" text-anchor="middle" class="gsvg-body" font-size="10.8" font-weight="600">പത്മനാഭമേനോൻ · Padmanabha Menon</text>
+            </svg>
+          </figure>
+
+          <div class="guide-grid-2">
+            <div class="guide-card">
+              <h4 class="guide-card-title">Years, Decades &amp; Relative Spans</h4>
+              <p class="guide-card-desc">Filter by exact years, centuries, decades, ranges, or durations starting from a year.</p>
+              <div class="guide-pill-list">
+                ${queryPill('books from 1896 onwards for 10 years oldest first')}
+                ${queryPill('1890s Malayalam periodicals കാലക്രമത്തിൽ')}
+              </div>
+            </div>
+            <div class="guide-card">
+              <h4 class="guide-card-title">Page Counts &amp; Length Superlatives</h4>
+              <p class="guide-card-desc">Combine page bounds with superlatives like <strong>longest</strong>, <strong>shortest</strong>, <strong>oldest</strong>, or <strong>first N</strong>.</p>
+              <div class="guide-pill-list">
+                ${queryPill('books over 300 pages before 1900 oldest first')}
+                ${queryPill('longest 10 Malayalam books before 1920')}
+              </div>
+            </div>
+            <div class="guide-card">
+              <h4 class="guide-card-title">Curated Collections &amp; Official Shelves</h4>
+              <p class="guide-card-desc">Query gpura.org’s curated collections and official <strong>Rare</strong> and <strong>Featured</strong> shelves directly.</p>
+              <div class="guide-pill-list">
+                ${queryPill('rare documents oldest first')}
+                ${queryPill('featured documents')}
+                ${queryPill('textbooks before 1950 oldest first')}
+                ${queryPill('film songbooks from 1950 to 1970 oldest first')}
+              </div>
+            </div>
+            <div class="guide-card">
+              <h4 class="guide-card-title">Phonetic, Bilingual &amp; Exclusions</h4>
+              <p class="guide-card-desc">Match Manglish spellings to Malayalam titles, find multilingual works, or exclude languages.</p>
+              <div class="guide-pill-list">
+                ${queryPill('books about angaganitham oldest first', 'books about angaganitham → അങ്കഗണിതം')}
+                ${queryPill('bilingual books before 1900 oldest first')}
+                ${queryPill('non-Malayalam books before 1900 oldest first')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02. Interactive Charts -->
+        <section class="guide-section" id="guide-charts">
+          <div class="guide-sec-head">
+            <span class="guide-sec-num">02</span>
+            <div>
+              <h3 class="guide-sec-title">Interactive Charts &amp; 3-State Filtering</h3>
+              <p class="guide-sec-sub">Every chart bar, tile, and donut slice is an interactive filter with cross-chart saffron hover brushing onto the Publication Timeline.</p>
+            </div>
+          </div>
+
+          <div class="guide-tristate-row">
+            <div class="guide-tristate-step is-inc">
+              <span class="guide-tristate-badge">1st click</span>
+              <strong>Include</strong>
+              <span>Keep matching records (teal highlight)</span>
+            </div>
+            <span class="guide-tristate-arrow" aria-hidden="true">→</span>
+            <div class="guide-tristate-step is-exc">
+              <span class="guide-tristate-badge">2nd click</span>
+              <strong>Exclude</strong>
+              <span>Hide matching records (crimson strikethrough)</span>
+            </div>
+            <span class="guide-tristate-arrow" aria-hidden="true">→</span>
+            <div class="guide-tristate-step is-clr">
+              <span class="guide-tristate-badge">3rd click</span>
+              <strong>Reset</strong>
+              <span>Return item to neutral</span>
+            </div>
+          </div>
+
+          <figure class="guide-diagram-card">
+            <svg class="guide-svg" viewBox="0 0 640 138" role="img" aria-label="Schematic of the Publication Timeline drag zoom, Media Types mosaic, and Languages donut chart">
+              <!-- Timeline panel -->
+              <rect x="8" y="8" width="286" height="122" rx="7" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <text x="20" y="26" class="gsvg-kicker" font-size="10.5">Publication Timeline · drag to zoom</text>
+              <rect x="108" y="34" width="92" height="62" rx="3" fill="var(--saff)" fill-opacity="0.16" stroke="var(--saff)" stroke-dasharray="3 2"/>
+              <g fill="var(--teal)">
+                <rect x="26" y="84" width="10" height="12" rx="1" opacity="0.35"/>
+                <rect x="42" y="78" width="10" height="18" rx="1" opacity="0.35"/>
+                <rect x="58" y="72" width="10" height="24" rx="1" opacity="0.35"/>
+                <rect x="74" y="68" width="10" height="28" rx="1" opacity="0.35"/>
+                <rect x="90" y="64" width="10" height="32" rx="1" opacity="0.35"/>
+                <rect x="114" y="54" width="10" height="42" rx="1"/>
+                <rect x="130" y="44" width="10" height="52" rx="1"/>
+                <rect x="146" y="40" width="10" height="56" rx="1"/>
+                <rect x="162" y="48" width="10" height="48" rx="1"/>
+                <rect x="178" y="52" width="10" height="44" rx="1"/>
+                <rect x="206" y="62" width="10" height="34" rx="1" opacity="0.35"/>
+                <rect x="222" y="66" width="10" height="30" rx="1" opacity="0.35"/>
+                <rect x="238" y="74" width="10" height="22" rx="1" opacity="0.35"/>
+                <rect x="254" y="80" width="10" height="16" rx="1" opacity="0.35"/>
+              </g>
+              <line x1="20" y1="98" x2="282" y2="98" stroke="var(--line-strong)"/>
+              <polygon points="48,103 52,107 48,111 44,107" fill="var(--saff)"/>
+              <polygon points="118,103 122,107 118,111 114,107" fill="var(--saff)"/>
+              <polygon points="166,103 170,107 166,111 162,107" fill="var(--saff)"/>
+              <polygon points="228,103 232,107 228,111 224,107" fill="var(--saff)"/>
+              <text x="20" y="122" class="gsvg-muted" font-size="9.5">5 clickable print milestones (1772 · 1821 · 1847 · 1889 · 1956)</text>
+
+              <!-- Switchable Lenses panel -->
+              <rect x="306" y="8" width="158" height="122" rx="7" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <text x="318" y="26" class="gsvg-kicker" font-size="10.5">Media Types ▾</text>
+              <rect x="318" y="36" width="84" height="14" rx="3" fill="var(--teal)"/>
+              <rect x="404" y="36" width="32" height="14" rx="3" fill="var(--saff)"/>
+              <rect x="438" y="36" width="14" height="14" rx="3" fill="var(--indigo)"/>
+              <rect x="318" y="60" width="64" height="24" rx="4" class="gsvg-tint" stroke="var(--teal)"/>
+              <text x="326" y="76" class="gsvg-body" font-size="10">Books</text>
+              <rect x="388" y="60" width="64" height="24" rx="4" class="gsvg-tint" stroke="var(--line-strong)"/>
+              <text x="394" y="76" class="gsvg-body" font-size="10">Periodicals</text>
+              <rect x="318" y="92" width="64" height="24" rx="4" class="gsvg-tint" stroke="var(--line-strong)"/>
+              <text x="324" y="108" class="gsvg-body" font-size="10">Manuscripts</text>
+              <rect x="388" y="92" width="64" height="24" rx="4" class="gsvg-tint" stroke="var(--line-strong)"/>
+              <text x="394" y="108" class="gsvg-body" font-size="10">More…</text>
+
+              <!-- Donut panel -->
+              <rect x="476" y="8" width="156" height="122" rx="7" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <text x="488" y="26" class="gsvg-kicker" font-size="10.5">Languages ▾</text>
+              <circle cx="524" cy="78" r="28" fill="none" stroke="var(--teal)" stroke-width="11" stroke-dasharray="122 54"/>
+              <circle cx="524" cy="78" r="28" fill="none" stroke="var(--saff)" stroke-width="11" stroke-dasharray="36 140" stroke-dashoffset="-122"/>
+              <circle cx="524" cy="78" r="28" fill="none" stroke="var(--indigo)" stroke-width="11" stroke-dasharray="18 158" stroke-dashoffset="-158"/>
+              <text x="524" y="81" text-anchor="middle" class="gsvg-mono" font-size="10">76%</text>
+              <circle cx="570" cy="60" r="3.5" fill="var(--teal)"/><text x="579" y="63" class="gsvg-body" font-size="10">Malayalam</text>
+              <circle cx="570" cy="78" r="3.5" fill="var(--saff)"/><text x="579" y="81" class="gsvg-body" font-size="10">English</text>
+              <circle cx="570" cy="96" r="3.5" fill="var(--indigo)"/><text x="579" y="99" class="gsvg-body" font-size="10">Sanskrit</text>
+            </svg>
+          </figure>
+
+          <p class="guide-lens-row">
+            <strong>Switchable lenses:</strong>
+            <span class="guide-tag">Media Types</span>
+            <span class="guide-tag">Languages</span>
+            <span class="guide-tag">Title Scripts</span>
+            <span class="guide-tag">Collections</span>
+            <span class="guide-tag">Page Count</span>
+            <span class="guide-tag">Top Authors</span>
+            <span class="guide-tag">Top Series</span>
+            <span class="guide-tag">Top Decades</span>
+          </p>
+        </section>
+
+        <!-- 03. Series & Results -->
+        <section class="guide-section" id="guide-results">
+          <div class="guide-sec-head">
+            <span class="guide-sec-num">03</span>
+            <div>
+              <h3 class="guide-sec-title">Series Coalescing, Run Strips &amp; Views</h3>
+              <p class="guide-sec-sub">Multi-issue periodicals and multi-volume sets fold into one expandable row so single books never get buried under 70 periodical issues.</p>
+            </div>
+          </div>
+
+          <div class="guide-mock-series">
+            <div class="guide-mock-series-head">
+              <span><strong>▾ മലങ്കര ഇടവക പത്രിക</strong> · 78 issues (1892 to 1924)</span>
+              <span class="guide-mock-badge">Archive Coverage Strip</span>
+            </div>
+            <div class="guide-mock-strip" aria-hidden="true">
+              <span class="gms-hit">1892</span><span class="gms-hit">93</span><span class="gms-hit">94</span><span class="gms-gap">95</span><span class="gms-hit">96</span><span class="gms-hit">97</span><span class="gms-hit">98</span><span class="gms-hit">99</span><span class="gms-hit">1900</span><span class="gms-hit">01</span><span class="gms-gap">02</span><span class="gms-hit">03</span>
+            </div>
+            <p class="guide-mock-cap">Click any digitized year cell inside an expanded series to filter down to that year’s issues; dotted cells reveal digitization gaps at a glance.</p>
+          </div>
+
+          <div class="guide-grid-2">
+            <div class="guide-card">
+              <h4 class="guide-card-title">Title-Page Peek &amp; 1-Click Authors</h4>
+              <p class="guide-card-desc">Hover over any title on desktop for an instant cover preview. Click any author name in a row or detail drawer to filter all works by that author.</p>
+            </div>
+            <div class="guide-card">
+              <h4 class="guide-card-title">Table, Cover Grid &amp; Show All</h4>
+              <p class="guide-card-desc">Sort by Year, Pages, or Added date, switch between Table and Cover Grid views, or click <strong>Show all</strong> to stream every row for browser Find (<kbd>Ctrl/⌘+F</kbd>).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04. Viewer & Annotations -->
+        <section class="guide-section" id="guide-viewer">
+          <div class="guide-sec-head">
+            <span class="guide-sec-num">04</span>
+            <div>
+              <h3 class="guide-sec-title">Document Viewer, Deep Zoom &amp; Annotations</h3>
+              <p class="guide-sec-sub">Inspect every scan or PDF right inside the item modal or in Fullscreen, mark individual words or glyphs, and share an ultra-short permalink.</p>
+            </div>
+          </div>
+
+          <figure class="guide-diagram-card">
+            <svg class="guide-svg" viewBox="0 0 640 162" role="img" aria-label="Schematic of the zoomable document viewer with Box, Underline, Arrow, and Malayalam Text annotations">
+              <!-- Toolbar -->
+              <rect x="8" y="8" width="624" height="30" rx="5" class="gsvg-tint" stroke="var(--line-strong)"/>
+              <rect x="16" y="13" width="44" height="20" rx="4" fill="var(--teal)"/>
+              <text x="38" y="27" text-anchor="middle" fill="#fff" font-family="var(--font-body)" font-size="10">Pan</text>
+              <rect x="66" y="13" width="42" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <text x="87" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Box</text>
+              <rect x="114" y="13" width="64" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <text x="146" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Underline</text>
+              <rect x="184" y="13" width="50" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <text x="209" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Arrow</text>
+              <rect x="240" y="13" width="44" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <text x="262" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Text</text>
+              <circle cx="304" cy="23" r="5" fill="#d63333"/>
+              <circle cx="319" cy="23" r="5" fill="#d97706"/>
+              <circle cx="334" cy="23" r="5" fill="#1f7a8c"/>
+              <circle cx="349" cy="23" r="5" fill="#1b2a41"/>
+              <text x="454" y="27" class="gsvg-mono" font-size="10.5">50% to 2000% zoom</text>
+              <rect x="556" y="13" width="68" height="20" rx="4" class="gsvg-surface" stroke="var(--teal)"/>
+              <text x="590" y="27" text-anchor="middle" class="gsvg-body" font-size="10">🔗 ?p=…</text>
+
+              <!-- Simulated manuscript scan -->
+              <rect x="8" y="44" width="624" height="110" rx="5" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <rect x="24" y="54" width="592" height="90" rx="3" fill="var(--saff)" fill-opacity="0.08" stroke="var(--line)"/>
+              <text x="48" y="84" class="gsvg-body" font-size="14.5" opacity="0.86">മഹാരാജാവിൻ്റെ ചരിത്രം (1902)</text>
+              <text x="48" y="118" class="gsvg-body" font-size="13" opacity="0.72">ഗുണനപ്പട്ടികകൾ അക്ഷരരൂപത്തിൽ</text>
+
+              <!-- Sample constant-width marks -->
+              <rect x="44" y="65" width="132" height="27" rx="3" fill="rgba(214,51,51,0.12)" stroke="#d63333" stroke-width="2.2"/>
+              <circle cx="44" cy="65" r="3.5" fill="#faf7f2" stroke="#1f7a8c" stroke-width="1.4"/>
+              <circle cx="176" cy="92" r="3.5" fill="#faf7f2" stroke="#1f7a8c" stroke-width="1.4"/>
+              <line x1="48" y1="126" x2="294" y2="126" stroke="#1f7a8c" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="364" y1="104" x2="262" y2="82" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/>
+              <polygon points="256,80 268,78 265,88" fill="#d97706"/>
+              <rect x="368" y="92" width="224" height="28" rx="4" class="gsvg-surface" stroke="var(--teal)" stroke-width="1.5"/>
+              <text x="380" y="110" class="gsvg-body" font-size="11.5" font-weight="600">Stacked ൻ്റ (constant pixel width)</text>
+            </svg>
+          </figure>
+
+          <div class="guide-grid-2">
+            <div class="guide-card">
+              <h4 class="guide-card-title">Deep Zoom &amp; Smooth Page Turns</h4>
+              <p class="guide-card-desc">Zoom from <strong>50% to 2000%</strong> via <kbd>+</kbd>/<kbd>−</kbd>, pointer-anchored <kbd>Ctrl/⌘+Scroll</kbd>, or double-click (<span class="guide-mono">100% → 250% → 600% → 100%</span>). Scans auto-sharpen to full native IIIF resolution at 300%+, while new pages preload off-screen without jumping to the top.</p>
+            </div>
+            <div class="guide-card">
+              <h4 class="guide-card-title">Precision Annotations (Constant Width)</h4>
+              <p class="guide-card-desc">Draw <strong>Box</strong>, <strong>Underline</strong> (auto-horizontal; hold <kbd>Shift</kbd> for angled), <strong>Arrow</strong>, and <strong>Text</strong> notes in English or Malayalam. In <strong>Pan</strong> mode, drag any mark to move, pull handles to resize, double-click text to edit, or click a color swatch to recolor — strokes stay crisp and uniform at every zoom.</p>
+            </div>
+            <div class="guide-card">
+              <h4 class="guide-card-title">Ultra-Short Permalinks</h4>
+              <p class="guide-card-desc">Click <strong>Permalink</strong> in either the modal or Fullscreen header to copy a compact <span class="guide-mono">?p=…</span> link restoring the exact page, zoom level, viewport center, fullscreen mode, and all annotations.</p>
+            </div>
+            <div class="guide-card">
+              <h4 class="guide-card-title">Curator Notes &amp; Corrections</h4>
+              <p class="guide-card-desc">Abstracts and linked curator blog writeups appear together right above the viewer. Spot a typo or scan issue? Click <strong>Suggest correction</strong> to copy a pre-formatted note (with exact gpura.org API &amp; page links) and hand off cleanly to gpura.org.</p>
+            </div>
+          </div>
+
+          <div class="guide-demo-bar">
+            <span>Want to try the viewer &amp; annotations right now?</span>
+            <div class="guide-demo-actions">
+              <button type="button" class="btn-primary-link guide-demo-btn" id="guide-open-sample">Open annotated sample page →</button>
+              <button type="button" class="btn-secondary" data-guide-query="rare documents oldest first">Explore Rare documents</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05. Shortcuts & Offline -->
+        <section class="guide-section" id="guide-shortcuts">
+          <div class="guide-sec-head">
+            <span class="guide-sec-num">05</span>
+            <div>
+              <h3 class="guide-sec-title">Keyboard Shortcuts, Sync &amp; Offline Copy</h3>
+              <p class="guide-sec-sub">Navigate records, pages, and annotations rapidly from the keyboard, or save the entire app as one portable file.</p>
+            </div>
+          </div>
+
+          <div class="guide-kbd-grid">
+            <div class="guide-kbd-item"><kbd>/</kbd><span>Focus search box</span></div>
+            <div class="guide-kbd-item"><kbd>?</kbd><span>Open or close this user guide</span></div>
+            <div class="guide-kbd-item"><kbd>←</kbd> <kbd>→</kbd><span>Step items in modal, or turn pages in Fullscreen</span></div>
+            <div class="guide-kbd-item"><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd><span>Zoom in, zoom out, or Fit width in Fullscreen</span></div>
+            <div class="guide-kbd-item"><kbd>Ctrl/⌘</kbd>+<kbd>Scroll</kbd><span>Pointer-anchored smooth zoom</span></div>
+            <div class="guide-kbd-item"><kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd><span>Undo last annotation on current page</span></div>
+            <div class="guide-kbd-item"><kbd>Delete</kbd><span>Remove selected annotation</span></div>
+            <div class="guide-kbd-item"><kbd>Esc</kbd><span>Close text editor → exit Fullscreen → close modal</span></div>
+          </div>
+
+          <div class="guide-offline-note">
+            <strong>Live sync &amp; single-file offline portability:</strong> On open, the app performs a fast 1-request incremental check against gpura.org and caches newly cataloged records locally in IndexedDB. Click <strong>Download offline copy</strong> in the footer anytime to save the entire searchable catalog and app into a single standalone HTML file.
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  function openUserGuide() {
+    if (!elGuideBackdrop || !elGuideShell) return;
+    hideCoverPeek();
+    if (!guideRendered) {
+      elGuideShell.innerHTML = buildUserGuideHtml();
+      guideRendered = true;
+
+      const bodyEl = elGuideShell.querySelector('#guide-body');
+      const navBtns = [...elGuideShell.querySelectorAll('.guide-nav-btn')];
+      const sections = [...elGuideShell.querySelectorAll('.guide-section')];
+
+      navBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = elGuideShell.querySelector(`#${btn.dataset.guideTarget}`);
+          if (target && bodyEl) {
+            bodyEl.scrollTo({ top: Math.max(0, target.offsetTop - 16), behavior: 'smooth' });
+          }
+        });
+      });
+
+      if (bodyEl && sections.length) {
+        bodyEl.addEventListener(
+          'scroll',
+          () => {
+            const scrollY = bodyEl.scrollTop + 48;
+            let activeId = sections[0].id;
+            for (let i = 0; i < sections.length; i++) {
+              if (sections[i].offsetTop <= scrollY) activeId = sections[i].id;
+            }
+            navBtns.forEach((b) => {
+              b.classList.toggle('is-active', b.dataset.guideTarget === activeId);
+            });
+          },
+          { passive: true }
+        );
+      }
+
+      elGuideShell.addEventListener('click', (e) => {
+        const qBtn = e.target.closest('[data-guide-query]');
+        if (qBtn) {
+          const q = qBtn.dataset.guideQuery || '';
+          closeUserGuide();
+          closeModal();
+          elQueryInput.value = q;
+          runRealtimeParse(q);
+          elQueryInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        const sampleBtn = e.target.closest('#guide-open-sample');
+        if (sampleBtn) {
+          closeUserGuide();
+          const sampleId = ITEMS_BY_ID.has(833) ? 833 : ITEMS[0] ? ITEMS[0].id : null;
+          if (sampleId !== null) {
+            openItemModal(sampleId, {
+              itemId: sampleId,
+              viewMode: 'iiif',
+              page: 3,
+              zoom: 220,
+              viewport: { vx: 495, vy: 360 },
+              fullscreen: false,
+              annotations: [
+                { page: 3, type: 'b', x1: 210, y1: 245, x2: 785, y2: 335, color: 'r' },
+                { page: 3, type: 'u', x1: 215, y1: 420, x2: 640, y2: 420, color: 't' },
+                { page: 3, type: 't', x1: 225, y1: 218, color: 'k', text: 'Try dragging or zooming (50% to 2000%)!' },
+              ],
+            });
+          }
+        }
+      });
+    }
+
+    elGuideBackdrop.classList.remove('is-hidden');
+    const bodyEl = elGuideShell.querySelector('#guide-body');
+    if (bodyEl) bodyEl.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
   function closeModal() {
+    closeSuggestCorrectionDialog();
     if (activeViewerControls) {
       activeViewerControls.cleanup();
       activeViewerControls = null;
@@ -12894,15 +14829,73 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   }
 
   function bindEvents() {
-    // Instant realtime parse on every keystroke — no Enter or button needed
+    // Instant realtime parse on every keystroke — plus resilient sync for
+    // Malayalam IMEs, browser transliteration extensions (e.g. Google Input
+    // Tools, Keyman, PramukhIME) that mutate input.value without firing
+    // `input`, paste/drop replacements, Enter, blur, and bfcache restore.
     let typedUseTimer = null;
-    elQueryInput.addEventListener('input', () => {
-      runRealtimeParse(elQueryInput.value);
+    let querySyncPoll = null;
+    const syncQueryFromInput = (force) => {
+      const val = elQueryInput.value;
+      if (!force && val === state.query) return;
+      runRealtimeParse(val);
       clearTimeout(typedUseTimer);
-      if (elQueryInput.value.trim().length >= 3) {
+      if (val.trim().length >= 3) {
         typedUseTimer = setTimeout(recordSearchUse, 1200);
       }
+    };
+    const scheduleQuerySync = () => {
+      syncQueryFromInput(false);
+      requestAnimationFrame(() => syncQueryFromInput(false));
+      setTimeout(() => syncQueryFromInput(false), 50);
+    };
+    const startQuerySyncPoll = () => {
+      if (querySyncPoll === null && !document.hidden) {
+        querySyncPoll = setInterval(() => syncQueryFromInput(false), 250);
+      }
+    };
+    const stopQuerySyncPoll = () => {
+      if (querySyncPoll !== null) {
+        clearInterval(querySyncPoll);
+        querySyncPoll = null;
+      }
+    };
+
+    elQueryInput.addEventListener('input', () => syncQueryFromInput(false));
+    elQueryInput.addEventListener('compositionend', scheduleQuerySync);
+    elQueryInput.addEventListener('change', () => syncQueryFromInput(false));
+    elQueryInput.addEventListener('search', () => syncQueryFromInput(false));
+    elQueryInput.addEventListener('paste', () => {
+      setTimeout(() => syncQueryFromInput(false), 0);
+      setTimeout(() => syncQueryFromInput(false), 60);
     });
+    elQueryInput.addEventListener('drop', () => {
+      setTimeout(() => syncQueryFromInput(false), 0);
+      setTimeout(() => syncQueryFromInput(false), 60);
+    });
+    elQueryInput.addEventListener('keyup', () => syncQueryFromInput(false));
+    elQueryInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.isComposing) {
+        syncQueryFromInput(true);
+        setTimeout(() => syncQueryFromInput(false), 40);
+      }
+    });
+    elQueryInput.addEventListener('focus', () => syncQueryFromInput(false));
+    elQueryInput.addEventListener('blur', scheduleQuerySync);
+    window.addEventListener('pageshow', () => {
+      syncQueryFromInput(false);
+      startQuerySyncPoll();
+    });
+    window.addEventListener('load', () => syncQueryFromInput(false));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopQuerySyncPoll();
+      } else {
+        syncQueryFromInput(false);
+        startQuerySyncPoll();
+      }
+    });
+    startQuerySyncPoll();
 
     elBtnClear.addEventListener('click', () => {
       elQueryInput.value = '';
@@ -13085,7 +15078,36 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     elModalBackdrop.addEventListener('click', (e) => {
       if (e.target === elModalBackdrop) closeModal();
     });
+    if (elGuideClose) elGuideClose.addEventListener('click', closeUserGuide);
+    if (elGuideBackdrop) {
+      elGuideBackdrop.addEventListener('click', (e) => {
+        if (e.target === elGuideBackdrop) closeUserGuide();
+      });
+    }
+
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeCorrectionOverlay) {
+        e.preventDefault();
+        closeSuggestCorrectionDialog();
+        return;
+      }
+      if (e.key === 'Escape' && isGuideOpen()) {
+        e.preventDefault();
+        closeUserGuide();
+        return;
+      }
+      if (
+        e.key === '?' &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        if (isGuideOpen()) closeUserGuide();
+        else openUserGuide();
+        return;
+      }
       if (state.modalItemId !== null) {
         if (
           e.key === 'Escape' &&
@@ -13164,7 +15186,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     });
 
-    // Topbar actions
+    // Topbar & footer guide actions
+    const elBtnGuide = document.getElementById('btn-guide');
+    if (elBtnGuide) elBtnGuide.addEventListener('click', openUserGuide);
+    const elBtnFooterGuide = document.getElementById('btn-footer-guide');
+    if (elBtnFooterGuide) elBtnFooterGuide.addEventListener('click', openUserGuide);
+
     document.getElementById('btn-share').addEventListener('click', async () => {
       updateUrlState();
       await copyTextToClipboard(buildShareableUrl());
