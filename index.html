@@ -7893,7 +7893,14 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
   }
 
-  function recordRetrievalError({ itemId = null, source = 'API', url = '', message = '', page = 0 }) {
+  function recordRetrievalError({
+    itemId = null,
+    source = 'API',
+    url = '',
+    message = '',
+    page = 0,
+    scope = 'modal',
+  }) {
     const cleanUrl = String(url || '').trim();
     const cleanMsg = String(message || 'Retrieval failed').trim();
     const entry = {
@@ -7901,6 +7908,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       url: cleanUrl,
       message: cleanMsg,
       page: Number(page) || 0,
+      scope: scope === 'viewer' ? 'viewer' : 'modal',
       at: new Date().toISOString(),
     };
     const dedupeKey = `${entry.source}::${entry.url}`;
@@ -8018,7 +8026,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     updateSuggestButtonsErrorBadge(itemId);
     const slot = document.getElementById('modal-error-slot');
     if (!slot) return;
-    const errs = getItemRetrievalErrors(itemId);
+    // Viewer/page errors render exclusively inside the Document Viewer page area
+    // so they are never duplicated at the top of the modal.
+    const errs = getItemRetrievalErrors(itemId).filter((e) => e.scope !== 'viewer');
     if (errs.length === 0) {
       slot.innerHTML = '';
       return;
@@ -11722,28 +11732,86 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     return m ? m[1] : '';
   }
 
+  const iiifPatternCache = new Map();
+  const IIIF_PAGE_SCHEMES = [
+    { tag: '', start: 1, pad: 4, ext: '.jpg' },       // __0001.jpg (standard modern)
+    { tag: 'page_', start: 0, pad: 2, ext: '.jpg' },  // __page_00.jpg .. __page_100.jpg (early 2015-2016 scans)
+    { tag: 'page_', start: 1, pad: 2, ext: '.jpg' },  // __page_01.jpg
+    { tag: 'page_', start: 0, pad: 3, ext: '.jpg' },  // __page_000.jpg
+    { tag: 'page_', start: 1, pad: 4, ext: '.jpg' },  // __page_0001.jpg
+    { tag: '', start: 0, pad: 4, ext: '.jpg' },       // __0000.jpg
+    { tag: '', start: 1, pad: 3, ext: '.jpg' },       // __001.jpg
+    { tag: '', start: 1, pad: 2, ext: '.jpg' },       // __01.jpg
+    { tag: 'page_', start: 0, pad: 1, ext: '.jpg' },  // __page_0.jpg
+    { tag: 'page_', start: 1, pad: 1, ext: '.jpg' },  // __page_1.jpg
+  ];
+
+  function buildIiifPageBase(prefix, scheme, zeroBasedIdx) {
+    const numStr = String(scheme.start + zeroBasedIdx).padStart(scheme.pad, '0');
+    return `https://iiif.gpura.org/iiif/3/${encodeURIComponent(prefix)}__${scheme.tag}${numStr}${scheme.ext}`;
+  }
+
+  async function probeIiifInfoExists(baseUrl) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+    try {
+      const resp = await fetch(`${baseUrl}/info.json`, {
+        method: 'HEAD',
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      return resp.ok;
+    } catch (_) {
+      return false;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function detectIiifPageScheme(prefix) {
+    if (iiifPatternCache.has(prefix)) return iiifPatternCache.get(prefix);
+    const primary = IIIF_PAGE_SCHEMES[0];
+    if (await probeIiifInfoExists(buildIiifPageBase(prefix, primary, 0))) {
+      iiifPatternCache.set(prefix, primary);
+      return primary;
+    }
+    const alts = IIIF_PAGE_SCHEMES.slice(1);
+    const results = await Promise.all(
+      alts.map((scheme) => probeIiifInfoExists(buildIiifPageBase(prefix, scheme, 0)))
+    );
+    const hitIdx = results.findIndex(Boolean);
+    const chosen = hitIdx >= 0 ? alts[hitIdx] : primary;
+    if (hitIdx >= 0) {
+      iiifPatternCache.set(prefix, chosen);
+    }
+    return chosen;
+  }
+
+  function extractManifestCanvasPages(manifest) {
+    const canvases = Array.isArray(manifest && manifest.items) ? manifest.items : [];
+    const pages = [];
+    for (let i = 0; i < canvases.length; i++) {
+      const c = canvases[i];
+      const pageItems = c && c.items;
+      const annos = pageItems && pageItems[0] && pageItems[0].items;
+      const body = annos && annos[0] && annos[0].body;
+      const base = extractIiifImageBase(body && body.id);
+      const width = Number((body && body.width) || (c && c.width)) || 0;
+      if (base) pages.push({ base, width });
+    }
+    return pages;
+  }
+
   async function resolveIiifPageBases(iiifEntry, totalHint, itemSlug, itemId) {
     if (!iiifEntry) return [];
-    // When a same-origin proxy is present, read exact IIIF v3 manifest canvases
-    // including native canvas widths so we never request upscaled widths (IIIF v3 HTTP 400).
+    // 1. When a same-origin proxy is present, read exact IIIF v3 manifest canvases
+    //    including native canvas widths so we never request upscaled widths (IIIF v3 HTTP 400).
     if (state.hasLiveProxy && iiifEntry.manifest) {
       try {
         const resp = await fetch(
           `/api/catalog/iiif?url=${encodeURIComponent(iiifEntry.manifest)}`
         );
         if (resp.ok) {
-          const manifest = await resp.json();
-          const canvases = Array.isArray(manifest && manifest.items) ? manifest.items : [];
-          const pages = [];
-          for (let i = 0; i < canvases.length; i++) {
-            const c = canvases[i];
-            const pageItems = c && c.items;
-            const annos = pageItems && pageItems[0] && pageItems[0].items;
-            const body = annos && annos[0] && annos[0].body;
-            const base = extractIiifImageBase(body && body.id);
-            const width = Number((body && body.width) || (c && c.width)) || 0;
-            if (base) pages.push({ base, width });
-          }
+          const pages = extractManifestCanvasPages(await resp.json());
           if (pages.length > 0) {
             if (itemId) clearRetrievalError({ itemId, source: 'IIIF Manifest' });
             return pages;
@@ -11774,11 +11842,21 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           });
         }
       }
+    } else if (iiifEntry.manifest) {
+      // 2. On static hosts (e.g. GitHub Pages), try direct manifest fetch first in case
+      //    artifacts.gpura.org enables CORS; fall through silently to Level-2 probing if blocked.
+      try {
+        const resp = await fetch(iiifEntry.manifest);
+        if (resp.ok) {
+          const pages = extractManifestCanvasPages(await resp.json());
+          if (pages.length > 0) return pages;
+        }
+      } catch (_) {}
     }
 
-    // Direct zero-CORS fallback via iiif.gpura.org Level 2 Image API (sends ACAO: *).
-    // Extract image prefix from manifest filename first (handles newer items where
-    // iiifEntry.title is human-readable rather than the file slug).
+    // 3. Direct zero-CORS fallback via iiif.gpura.org Level 2 Image API (sends ACAO: *).
+    //    Extract image prefix from manifest filename first, then auto-probe the actual
+    //    page filename convention (e.g. __0001.jpg vs early-archive __page_00.jpg).
     const manifestMatch = String(iiifEntry.manifest || '').match(/\/([^/]+)-manifest\.json(?:\?.*)?$/i);
     const prefix = (
       (manifestMatch && decodeURIComponent(manifestMatch[1])) ||
@@ -11796,11 +11874,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
       return [];
     }
+    const scheme = await detectIiifPageScheme(prefix);
     const count = Math.max(1, Math.min(Number(totalHint) || 12, 2000));
     const pages = [];
-    for (let p = 1; p <= count; p++) {
+    for (let i = 0; i < count; i++) {
       pages.push({
-        base: `https://iiif.gpura.org/iiif/3/${encodeURIComponent(prefix)}__${String(p).padStart(4, '0')}.jpg`,
+        base: buildIiifPageBase(prefix, scheme, i),
         width: 0,
       });
     }
@@ -13334,6 +13413,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           url: pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '',
           message: missingMsg,
           page: currentPageNum(),
+          scope: 'viewer',
         });
         pdfFallbackPane.innerHTML = `
           <div class="retrieval-error-banner" role="alert">
@@ -13549,6 +13629,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           url: pdfErrUrl,
           message: errDetail,
           page: idx + 1,
+          scope: 'viewer',
         });
         loadNativePdfIframe(
           hasIiif
@@ -13613,6 +13694,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             url: maxUrl,
             message: initialMsg,
             page: idx + 1,
+            scope: 'viewer',
           });
           showViewerError(pageSource, maxUrl, `${initialMsg} — checking status…`, retryThisPage);
           probeUrlErrorDetail(maxUrl).then((detail) => {
@@ -13623,6 +13705,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               url: maxUrl,
               message: detail,
               page: idx + 1,
+              scope: 'viewer',
             });
             showViewerError(pageSource, maxUrl, detail, retryThisPage);
           });
