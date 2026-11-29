@@ -11951,10 +11951,29 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     }
 
-    // 2. Direct CDN PDF URL fallback for static/offline hosts.
+    // 2. Direct CDN PDF URL fallback for static/offline hosts (e.g. GitHub Pages).
+    //    gpura.org/archive/files/<id>/ sets X-Frame-Options: SAMEORIGIN and has no
+    //    CORS headers, so static hosts map known archive buckets directly:
+    //    - Legacy Omeka file IDs (<= 2617) live on DigitalOcean Spaces under
+    //      /original/<40-hex-sha1>.pdf matching the item's Omeka thumbnail hash.
+    //    - Newer file IDs (>= 2618) live on artifacts.keraladigitalarchive.org/public/<slug>/<slug>.pdf.
     if (!rawUrl.startsWith('https://gpura.org/')) {
       pdfResolvedCache.set(rawUrl, rawUrl);
       return rawUrl;
+    }
+    const fileIdMatch = rawUrl.match(/^https:\/\/gpura\.org\/archive\/files\/(\d+)\/?$/i);
+    const fileId = fileIdMatch ? parseInt(fileIdMatch[1], 10) : 0;
+    if (fileId > 0 && fileId <= 2617) {
+      const it = itemId ? ITEMS_BY_ID.get(Number(itemId)) : null;
+      const thumbSrc = (it && (it.thumbLarge || it.thumbMedium)) || '';
+      const shaMatch = String(thumbSrc).match(/\/([0-9a-f]{40})\.[a-z]+$/i);
+      if (shaMatch) {
+        const legacyPdf = `https://kerala-digital-archive.sgp1.digitaloceanspaces.com/original/${shaMatch[1]}.pdf`;
+        pdfResolvedCache.set(rawUrl, legacyPdf);
+        return legacyPdf;
+      }
+      // Do not guess artifacts.keraladigitalarchive.org for legacy IDs (returns S3 AccessDenied XML)
+      return '';
     }
     if (itemSlug) {
       const guess = `https://artifacts.keraladigitalarchive.org/public/${encodeURIComponent(itemSlug)}/${encodeURIComponent(itemSlug)}.pdf`;
@@ -13405,12 +13424,15 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         resolvedDirectPdfUrl || (await resolveFramelessPdfUrl(pdfFile, itemSlug, itemId));
       resolvedDirectPdfUrl = directUrl;
       if (state.modalItemId !== activeId || destroyed) return;
+      const rawPdfHref = pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '';
       if (!directUrl) {
-        const missingMsg = errorDetail || 'Could not resolve direct PDF URL';
+        const missingMsg =
+          errorDetail ||
+          'Embedded PDF preview is unavailable because gpura.org blocks cross-origin framing (X-Frame-Options: SAMEORIGIN) and the direct CDN PDF URL could not be resolved without CORS.';
         recordRetrievalError({
           itemId,
           source: 'PDF Viewer',
-          url: pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '',
+          url: rawPdfHref,
           message: missingMsg,
           page: currentPageNum(),
           scope: 'viewer',
@@ -13418,17 +13440,17 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         pdfFallbackPane.innerHTML = `
           <div class="retrieval-error-banner" role="alert">
             <div class="retrieval-error-head">
-              <span class="retrieval-error-title">⚠ PDF retrieval error</span>
+              <span class="retrieval-error-title">⚠ Embedded PDF preview unavailable</span>
               <div class="retrieval-error-actions">
+                <a class="retrieval-error-btn" href="${escapeHtml(rawPdfHref)}" target="_blank" rel="noopener noreferrer">Open / Download PDF ↗</a>
                 <button type="button" class="retrieval-error-btn" id="doc-pdf-err-copy">Copy error</button>
                 <button type="button" class="retrieval-error-btn is-primary" id="doc-pdf-err-suggest">✎ Suggest correction</button>
               </div>
             </div>
             <div class="retrieval-error-item">
               <div class="retrieval-error-msg">${escapeHtml(missingMsg)}</div>
-              <div class="retrieval-error-url">${escapeHtml(pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '')}</div>
+              <div class="retrieval-error-url">${escapeHtml(rawPdfHref)}</div>
             </div>
-            <div><a href="${escapeHtml(pdfFile.url)}" target="_blank" rel="noopener noreferrer">Open PDF directly ↗</a></div>
           </div>
         `;
         const cBtn = pdfFallbackPane.querySelector('#doc-pdf-err-copy');
@@ -13437,7 +13459,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             await copyTextToClipboard(
               formatRetrievalErrorLine({
                 source: 'PDF Viewer',
-                url: pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '',
+                url: rawPdfHref,
                 message: missingMsg,
               })
             );
@@ -13452,7 +13474,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               openSuggestCorrectionDialog(currentItem, {
                 page: currentPageNum(),
                 mode: 'pdf',
-                pdfUrl: pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '',
+                pdfUrl: rawPdfHref,
                 fromViewer: true,
               });
             }
@@ -13462,16 +13484,17 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
       const canSwitchBack = Boolean(state.hasPdfProxy || pdfDoc);
       const errSnippet = errorDetail
-        ? `<span class="pdf-err-note">PDF.js load error: ${escapeHtml(errorDetail)} · </span>`
+        ? `<span class="pdf-err-note">${escapeHtml(errorDetail)} · </span>`
         : '';
+      const workingPdfLink = rawPdfHref || directUrl;
       pdfFallbackPane.innerHTML = `
         <iframe class="doc-pdf-frame" src="${escapeHtml(directUrl)}#page=${currentPageNum()}&toolbar=1&navpanes=0&view=FitH" allowfullscreen title="${escapeHtml(itemTitle)} PDF viewer"></iframe>
         <div class="doc-pdf-foot">
-          <span>${errSnippet}${escapeHtml(reasonNote || 'Browser PDF viewer · zoom, rotate, and text search inside PDF')}</span>
+          <span>${errSnippet}${escapeHtml(reasonNote || 'Showing browser PDF viewer · if blank or AccessDenied, use Open PDF')}</span>
           <span class="iiif-zoom-actions">
             ${errorDetail ? '<button type="button" class="doc-link-inline-btn" id="doc-pdf-foot-suggest">✎ Report error</button>' : ''}
             ${canSwitchBack ? '<button type="button" class="doc-link-inline-btn" id="doc-back-annot-pdf">Annotate PDF</button>' : ''}
-            <a href="${escapeHtml(directUrl)}" target="_blank" rel="noopener noreferrer">Open PDF in new tab ↗</a>
+            <a href="${escapeHtml(workingPdfLink)}" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
           </span>
         </div>
       `;
@@ -13620,9 +13643,21 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         hidePageLoader();
         pdfLoadingNote.classList.add('is-hidden');
         surfaceEl.classList.remove('is-hidden');
-        const errDetail = formatFetchNetworkError(err);
-        const pdfErrUrl =
-          resolvedDirectPdfUrl || (pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '');
+        const rawPdfUrl = pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '';
+        const pdfErrUrl = resolvedDirectPdfUrl || rawPdfUrl;
+        const rawErrStr = String((err && err.message) || err || '');
+        const isCorsBlocked =
+          !state.hasPdfProxy &&
+          Boolean(resolvedDirectPdfUrl) &&
+          (!err || !err.status) &&
+          /failed to fetch|load failed|network|unknownerrorexception|missingpdf|cors/i.test(
+            `${(err && err.name) || ''} ${rawErrStr}`
+          );
+        const errDetail = isCorsBlocked
+          ? 'Annotatable PDF viewer blocked by missing CORS header (Access-Control-Allow-Origin) on PDF host'
+          : !resolvedDirectPdfUrl
+            ? 'Embedded PDF unavailable: gpura.org blocks cross-origin framing (X-Frame-Options: SAMEORIGIN) and the direct CDN URL could not be resolved'
+            : formatFetchNetworkError(err);
         recordRetrievalError({
           itemId,
           source: 'PDF Viewer',
@@ -13633,7 +13668,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         });
         loadNativePdfIframe(
           hasIiif
-            ? 'Showing browser PDF viewer (switch to Pages tab to annotate & share page marks)'
+            ? 'Showing browser PDF viewer (use Pages tab to annotate & share page marks)'
             : 'Showing browser PDF viewer · zoom, rotate, and search inside PDF',
           errDetail
         );
@@ -14505,10 +14540,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       siblings.length > 1
         ? renderMetaCell('Series', formatScriptHtml(it.seriesInfo.displayTitle))
         : '',
-      renderMetaCell(
-        'Archive Link',
-        `<a href="${escapeHtml(it.itemUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.itemUrl.replace(/^https?:\/\//, ''))} ↗</a>`
-      ),
     ]
       .filter(Boolean)
       .join('');
@@ -14534,7 +14565,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         <div id="modal-error-slot"></div>
 
         <div class="modal-actions" id="modal-actions">
-          <a class="btn-primary-link" href="${escapeHtml(it.itemUrl)}" target="_blank" rel="noopener noreferrer">
+          <a class="btn-primary-link" href="${escapeHtml(it.itemUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(it.itemUrl.replace(/^https?:\/\//, ''))}">
             Open Book Reader ↗
           </a>
           <span id="modal-pdf-slot"></span>
