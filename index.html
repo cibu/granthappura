@@ -4037,7 +4037,9 @@ html[data-theme="dark"] .blog-card {
 }
 
 .correction-card {
-  width: min(540px, 100%);
+  width: min(560px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
   background: var(--white);
   color: var(--ink);
   border: 1px solid var(--line-strong);
@@ -4172,7 +4174,8 @@ html[data-theme="dark"] .blog-card {
   font-size: 11px;
   line-height: 1.4;
   white-space: pre-wrap;
-  word-break: break-all;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 .correction-api-preview.is-muted {
@@ -4184,8 +4187,213 @@ html[data-theme="dark"] .blog-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px 12px;
   padding-top: 4px;
+}
+
+.correction-error-callout {
+  border: 1px solid color-mix(in srgb, var(--err-crimson, #b91c1c) 38%, var(--line));
+  background: color-mix(in srgb, var(--err-crimson, #b91c1c) 7%, var(--paper));
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.correction-error-callout-title {
+  font-weight: 600;
+  color: var(--err-crimson, #b91c1c);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.correction-error-callout-list {
+  margin: 0;
+  padding-left: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  max-height: 110px;
+  overflow-y: auto;
+  color: var(--soft);
+}
+
+/* =========================================================================
+   Retrieval Error Banners (Main Page, Item Modal, Document Viewer)
+   ========================================================================= */
+
+:root {
+  --err-crimson: #b91c1c;
+}
+
+[data-theme="dark"] {
+  --err-crimson: #f87171;
+}
+
+.retrieval-error-banner {
+  border: 1px solid color-mix(in srgb, var(--err-crimson) 40%, var(--line));
+  border-left: 3.5px solid var(--err-crimson);
+  background: color-mix(in srgb, var(--err-crimson) 7%, var(--white));
+  border-radius: 8px;
+  padding: 10px 13px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.retrieval-error-banner.is-hidden {
+  display: none;
+}
+
+.retrieval-error-global {
+  margin: 0 0 14px;
+}
+
+.retrieval-error-modal {
+  margin: 10px 0 4px;
+}
+
+.retrieval-error-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.retrieval-error-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--err-crimson);
+  font-size: 13px;
+}
+
+.retrieval-error-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.retrieval-error-btn {
+  border: 1px solid color-mix(in srgb, var(--err-crimson) 35%, var(--line-strong));
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 3px 9px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.retrieval-error-btn:hover {
+  border-color: var(--err-crimson);
+  color: var(--err-crimson);
+  background: color-mix(in srgb, var(--err-crimson) 8%, var(--white));
+}
+
+.retrieval-error-btn.is-primary {
+  background: var(--err-crimson);
+  border-color: var(--err-crimson);
+  color: #fff;
+}
+
+[data-theme="dark"] .retrieval-error-btn.is-primary {
+  color: #160909;
+  font-weight: 600;
+}
+
+.retrieval-error-btn.is-primary:hover {
+  filter: brightness(0.92);
+  color: #fff;
+}
+
+[data-theme="dark"] .retrieval-error-btn.is-primary:hover {
+  color: #160909;
+}
+
+.retrieval-error-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.retrieval-error-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--err-crimson) 18%, var(--line));
+}
+
+.retrieval-error-msg {
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.retrieval-error-source {
+  font-weight: 600;
+  color: var(--err-crimson);
+  margin-right: 4px;
+}
+
+.retrieval-error-url {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+  word-break: normal;
+  user-select: all;
+}
+
+.doc-viewer-error {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 22;
+  width: min(560px, calc(100% - 28px));
+  box-shadow: var(--shadow-lg, 0 12px 32px rgba(14, 21, 34, 0.28));
+}
+
+.suggest-error-badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--err-crimson);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+[data-theme="dark"] .suggest-error-badge {
+  color: #160909;
+  font-weight: 700;
+}
+
+.doc-pdf-foot .pdf-err-note {
+  color: var(--err-crimson);
+  font-weight: 500;
 }
 
 .correction-direct-link {
@@ -4874,6 +5082,14 @@ html[data-theme="dark"] .blog-card {
           </div>
         </div>
       </section>
+
+      <!-- Global API Retrieval Error Banner (hidden unless a live API call fails) -->
+      <section
+        class="retrieval-error-banner retrieval-error-global is-hidden"
+        id="global-error-banner"
+        role="alert"
+        aria-live="polite"
+      ></section>
 
       <!-- 3. Interactive Charts (directly on canvas — no nested wrapper box) -->
       <section class="charts-grid" id="charts-grid" aria-label="Archive Charts">
@@ -7394,6 +7610,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     syncActive: false,
     syncRefreshed: false,
     itemDetailCache: new Map(),
+    globalRetrievalErrors: [],
+    itemRetrievalErrors: new Map(),
     modalItemId: null,
     modalNavList: [],
   };
@@ -7401,6 +7619,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   // DOM References
   const elMetaLine = document.getElementById('catalog-meta-line');
   const elFooterSync = document.getElementById('footer-sync-note');
+  const elGlobalErrorBanner = document.getElementById('global-error-banner');
   const elQueryInput = document.getElementById('query-input');
   const elBtnClear = document.getElementById('btn-clear-query');
   const elExamplesRow = document.getElementById('examples-row');
@@ -7557,6 +7776,305 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     try {
       localStorage.setItem(key, val);
     } catch (_) {}
+  }
+
+  // -------------------------------------------------------------------------
+  // Retrieval Error Tracking, Display & Suggestion Integration
+  // -------------------------------------------------------------------------
+
+  async function formatFetchHttpError(resp) {
+    const base = `HTTP ${resp.status}${resp.statusText ? ' ' + resp.statusText : ''}`;
+    try {
+      const txt = (await resp.clone().text()).trim();
+      if (txt) {
+        if (txt.startsWith('{') || txt.startsWith('[')) {
+          try {
+            const j = JSON.parse(txt);
+            const detail =
+              (j && (j.detail || j.error || j.message || (Array.isArray(j.errors) && j.errors[0]))) ||
+              '';
+            if (detail && typeof detail === 'string') {
+              return `${base} — ${detail.slice(0, 140)}`;
+            }
+          } catch (_) {}
+        } else if (!/^<!doctype|^<html/i.test(txt)) {
+          const snippet = txt.replace(/\s+/g, ' ').slice(0, 120);
+          if (snippet) return `${base} — ${snippet}`;
+        }
+      }
+    } catch (_) {}
+    return base;
+  }
+
+  function formatFetchNetworkError(err) {
+    if (!err) return 'Network/CORS error';
+    if (err.name === 'AbortError') return 'Request timed out';
+    const status = err.status || err.statusCode;
+    const rawMsg = String(err.message || err).replace(/\s+/g, ' ').trim();
+    if (status) {
+      return `HTTP ${status}${rawMsg ? ' — ' + rawMsg.slice(0, 140) : ''}`;
+    }
+    if (/failed to fetch|load failed|networkerror|network error/i.test(rawMsg)) {
+      return `Network/CORS error (${rawMsg})`;
+    }
+    return rawMsg.slice(0, 180) || 'Unexpected retrieval error';
+  }
+
+  async function probeUrlErrorDetail(url) {
+    if (!url) return 'Resource failed to load';
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+    try {
+      let resp = await fetch(url, { method: 'HEAD', signal: ctrl ? ctrl.signal : undefined });
+      if (resp.status === 405) {
+        resp = await fetch(url, { method: 'GET', signal: ctrl ? ctrl.signal : undefined });
+      }
+      if (!resp.ok) {
+        return await formatFetchHttpError(resp);
+      }
+      return `Image/resource decode failed (HTTP ${resp.status})`;
+    } catch (err) {
+      return formatFetchNetworkError(err);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  function formatRetrievalErrorLine(err) {
+    if (!err) return '';
+    const src = err.source || 'Retrieval';
+    const msg = err.message || 'Unknown error';
+    return err.url ? `[${src}] ${msg} — ${err.url}` : `[${src}] ${msg}`;
+  }
+
+  function getItemRetrievalErrors(itemId) {
+    if (itemId === null || itemId === undefined) return [];
+    const list = state.itemRetrievalErrors.get(Number(itemId));
+    return Array.isArray(list) ? list.slice() : [];
+  }
+
+  function getSuggestionRetrievalErrors(itemId) {
+    const merged = [];
+    const seen = new Set();
+    const pushUnique = (e) => {
+      if (!e) return;
+      const key = `${e.source || ''}::${e.url || ''}::${e.message || ''}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      merged.push(e);
+    };
+    const itemErrs = getItemRetrievalErrors(itemId);
+    for (let i = 0; i < itemErrs.length; i++) pushUnique(itemErrs[i]);
+    for (let i = 0; i < state.globalRetrievalErrors.length; i++) {
+      pushUnique(state.globalRetrievalErrors[i]);
+    }
+    return merged;
+  }
+
+  function updateSuggestButtonsErrorBadge(itemId) {
+    if (state.modalItemId !== Number(itemId)) return;
+    const count = getSuggestionRetrievalErrors(itemId).length;
+    const badgeHtml = count > 0 ? `<span class="suggest-error-badge">${count}</span>` : '';
+    const modalBtn = document.getElementById('btn-suggest-correction');
+    if (modalBtn) {
+      modalBtn.innerHTML = `✎ Suggest correction${badgeHtml}`;
+      modalBtn.title =
+        count > 0
+          ? `Report ${count} captured retrieval ${count === 1 ? 'error' : 'errors'} or metadata issue via gpura.org`
+          : 'Report a metadata or scan issue via gpura.org';
+    }
+    const viewerBtn = document.getElementById('doc-suggest-btn');
+    if (viewerBtn) {
+      viewerBtn.innerHTML = `✎ Suggest correction${badgeHtml}`;
+      viewerBtn.title =
+        count > 0
+          ? `Report ${count} captured retrieval ${count === 1 ? 'error' : 'errors'} or scan issue on gpura.org`
+          : 'Report a scan or metadata issue on gpura.org';
+    }
+  }
+
+  function recordRetrievalError({ itemId = null, source = 'API', url = '', message = '', page = 0 }) {
+    const cleanUrl = String(url || '').trim();
+    const cleanMsg = String(message || 'Retrieval failed').trim();
+    const entry = {
+      source: String(source || 'API').trim(),
+      url: cleanUrl,
+      message: cleanMsg,
+      page: Number(page) || 0,
+      at: new Date().toISOString(),
+    };
+    const dedupeKey = `${entry.source}::${entry.url}`;
+
+    if (itemId !== null && itemId !== undefined) {
+      const id = Number(itemId);
+      const list = state.itemRetrievalErrors.get(id) || [];
+      const idx = list.findIndex((e) => `${e.source}::${e.url}` === dedupeKey);
+      if (idx >= 0) list[idx] = entry;
+      else list.push(entry);
+      state.itemRetrievalErrors.set(id, list);
+      if (state.modalItemId === id) {
+        renderModalRetrievalErrors(id);
+      }
+      return entry;
+    }
+
+    const idx = state.globalRetrievalErrors.findIndex(
+      (e) => `${e.source}::${e.url}` === dedupeKey
+    );
+    if (idx >= 0) state.globalRetrievalErrors[idx] = entry;
+    else state.globalRetrievalErrors.push(entry);
+    renderGlobalRetrievalErrors();
+    if (state.modalItemId !== null) {
+      updateSuggestButtonsErrorBadge(state.modalItemId);
+    }
+    return entry;
+  }
+
+  function clearRetrievalError({ itemId = null, source = '', url = '', page = 0 }) {
+    const matches = (e) => {
+      if (source && e.source !== source) return false;
+      if (url && e.url !== url) return false;
+      if (page && e.page !== Number(page)) return false;
+      return true;
+    };
+    if (itemId !== null && itemId !== undefined) {
+      const id = Number(itemId);
+      const list = state.itemRetrievalErrors.get(id);
+      if (!list) return;
+      const next = list.filter((e) => !matches(e));
+      if (next.length === 0) state.itemRetrievalErrors.delete(id);
+      else state.itemRetrievalErrors.set(id, next);
+      if (state.modalItemId === id) {
+        renderModalRetrievalErrors(id);
+      }
+      return;
+    }
+    state.globalRetrievalErrors = state.globalRetrievalErrors.filter((e) => !matches(e));
+    renderGlobalRetrievalErrors();
+    if (state.modalItemId !== null) {
+      updateSuggestButtonsErrorBadge(state.modalItemId);
+    }
+  }
+
+  function renderGlobalRetrievalErrors() {
+    if (!elGlobalErrorBanner) return;
+    const errs = state.globalRetrievalErrors;
+    if (!errs || errs.length === 0) {
+      elGlobalErrorBanner.innerHTML = '';
+      elGlobalErrorBanner.classList.add('is-hidden');
+      return;
+    }
+    const copyPayload = errs.map(formatRetrievalErrorLine).join('\n');
+    elGlobalErrorBanner.innerHTML = `
+      <div class="retrieval-error-head">
+        <span class="retrieval-error-title">⚠ Archive API retrieval ${errs.length === 1 ? 'error' : `errors (${errs.length})`}</span>
+        <div class="retrieval-error-actions">
+          <button type="button" class="retrieval-error-btn" id="global-err-copy">Copy error</button>
+          <button type="button" class="retrieval-error-btn" id="global-err-retry">Retry sync</button>
+          <button type="button" class="retrieval-error-btn" id="global-err-dismiss" aria-label="Dismiss">×</button>
+        </div>
+      </div>
+      <ul class="retrieval-error-list">
+        ${errs
+          .map(
+            (e) => `
+          <li class="retrieval-error-item">
+            <div class="retrieval-error-msg"><span class="retrieval-error-source">${escapeHtml(e.source)}:</span> ${escapeHtml(e.message)}</div>
+            ${e.url ? `<div class="retrieval-error-url">${escapeHtml(e.url)}</div>` : ''}
+          </li>`
+          )
+          .join('')}
+      </ul>
+    `;
+    elGlobalErrorBanner.classList.remove('is-hidden');
+
+    const copyBtn = elGlobalErrorBanner.querySelector('#global-err-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        await copyTextToClipboard(copyPayload);
+        showToast('Error message copied to clipboard');
+      });
+    }
+    const retryBtn = elGlobalErrorBanner.querySelector('#global-err-retry');
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => {
+        state.globalRetrievalErrors = [];
+        renderGlobalRetrievalErrors();
+        refreshCatalogInBackground(true);
+      });
+    }
+    const dismissBtn = elGlobalErrorBanner.querySelector('#global-err-dismiss');
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', () => {
+        state.globalRetrievalErrors = [];
+        renderGlobalRetrievalErrors();
+        if (state.modalItemId !== null) updateSuggestButtonsErrorBadge(state.modalItemId);
+      });
+    }
+  }
+
+  function renderModalRetrievalErrors(itemId) {
+    if (state.modalItemId !== Number(itemId)) return;
+    updateSuggestButtonsErrorBadge(itemId);
+    const slot = document.getElementById('modal-error-slot');
+    if (!slot) return;
+    const errs = getItemRetrievalErrors(itemId);
+    if (errs.length === 0) {
+      slot.innerHTML = '';
+      return;
+    }
+    const copyPayload = errs.map(formatRetrievalErrorLine).join('\n');
+    const it = ITEMS_BY_ID.get(Number(itemId));
+    slot.innerHTML = `
+      <div class="retrieval-error-banner retrieval-error-modal" role="alert">
+        <div class="retrieval-error-head">
+          <span class="retrieval-error-title">⚠ Retrieval ${errs.length === 1 ? 'error' : `errors (${errs.length})`}</span>
+          <div class="retrieval-error-actions">
+            <button type="button" class="retrieval-error-btn" id="modal-err-copy">Copy error</button>
+            <button type="button" class="retrieval-error-btn" id="modal-err-retry">Retry</button>
+            <button type="button" class="retrieval-error-btn is-primary" id="modal-err-report">✎ Suggest correction</button>
+          </div>
+        </div>
+        <ul class="retrieval-error-list">
+          ${errs
+            .map(
+              (e) => `
+            <li class="retrieval-error-item">
+              <div class="retrieval-error-msg"><span class="retrieval-error-source">${escapeHtml(e.source)}:</span> ${escapeHtml(e.message)}</div>
+              ${e.url ? `<div class="retrieval-error-url">${escapeHtml(e.url)}</div>` : ''}
+            </li>`
+            )
+            .join('')}
+        </ul>
+      </div>
+    `;
+
+    const copyBtn = slot.querySelector('#modal-err-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        await copyTextToClipboard(copyPayload);
+        showToast('Error message copied to clipboard');
+      });
+    }
+    const retryBtn = slot.querySelector('#modal-err-retry');
+    if (retryBtn && it) {
+      retryBtn.addEventListener('click', () => {
+        const cacheKey = it.slug ? `v3:${it.slug}` : `id:${it.id}`;
+        state.itemDetailCache.delete(cacheKey);
+        state.itemRetrievalErrors.delete(it.id);
+        openItemModal(it.id);
+      });
+    }
+    const reportBtn = slot.querySelector('#modal-err-report');
+    if (reportBtn && it) {
+      reportBtn.addEventListener('click', () => {
+        const viewerErr = errs.find((e) => e.page > 0);
+        openSuggestCorrectionDialog(it, {
+          fromViewer: Boolean(viewerErr),
+          page: viewerErr ? viewerErr.page : 0,
+        });
+      });
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -7797,15 +8315,30 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       let latestAddedSeen = CATALOG.latestAdded || '';
       let reachedKnown = false;
       let anySuccess = false;
+      let syncErrorRecorded = false;
 
       for (let page = 1; page <= MAX_DELTA_PAGES; page++) {
         const url = `${apiBase}/items/?sort=newest&per_page=100&page=${page}`;
         let data = null;
         try {
           const resp = await fetch(url, { cache: 'no-cache' });
-          if (!resp.ok) break;
+          if (!resp.ok) {
+            recordRetrievalError({
+              source: 'Catalog Sync API',
+              url,
+              message: await formatFetchHttpError(resp),
+            });
+            syncErrorRecorded = true;
+            break;
+          }
           data = await resp.json();
-        } catch (_) {
+        } catch (err) {
+          recordRetrievalError({
+            source: 'Catalog Sync API',
+            url,
+            message: formatFetchNetworkError(err),
+          });
+          syncErrorRecorded = true;
           break;
         }
         const pageItems = Array.isArray(data && data.results)
@@ -7835,6 +8368,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
 
       if (!anySuccess) return;
+      if (!syncErrorRecorded) {
+        clearRetrievalError({ source: 'Catalog Sync API' });
+      }
 
       const todayIso = new Date().toISOString().slice(0, 10);
       if (newRows.length === 0) {
@@ -7877,7 +8413,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         `Catalog updated (+${newRows.length} new archive ${newRows.length === 1 ? 'item' : 'items'})`
       );
       executeFilter(false, { preserveLimit: true });
-    } catch (_) {
+    } catch (err) {
+      recordRetrievalError({
+        source: 'Catalog Sync API',
+        url: `${apiBase}/items/?sort=newest&per_page=100&page=1`,
+        message: formatFetchNetworkError(err),
+      });
       updateHeaderStatus('');
     } finally {
       state.syncActive = false;
@@ -11083,7 +11624,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   async function fetchExtendedItemDetail(item) {
     const cacheKey = item.slug ? `v3:${item.slug}` : `id:${item.id}`;
     if (state.itemDetailCache.has(cacheKey)) {
-      return state.itemDetailCache.get(cacheKey);
+      const cachedMem = state.itemDetailCache.get(cacheKey);
+      if (cachedMem) return cachedMem;
     }
     const cachedIdb = await idbGet(IDB_STORE_ITEMS, cacheKey);
     if (cachedIdb) {
@@ -11091,21 +11633,47 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       return cachedIdb;
     }
 
+    let primaryFailed = false;
     // 1. Prefer gpura.org rich JSON detail directly over CORS when slug is available.
     if (item.slug) {
       const apiBase = normalizeGpuraOrigin(CATALOG.betaApiBase || API_BASE_DEFAULT);
+      const recordUrl = `${apiBase}/items/${encodeURIComponent(item.slug)}/`;
       try {
-        const resp = await fetch(`${apiBase}/items/${encodeURIComponent(item.slug)}/`);
+        const resp = await fetch(recordUrl);
         if (resp.ok) {
           const data = await resp.json();
           if (data && (data.slug || data.id)) {
+            clearRetrievalError({ itemId: item.id, source: 'Record API' });
             const wrapped = { _source: 'beta', data };
             state.itemDetailCache.set(cacheKey, wrapped);
             idbPut(IDB_STORE_ITEMS, cacheKey, wrapped);
             return wrapped;
           }
+          primaryFailed = true;
+          recordRetrievalError({
+            itemId: item.id,
+            source: 'Record API',
+            url: recordUrl,
+            message: 'Unexpected empty or malformed JSON response',
+          });
+        } else {
+          primaryFailed = true;
+          recordRetrievalError({
+            itemId: item.id,
+            source: 'Record API',
+            url: recordUrl,
+            message: await formatFetchHttpError(resp),
+          });
         }
-      } catch (_) {}
+      } catch (err) {
+        primaryFailed = true;
+        recordRetrievalError({
+          itemId: item.id,
+          source: 'Record API',
+          url: recordUrl,
+          message: formatFetchNetworkError(err),
+        });
+      }
     }
 
     // 2. Fallback to gpura.space / same-origin proxy for legacy Omeka records.
@@ -11113,23 +11681,37 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const urls = [];
       if (state.hasLiveProxy) urls.push(`/api/catalog/item/${item.id}`);
       urls.push(`https://gpura.space/api/item/${item.id}`);
+      let lastFallbackErr = null;
       for (const url of urls) {
         try {
           const resp = await fetch(url);
           if (resp.ok) {
             const data = await resp.json();
             if (data && data.id) {
+              clearRetrievalError({ itemId: item.id, source: 'Legacy Record API' });
               const wrapped = { _source: 'space', data };
               state.itemDetailCache.set(cacheKey, wrapped);
               idbPut(IDB_STORE_ITEMS, cacheKey, wrapped);
               return wrapped;
             }
+            lastFallbackErr = { url, message: 'Unexpected empty or malformed JSON response' };
+          } else {
+            lastFallbackErr = { url, message: await formatFetchHttpError(resp) };
           }
-        } catch (_) {}
+        } catch (err) {
+          lastFallbackErr = { url, message: formatFetchNetworkError(err) };
+        }
+      }
+      if (lastFallbackErr && (!item.slug || primaryFailed)) {
+        recordRetrievalError({
+          itemId: item.id,
+          source: 'Legacy Record API',
+          url: lastFallbackErr.url,
+          message: lastFallbackErr.message,
+        });
       }
     }
 
-    state.itemDetailCache.set(cacheKey, null);
     return null;
   }
 
@@ -11140,7 +11722,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     return m ? m[1] : '';
   }
 
-  async function resolveIiifPageBases(iiifEntry, totalHint, itemSlug) {
+  async function resolveIiifPageBases(iiifEntry, totalHint, itemSlug, itemId) {
     if (!iiifEntry) return [];
     // When a same-origin proxy is present, read exact IIIF v3 manifest canvases
     // including native canvas widths so we never request upscaled widths (IIIF v3 HTTP 400).
@@ -11162,9 +11744,36 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             const width = Number((body && body.width) || (c && c.width)) || 0;
             if (base) pages.push({ base, width });
           }
-          if (pages.length > 0) return pages;
+          if (pages.length > 0) {
+            if (itemId) clearRetrievalError({ itemId, source: 'IIIF Manifest' });
+            return pages;
+          }
+          if (itemId) {
+            recordRetrievalError({
+              itemId,
+              source: 'IIIF Manifest',
+              url: iiifEntry.manifest,
+              message: 'IIIF manifest contained 0 image canvases',
+            });
+          }
+        } else if (itemId) {
+          recordRetrievalError({
+            itemId,
+            source: 'IIIF Manifest',
+            url: iiifEntry.manifest,
+            message: await formatFetchHttpError(resp),
+          });
         }
-      } catch (_) {}
+      } catch (err) {
+        if (itemId) {
+          recordRetrievalError({
+            itemId,
+            source: 'IIIF Manifest',
+            url: iiifEntry.manifest,
+            message: formatFetchNetworkError(err),
+          });
+        }
+      }
     }
 
     // Direct zero-CORS fallback via iiif.gpura.org Level 2 Image API (sends ACAO: *).
@@ -11176,7 +11785,17 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       String(itemSlug || '').trim() ||
       String(iiifEntry.title || '').trim()
     ).trim();
-    if (!prefix) return [];
+    if (!prefix) {
+      if (itemId && iiifEntry.manifest) {
+        recordRetrievalError({
+          itemId,
+          source: 'IIIF Manifest',
+          url: iiifEntry.manifest,
+          message: 'Could not determine IIIF image prefix from manifest URL',
+        });
+      }
+      return [];
+    }
     const count = Math.max(1, Math.min(Number(totalHint) || 12, 2000));
     const pages = [];
     for (let p = 1; p <= count; p++) {
@@ -11215,7 +11834,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
   }
 
-  async function resolveFramelessPdfUrl(pdfFile, itemSlug) {
+  async function resolveFramelessPdfUrl(pdfFile, itemSlug, itemId) {
     if (!pdfFile || !pdfFile.url) return '';
     const rawUrl = normalizeGpuraOrigin(String(pdfFile.url).trim());
     if (pdfResolvedCache.has(rawUrl)) return pdfResolvedCache.get(rawUrl);
@@ -11229,11 +11848,28 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (resp.ok) {
           const data = await resp.json();
           if (data && data.url) {
+            if (itemId) clearRetrievalError({ itemId, source: 'PDF Resolve API' });
             pdfResolvedCache.set(rawUrl, data.url);
             return data.url;
           }
+        } else if (itemId) {
+          recordRetrievalError({
+            itemId,
+            source: 'PDF Resolve API',
+            url: rawUrl,
+            message: await formatFetchHttpError(resp),
+          });
         }
-      } catch (_) {}
+      } catch (err) {
+        if (itemId) {
+          recordRetrievalError({
+            itemId,
+            source: 'PDF Resolve API',
+            url: rawUrl,
+            message: formatFetchNetworkError(err),
+          });
+        }
+      }
     }
 
     // 2. Direct CDN PDF URL fallback for static/offline hosts.
@@ -11317,7 +11953,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
   }
 
-  async function fetchBlogPostPreview(urlStr) {
+  async function fetchBlogPostPreview(urlStr, opts = {}) {
     if (!urlStr) return null;
     if (blogPostCache.has(urlStr)) return blogPostCache.get(urlStr);
     const cand = extractWpPostCandidate(urlStr);
@@ -11330,7 +11966,14 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     try {
       const resp = await fetch(wpApi);
       if (!resp.ok) {
-        blogPostCache.set(urlStr, null);
+        if (opts.explicit && opts.itemId) {
+          recordRetrievalError({
+            itemId: opts.itemId,
+            source: 'Writeup API',
+            url: wpApi,
+            message: await formatFetchHttpError(resp),
+          });
+        }
         return null;
       }
       const arr = await resp.json();
@@ -11352,15 +11995,25 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         title,
         bodyHtml,
       };
+      if (opts.explicit && opts.itemId) {
+        clearRetrievalError({ itemId: opts.itemId, source: 'Writeup API' });
+      }
       blogPostCache.set(urlStr, result);
       return result;
-    } catch (_) {
-      blogPostCache.set(urlStr, null);
+    } catch (err) {
+      if (opts.explicit && opts.itemId) {
+        recordRetrievalError({
+          itemId: opts.itemId,
+          source: 'Writeup API',
+          url: wpApi,
+          message: formatFetchNetworkError(err),
+        });
+      }
       return null;
     }
   }
 
-  function renderBlogWriteupSection(blogContainer, extLinksContainer, refs, itemSlug) {
+  function renderBlogWriteupSection(blogContainer, extLinksContainer, refs, itemSlug, itemId) {
     if (!blogContainer) return;
     const dedup = new Map();
     for (let i = 0; i < refs.length; i++) {
@@ -11427,7 +12080,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
 
     const activeItemId = state.modalItemId;
-    fetchBlogPostPreview(targetBlogUrl).then((post) => {
+    fetchBlogPostPreview(targetBlogUrl, { explicit: Boolean(blogRef), itemId: itemId || activeItemId }).then((post) => {
       if (state.modalItemId !== activeItemId) return;
       if (!post || !post.bodyHtml) {
         blogContainer.innerHTML = '';
@@ -11681,6 +12334,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                 <span class="doc-spinner" aria-hidden="true"></span>
                 <span id="doc-page-loader-text">Loading page…</span>
               </div>
+              <div class="retrieval-error-banner doc-viewer-error is-hidden" id="doc-viewer-error" role="alert" aria-live="polite"></div>
               <div class="iiif-zoom-stage" id="iiif-zoom-stage" title="Double-click to zoom in Pan mode, drag to pan when zoomed, Ctrl/⌘+scroll to zoom">
                 <div class="doc-stage-canvas" id="doc-stage-canvas">
                   <div class="doc-pdf-loading-note is-hidden" id="doc-pdf-loading-note">Loading annotatable PDF page…</div>
@@ -11724,6 +12378,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const permalinkLabel = container.querySelector('#doc-permalink-label');
     const permalinkCount = container.querySelector('#doc-permalink-count');
     const viewerSuggestBtn = container.querySelector('#doc-suggest-btn');
+    const viewerErrorEl = container.querySelector('#doc-viewer-error');
     const fsToastEl = container.querySelector('#doc-fs-toast');
 
     const stripEl = container.querySelector('#iiif-strip');
@@ -12603,31 +13258,157 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       return `${base}/full/${targetW},/0/default.jpg`;
     };
 
-    const loadNativePdfIframe = async (reasonNote) => {
+    const hideViewerError = () => {
+      if (!viewerErrorEl) return;
+      viewerErrorEl.innerHTML = '';
+      viewerErrorEl.classList.add('is-hidden');
+    };
+
+    const showViewerError = (source, url, message, onRetry) => {
+      if (!viewerErrorEl || destroyed) return;
+      const line = formatRetrievalErrorLine({ source, url, message });
+      viewerErrorEl.innerHTML = `
+        <div class="retrieval-error-head">
+          <span class="retrieval-error-title">⚠ ${escapeHtml(source)} retrieval error</span>
+          <div class="retrieval-error-actions">
+            ${onRetry ? '<button type="button" class="retrieval-error-btn" id="doc-err-retry">Retry</button>' : ''}
+            <button type="button" class="retrieval-error-btn" id="doc-err-copy">Copy error</button>
+            <button type="button" class="retrieval-error-btn is-primary" id="doc-err-suggest">✎ Suggest correction</button>
+          </div>
+        </div>
+        <div class="retrieval-error-item">
+          <div class="retrieval-error-msg">${escapeHtml(message)}</div>
+          ${url ? `<div class="retrieval-error-url">${escapeHtml(url)}</div>` : ''}
+        </div>
+      `;
+      viewerErrorEl.classList.remove('is-hidden');
+      const retryBtn = viewerErrorEl.querySelector('#doc-err-retry');
+      if (retryBtn && onRetry) {
+        retryBtn.addEventListener('click', () => {
+          hideViewerError();
+          onRetry();
+        });
+      }
+      const copyBtn = viewerErrorEl.querySelector('#doc-err-copy');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          await copyTextToClipboard(line);
+          showViewerToast('Error message copied');
+        });
+      }
+      const sugBtn = viewerErrorEl.querySelector('#doc-err-suggest');
+      if (sugBtn) {
+        sugBtn.addEventListener('click', () => {
+          const currentItem = ITEMS_BY_ID.get(Number(itemId));
+          if (currentItem) {
+            const curPageObj = mode === 'iiif' && pageBases[activeIdx] ? pageBases[activeIdx] : null;
+            openSuggestCorrectionDialog(currentItem, {
+              page: currentPageNum(),
+              mode,
+              iiifImageUrl: curPageObj ? iiifUrlForPage(curPageObj, 'max') : '',
+              iiifManifest: iiifManifest || '',
+              pdfUrl: pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '',
+              fromViewer: true,
+            });
+          }
+        });
+      }
+    };
+
+    const loadNativePdfIframe = async (reasonNote, errorDetail) => {
       pdfUseNative = true;
       canvasPane.classList.add('is-hidden');
       pdfFallbackPane.classList.remove('is-hidden');
-      if (nativePdfLoaded) return;
+      if (nativePdfLoaded && !errorDetail) return;
       nativePdfLoaded = true;
       const activeId = state.modalItemId;
-      const directUrl = resolvedDirectPdfUrl || (await resolveFramelessPdfUrl(pdfFile, itemSlug));
+      const directUrl =
+        resolvedDirectPdfUrl || (await resolveFramelessPdfUrl(pdfFile, itemSlug, itemId));
       resolvedDirectPdfUrl = directUrl;
       if (state.modalItemId !== activeId || destroyed) return;
       if (!directUrl) {
-        pdfFallbackPane.innerHTML = `<div class="doc-pdf-status">Embedded PDF unavailable — <a href="${escapeHtml(pdfFile.url)}" target="_blank" rel="noopener noreferrer">Open PDF directly ↗</a></div>`;
+        const missingMsg = errorDetail || 'Could not resolve direct PDF URL';
+        recordRetrievalError({
+          itemId,
+          source: 'PDF Viewer',
+          url: pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '',
+          message: missingMsg,
+          page: currentPageNum(),
+        });
+        pdfFallbackPane.innerHTML = `
+          <div class="retrieval-error-banner" role="alert">
+            <div class="retrieval-error-head">
+              <span class="retrieval-error-title">⚠ PDF retrieval error</span>
+              <div class="retrieval-error-actions">
+                <button type="button" class="retrieval-error-btn" id="doc-pdf-err-copy">Copy error</button>
+                <button type="button" class="retrieval-error-btn is-primary" id="doc-pdf-err-suggest">✎ Suggest correction</button>
+              </div>
+            </div>
+            <div class="retrieval-error-item">
+              <div class="retrieval-error-msg">${escapeHtml(missingMsg)}</div>
+              <div class="retrieval-error-url">${escapeHtml(pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '')}</div>
+            </div>
+            <div><a href="${escapeHtml(pdfFile.url)}" target="_blank" rel="noopener noreferrer">Open PDF directly ↗</a></div>
+          </div>
+        `;
+        const cBtn = pdfFallbackPane.querySelector('#doc-pdf-err-copy');
+        if (cBtn) {
+          cBtn.addEventListener('click', async () => {
+            await copyTextToClipboard(
+              formatRetrievalErrorLine({
+                source: 'PDF Viewer',
+                url: pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '',
+                message: missingMsg,
+              })
+            );
+            showViewerToast('Error message copied');
+          });
+        }
+        const sBtn = pdfFallbackPane.querySelector('#doc-pdf-err-suggest');
+        if (sBtn) {
+          sBtn.addEventListener('click', () => {
+            const currentItem = ITEMS_BY_ID.get(Number(itemId));
+            if (currentItem) {
+              openSuggestCorrectionDialog(currentItem, {
+                page: currentPageNum(),
+                mode: 'pdf',
+                pdfUrl: pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '',
+                fromViewer: true,
+              });
+            }
+          });
+        }
         return;
       }
       const canSwitchBack = Boolean(state.hasPdfProxy || pdfDoc);
+      const errSnippet = errorDetail
+        ? `<span class="pdf-err-note">PDF.js load error: ${escapeHtml(errorDetail)} · </span>`
+        : '';
       pdfFallbackPane.innerHTML = `
         <iframe class="doc-pdf-frame" src="${escapeHtml(directUrl)}#page=${currentPageNum()}&toolbar=1&navpanes=0&view=FitH" allowfullscreen title="${escapeHtml(itemTitle)} PDF viewer"></iframe>
         <div class="doc-pdf-foot">
-          <span>${escapeHtml(reasonNote || 'Browser PDF viewer · zoom, rotate, and text search inside PDF')}</span>
+          <span>${errSnippet}${escapeHtml(reasonNote || 'Browser PDF viewer · zoom, rotate, and text search inside PDF')}</span>
           <span class="iiif-zoom-actions">
+            ${errorDetail ? '<button type="button" class="doc-link-inline-btn" id="doc-pdf-foot-suggest">✎ Report error</button>' : ''}
             ${canSwitchBack ? '<button type="button" class="doc-link-inline-btn" id="doc-back-annot-pdf">Annotate PDF</button>' : ''}
             <a href="${escapeHtml(directUrl)}" target="_blank" rel="noopener noreferrer">Open PDF in new tab ↗</a>
           </span>
         </div>
       `;
+      const footSuggest = pdfFallbackPane.querySelector('#doc-pdf-foot-suggest');
+      if (footSuggest) {
+        footSuggest.addEventListener('click', () => {
+          const currentItem = ITEMS_BY_ID.get(Number(itemId));
+          if (currentItem) {
+            openSuggestCorrectionDialog(currentItem, {
+              page: currentPageNum(),
+              mode: 'pdf',
+              pdfUrl: directUrl || (pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : ''),
+              fromViewer: true,
+            });
+          }
+        });
+      }
       const backBtn = pdfFallbackPane.querySelector('#doc-back-annot-pdf');
       if (backBtn) {
         backBtn.addEventListener('click', () => {
@@ -12644,7 +13425,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (pdfLoadingPromise) return pdfLoadingPromise;
       pdfLoadingPromise = (async () => {
         const directUrl =
-          resolvedDirectPdfUrl || (await resolveFramelessPdfUrl(pdfFile, itemSlug));
+          resolvedDirectPdfUrl || (await resolveFramelessPdfUrl(pdfFile, itemSlug, itemId));
         resolvedDirectPdfUrl = directUrl;
         if (!directUrl) throw new Error('Could not resolve PDF URL');
         const pdfjsLib = await loadPdfJsLib();
@@ -12675,6 +13456,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     const renderPdfCanvasPage = async (idx, resetScrollOnFinish = false) => {
       if (destroyed || mode !== 'pdf' || pdfUseNative) return;
+      hideViewerError();
       const mySeq = ++pdfRenderSeq;
       const hasExistingCanvas = displayedIdx >= 0 && pdfCanvas.width > 0 && !surfaceEl.classList.contains('is-hidden');
       if (!pdfDoc && !hasExistingCanvas) {
@@ -12742,6 +13524,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         pdfLoadingNote.classList.add('is-hidden');
         surfaceEl.classList.remove('is-hidden');
         hidePageLoader();
+        hideViewerError();
+        clearRetrievalError({ itemId, source: 'PDF Viewer' });
         setSurfaceAspect(baseVp.width, baseVp.height);
         renderAnnotations();
         if (pendingViewport) {
@@ -12756,10 +13540,21 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         hidePageLoader();
         pdfLoadingNote.classList.add('is-hidden');
         surfaceEl.classList.remove('is-hidden');
+        const errDetail = formatFetchNetworkError(err);
+        const pdfErrUrl =
+          resolvedDirectPdfUrl || (pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '');
+        recordRetrievalError({
+          itemId,
+          source: 'PDF Viewer',
+          url: pdfErrUrl,
+          message: errDetail,
+          page: idx + 1,
+        });
         loadNativePdfIframe(
           hasIiif
-            ? 'Browser PDF viewer (switch to Pages tab to annotate & share page marks)'
-            : 'Browser PDF viewer · zoom, rotate, and search inside PDF'
+            ? 'Showing browser PDF viewer (switch to Pages tab to annotate & share page marks)'
+            : 'Showing browser PDF viewer · zoom, rotate, and search inside PDF',
+          errDetail
         );
       }
     };
@@ -12767,9 +13562,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const loadIiifPageImage = (idx, targetRes, resetScrollOnFinish) => {
       const pageObj = pageBases[idx];
       if (!pageObj) return;
+      hideViewerError();
       const mySeq = ++iiifLoadSeq;
       const targetUrl = iiifUrlForPage(pageObj, targetRes);
       const maxUrl = iiifUrlForPage(pageObj, 'max');
+      const pageSource = `Page ${idx + 1} IIIF`;
 
       const commitLoaded = (imgEl) => {
         if (destroyed || mySeq !== iiifLoadSeq || mode !== 'iiif') return;
@@ -12778,6 +13575,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         zoomImg.alt = `${itemTitle} — page ${idx + 1}`;
         displayedIdx = idx;
         hidePageLoader();
+        hideViewerError();
+        clearRetrievalError({ itemId, source: pageSource });
         setSurfaceAspect(imgEl.naturalWidth, imgEl.naturalHeight);
         renderAnnotations();
         if (pendingViewport) {
@@ -12806,6 +13605,27 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           pre.src = maxUrl;
         } else {
           hidePageLoader();
+          const retryThisPage = () => loadIiifPageImage(idx, targetRes, resetScrollOnFinish);
+          const initialMsg = `Failed to load page ${idx + 1} scan image`;
+          recordRetrievalError({
+            itemId,
+            source: pageSource,
+            url: maxUrl,
+            message: initialMsg,
+            page: idx + 1,
+          });
+          showViewerError(pageSource, maxUrl, `${initialMsg} — checking status…`, retryThisPage);
+          probeUrlErrorDetail(maxUrl).then((detail) => {
+            if (destroyed || mySeq !== iiifLoadSeq || mode !== 'iiif') return;
+            recordRetrievalError({
+              itemId,
+              source: pageSource,
+              url: maxUrl,
+              message: detail,
+              page: idx + 1,
+            });
+            showViewerError(pageSource, maxUrl, detail, retryThisPage);
+          });
         }
       };
       pre.src = targetUrl;
@@ -13507,6 +14327,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     if (!it) return;
     hideCoverPeek();
     state.modalItemId = it.id;
+    state.itemRetrievalErrors.delete(it.id);
 
     const typeLabel = P.MEDIA_TYPE_LABELS[it.type] || it.type;
     const langLabel = P.LANGUAGE_LABELS[it.lang] || it.lang;
@@ -13627,6 +14448,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           ${localMetaCells}
         </div>
         <div id="modal-meta-loading" class="modal-loading-note">Loading archive metadata, viewer &amp; writeup…</div>
+        <div id="modal-error-slot"></div>
 
         <div class="modal-actions" id="modal-actions">
           <a class="btn-primary-link" href="${escapeHtml(it.itemUrl)}" target="_blank" rel="noopener noreferrer">
@@ -13670,12 +14492,39 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       });
     }
 
+    const coverImg = elModalContent.querySelector('.modal-cover');
+    if (coverImg && it.thumbLarge) {
+      coverImg.addEventListener('error', () => {
+        if (state.modalItemId !== it.id) return;
+        const wrap = elModalContent.querySelector('.modal-cover-wrap');
+        if (wrap) {
+          wrap.innerHTML = `<div class="cover-box" style="border-radius:10px"><div class="cover-fallback">${formatScriptHtml(it.displayTitle)}</div></div>`;
+        }
+        recordRetrievalError({
+          itemId: it.id,
+          source: 'Cover Image',
+          url: it.thumbLarge,
+          message: 'Failed to load cover image',
+        });
+        probeUrlErrorDetail(it.thumbLarge).then((detail) => {
+          if (state.modalItemId !== it.id) return;
+          recordRetrievalError({
+            itemId: it.id,
+            source: 'Cover Image',
+            url: it.thumbLarge,
+            message: detail,
+          });
+        });
+      });
+    }
+
     const suggestBtn = document.getElementById('btn-suggest-correction');
     if (suggestBtn) {
       suggestBtn.addEventListener('click', () => {
         openSuggestCorrectionDialog(it, { fromViewer: false });
       });
     }
+    updateSuggestButtonsErrorBadge(it.id);
 
     // Asynchronously load full rich metadata + direct PDF + notes (Abstract + Curator's Writeup) + zoomable viewer
     Promise.all([fetchExtendedItemDetail(it), fetchLegacyReferences(it)]).then(
@@ -13691,7 +14540,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (!metaGrid) return;
 
         if (!wrapped || !wrapped.data) {
-          renderBlogWriteupSection(blogSlot, extLinksSlot, legacyRefs, it.slug);
+          renderModalRetrievalErrors(it.id);
+          renderBlogWriteupSection(blogSlot, extLinksSlot, legacyRefs, it.slug, it.id);
           return;
         }
 
@@ -13725,12 +14575,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                 .filter((s) => s && s.url)
                 .map((s) => ({ uri: s.url, label: s.label || s.url }))
             : [];
-          renderBlogWriteupSection(blogSlot, extLinksSlot, [...legacyRefs, ...betaSources], it.slug);
+          renderBlogWriteupSection(blogSlot, extLinksSlot, [...legacyRefs, ...betaSources], it.slug, it.id);
 
           // Mount full-width Zoomable & Annotatable Document Viewer (IIIF + PDF.js + Fullscreen + Permalink)
           const firstIiif = Array.isArray(d.iiif) && d.iiif.length > 0 ? d.iiif[0] : null;
           if (firstIiif) {
-            resolveIiifPageBases(firstIiif, d.page_count || it.pageCount, it.slug).then((bases) => {
+            resolveIiifPageBases(firstIiif, d.page_count || it.pageCount, it.slug, it.id).then((bases) => {
               if (state.modalItemId !== it.id) return;
               renderDocumentViewer(viewerSlot, {
                 itemId: it.id,
@@ -13741,6 +14591,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                 itemSlug: it.slug,
                 deepLink,
               });
+              updateSuggestButtonsErrorBadge(it.id);
             });
           } else if (pdfFile) {
             renderDocumentViewer(viewerSlot, {
@@ -13752,6 +14603,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               itemSlug: it.slug,
               deepLink,
             });
+            updateSuggestButtonsErrorBadge(it.id);
           }
           return;
         }
@@ -13794,7 +14646,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (abstractSlot && meta.description.length) {
           abstractSlot.innerHTML = renderAbstractHtml(meta.description.join('\n'));
         }
-        renderBlogWriteupSection(blogSlot, extLinksSlot, [...legacyRefs, ...meta.refs], it.slug);
+        renderBlogWriteupSection(blogSlot, extLinksSlot, [...legacyRefs, ...meta.refs], it.slug, it.id);
       }
     );
   }
@@ -13821,9 +14673,25 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const apiBase = normalizeGpuraOrigin(CATALOG.betaApiBase || API_BASE_DEFAULT);
     const recordApiUrl = item.slug ? `${apiBase}/items/${encodeURIComponent(item.slug)}/` : targetUrl;
     const pgNum = ctx.fromViewer && ctx.page ? Number(ctx.page) : 0;
-    const initialDraft = pgNum > 0 ? `Page ${pgNum}: ` : '';
+    const retrievalErrors = getSuggestionRetrievalErrors(item.id);
+    const hasErrors = retrievalErrors.length > 0;
 
-    // Build precise API & asset reference lines for the record/page being reported
+    const errorDraftSummary = hasErrors
+      ? retrievalErrors.length === 1
+        ? `Retrieval error (${retrievalErrors[0].source}): ${retrievalErrors[0].message}`
+        : `Retrieval errors encountered:\n${retrievalErrors
+            .map((e) => `• ${e.source}: ${e.message}`)
+            .join('\n')}`
+      : '';
+    const initialDraft = hasErrors
+      ? pgNum > 0 && !errorDraftSummary.includes(`Page ${pgNum}`)
+        ? `Page ${pgNum} — ${errorDraftSummary}`
+        : errorDraftSummary
+      : pgNum > 0
+        ? `Page ${pgNum}: `
+        : '';
+
+    // Build precise API, asset, and retrieval error reference lines
     const apiContextLines = [`Record API: ${recordApiUrl}`];
     if (pgNum > 0) {
       if (ctx.mode === 'pdf' && ctx.pdfUrl) {
@@ -13833,9 +14701,20 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (ctx.iiifManifest) apiContextLines.push(`IIIF Manifest: ${ctx.iiifManifest}`);
       }
     }
+    for (let i = 0; i < retrievalErrors.length; i++) {
+      apiContextLines.push(`Error ${formatRetrievalErrorLine(retrievalErrors[i])}`);
+    }
     const apiFooterText = apiContextLines.join('\n');
 
     const chips = [
+      ...(hasErrors
+        ? [
+            {
+              label: 'Retrieval error',
+              prefix: errorDraftSummary,
+            },
+          ]
+        : []),
       {
         label: 'Title / spelling',
         prefix: `title (currently "${item.title}"): `,
@@ -13858,6 +14737,21 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       },
     ];
 
+    const errorCalloutHtml = hasErrors
+      ? `
+        <div class="correction-error-callout" role="status">
+          <div class="correction-error-callout-title">
+            <span>⚠ Captured retrieval ${retrievalErrors.length === 1 ? 'error' : `errors (${retrievalErrors.length})`} — included automatically</span>
+          </div>
+          <ul class="correction-error-callout-list">
+            ${retrievalErrors
+              .map((e) => `<li>${escapeHtml(formatRetrievalErrorLine(e))}</li>`)
+              .join('')}
+          </ul>
+        </div>
+      `
+      : '';
+
     const overlay = document.createElement('div');
     overlay.className = 'correction-backdrop';
     overlay.id = 'correction-backdrop';
@@ -13874,8 +14768,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           <button type="button" class="modal-close correction-close-btn" id="correction-close" aria-label="Close">×</button>
         </div>
         <p class="correction-note">
-          Describe what should be fixed. We’ll copy your note (with exact gpura.org API references) and open this record on gpura.org so you can paste it into their <strong>Suggest correction</strong> box and complete Cloudflare verification.
+          Describe what should be fixed. We’ll copy your note (with exact gpura.org API references${hasErrors ? ' and the captured retrieval error' : ''}) and open this record on gpura.org so you can paste it into their <strong>Suggest correction</strong> box and complete Cloudflare verification.
         </p>
+        ${errorCalloutHtml}
         <div class="correction-chips" role="group" aria-label="Quick issue templates">
           ${chips
             .map(
@@ -13897,7 +14792,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         >${escapeHtml(initialDraft)}</textarea>
         <label class="correction-api-toggle">
           <input type="checkbox" id="correction-include-api" checked />
-          <span>Attach exact API URL &amp; page reference</span>
+          <span>${hasErrors ? 'Attach exact API URL, page reference &amp; retrieval error' : 'Attach exact API URL &amp; page reference'}</span>
         </label>
         <pre class="correction-api-preview" id="correction-api-preview">${escapeHtml(apiFooterText)}</pre>
         <div class="correction-foot">
@@ -13906,6 +14801,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           </a>
           <div class="correction-foot-btns">
             <button type="button" class="btn-secondary" id="correction-cancel">Cancel</button>
+            <button type="button" class="btn-secondary" id="correction-copy-only" ${initialDraft.trim() ? '' : 'disabled'}>
+              Copy
+            </button>
             <button type="button" class="btn-primary-link correction-submit-btn" id="correction-submit" ${initialDraft.trim() ? '' : 'disabled'}>
               Copy note &amp; open gpura.org ↗
             </button>
@@ -13922,6 +14820,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const includeApiChk = overlay.querySelector('#correction-include-api');
     const apiPreview = overlay.querySelector('#correction-api-preview');
     const charCount = overlay.querySelector('#correction-char-count');
+    const copyOnlyBtn = overlay.querySelector('#correction-copy-only');
     const submitBtn = overlay.querySelector('#correction-submit');
     const closeBtn = overlay.querySelector('#correction-close');
     const cancelBtn = overlay.querySelector('#correction-cancel');
@@ -13938,11 +14837,22 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     const syncTextareaState = () => {
       const fullLen = buildFinalNote().length;
+      const isEmpty = !textarea.value.trim();
       charCount.textContent = `${fullLen} / 5000`;
-      submitBtn.disabled = !textarea.value.trim();
+      submitBtn.disabled = isEmpty;
+      if (copyOnlyBtn) copyOnlyBtn.disabled = isEmpty;
       apiPreview.classList.toggle('is-muted', !includeApiChk.checked);
     };
     syncTextareaState();
+
+    if (copyOnlyBtn) {
+      copyOnlyBtn.addEventListener('click', async () => {
+        const text = buildFinalNote();
+        if (!text) return;
+        await copyTextToClipboard(text);
+        showToast(hasErrors ? 'Note & retrieval error copied to clipboard' : 'Correction note copied to clipboard');
+      });
+    }
 
     const submitAndOpen = () => {
       const text = buildFinalNote();
