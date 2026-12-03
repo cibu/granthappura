@@ -3156,6 +3156,367 @@ html[data-theme="dark"] .modal-abstract {
   position: relative;
 }
 
+/* =========================================================================
+   OCR Text Pane (machine-read page text beside the scan, linked line by line)
+   ========================================================================= */
+
+.doc-stage-row {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.doc-stage-row.is-resizing {
+  user-select: none;
+  cursor: col-resize;
+}
+
+.doc-stage-row.is-resizing .iiif-zoom-stage,
+.doc-stage-row.is-resizing .doc-ocr-scroll {
+  pointer-events: none;
+}
+
+.doc-stage-row > .doc-stage-wrap {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.doc-viewer-section.is-fullscreen .doc-stage-row,
+.doc-viewer-section:fullscreen .doc-stage-row {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Draggable vertical divider between the scan stage and the OCR text pane */
+.doc-split-handle {
+  position: relative;
+  flex: 0 0 9px;
+  cursor: col-resize;
+  touch-action: none;
+  background: var(--paper);
+  border-left: 1px solid var(--line-strong);
+  border-right: 1px solid var(--line);
+  transition: background 0.12s ease;
+}
+
+.doc-split-handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: background 0.12s ease, height 0.12s ease;
+}
+
+.doc-split-handle:hover,
+.doc-split-handle:focus-visible,
+.doc-stage-row.is-resizing .doc-split-handle {
+  background: var(--teal-l);
+  outline: none;
+}
+
+.doc-split-handle:hover::after,
+.doc-split-handle:focus-visible::after,
+.doc-stage-row.is-resizing .doc-split-handle::after {
+  background: var(--teal);
+  height: 44px;
+}
+
+/* The pane takes its height from the scan stage beside it: its content is
+   absolutely positioned, so a long page of text scrolls instead of stretching the row. */
+.doc-ocr-pane {
+  position: relative;
+  flex: 0 0 46%;
+  min-width: 0;
+  background: var(--white);
+}
+
+.doc-ocr-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.doc-ocr-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 5px 8px 5px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.doc-ocr-title {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.doc-ocr-source-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.doc-ocr-source-link:hover,
+.doc-ocr-source-link:focus-visible {
+  color: var(--teal-d);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.doc-ocr-page {
+  display: inline-block;
+  min-width: 46px;
+  margin-left: 4px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--soft);
+}
+
+.doc-ocr-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.doc-ocr-nav,
+.doc-ocr-close {
+  width: 25px;
+  padding: 0;
+  justify-content: center;
+  font-size: 14px;
+}
+
+/* Previous/next "page with text" only matter for books with scattered coverage */
+.doc-ocr-nav {
+  display: none;
+}
+
+.doc-ocr-pane.is-partial .doc-ocr-nav {
+  display: inline-flex;
+}
+
+.doc-ocr-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.doc-ocr-scroll:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+
+.doc-ocr-body {
+  padding: calc(12px + var(--ocr-pad-top, 0px)) 14px calc(16px + var(--ocr-pad-bottom, 0px));
+  font-family: var(--font-body);
+  font-size: var(--ocr-font-size, 14.5px);
+  line-height: var(--ocr-line-height, 1.7);
+  color: var(--ink);
+  user-select: text;
+  transition: opacity 0.12s ease;
+}
+
+.doc-ocr-pane.is-loading .doc-ocr-body {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.ocr-region {
+  margin: 0 0 0.75em;
+}
+
+.ocr-region:last-child {
+  margin-bottom: 0;
+}
+
+/* One printed line per row. A line too long for the pane wraps with a hanging
+   indent, so the start of every printed line stays easy to find. */
+.ocr-line {
+  display: block;
+  margin: 0 -6px;
+  padding: 0 6px 0 calc(6px + 1.1em);
+  text-indent: -1.1em;
+  border-radius: 3px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.ocr-line.is-hover {
+  background: var(--teal-l);
+}
+
+.ocr-line.is-selected {
+  background: var(--saff-l);
+  box-shadow: inset 2.5px 0 0 var(--saff-d);
+}
+
+.ocr-line.is-uncertain {
+  text-decoration: underline dotted var(--saff-d);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.ocr-heading {
+  font-size: 1.12em;
+  font-weight: 700;
+}
+
+.ocr-furniture {
+  font-size: 0.86em;
+  color: var(--mute);
+}
+
+.ocr-margin {
+  padding-left: 8px;
+  border-left: 2px solid var(--line-strong);
+  font-size: 0.9em;
+  color: var(--soft);
+}
+
+.ocr-tag {
+  display: inline-block;
+  margin-bottom: 2px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.doc-ocr-note {
+  padding: 4px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.doc-ocr-note p {
+  margin: 0 0 8px;
+}
+
+.doc-ocr-note-lead {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.doc-ocr-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.doc-ocr-error {
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* Line boxes over the scan. Fixed colours (not theme tokens): the scan itself is
+   light paper in both themes. Sizes are in screen pixels at every zoom. */
+.doc-ocr-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.doc-ocr-box {
+  position: absolute;
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.08s ease;
+}
+
+.doc-ocr-box.is-shown {
+  opacity: 1;
+}
+
+.doc-ocr-box.is-hover {
+  background: rgba(31, 122, 140, 0.16);
+  outline: 1.5px solid rgba(31, 122, 140, 0.9);
+}
+
+.doc-ocr-box.is-selected {
+  background: rgba(217, 119, 6, 0.2);
+  outline: 2px solid #d97706;
+}
+
+/* Toolbar toggle: stays in the layout while unavailable so nothing shifts when it appears */
+.doc-ocr-toggle.is-unavailable {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.doc-ocr-toggle.is-dim {
+  opacity: 0.55;
+}
+
+/* Thumbnail marker for pages that have text (shown for partly covered books) */
+.iiif-thumb-btn.has-ocr {
+  position: relative;
+}
+
+.iiif-thumb-btn.has-ocr::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 8px;
+  height: 7px;
+  border-radius: 1.5px;
+  background: var(--teal);
+  box-shadow: 0 0 0 1.5px var(--white);
+}
+
+@media (max-width: 720px) {
+  /* Narrow screens: text below the scan instead of beside it */
+  .doc-stage-row {
+    flex-direction: column;
+  }
+
+  .doc-stage-row > .doc-stage-wrap {
+    flex: none;
+  }
+
+  .doc-split-handle {
+    display: none;
+  }
+
+  .doc-ocr-pane {
+    flex: none;
+    flex-basis: auto !important;
+    max-width: none;
+    height: 250px;
+    border-left: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .doc-viewer-section.is-fullscreen .doc-ocr-pane,
+  .doc-viewer-section:fullscreen .doc-ocr-pane {
+    height: 38vh;
+  }
+
+  .doc-ocr-toggle.is-unavailable {
+    display: none;
+  }
+}
+
 .doc-page-loader {
   position: absolute;
   top: 12px;
@@ -7248,7 +7609,222 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     };
   }
 
+  // -------------------------------------------------------------------------
+  // OCR Text Layer Helpers (Gpura Corpus JSON -> render-ready page text)
+  // -------------------------------------------------------------------------
+
+  // Line sources whose reading the corpus itself treats as uncertain
+  const OCR_UNCERTAIN_SOURCES = ['tesseract', 'ai'];
+
+  /**
+   * Indexes a Gpura Corpus `book.json` by IIIF canvas number (1-based scan
+   * order). Many corpus books encode only some of their pages, so callers need
+   * to know which canvases carry text.
+   *
+   * Example: pages `p001` (12 lines), `p002` (0 lines) and `p006` (30 lines) give
+   *   pagesByCanvas = Map { 1 => {id: 'p001', lines: 12}, 2 => {id: 'p002', lines: 0}, 6 => {id: 'p006', lines: 30} }
+   *   textCanvases  = [1, 6]
+   */
+  function indexOcrBookPages(rawBook) {
+    const pagesByCanvas = new Map();
+    const textCanvases = [];
+    const pages = Array.isArray(rawBook && rawBook.pages) ? rawBook.pages : [];
+    for (let i = 0; i < pages.length; i++) {
+      const pg = pages[i] || {};
+      const id = String(pg.id || '').trim();
+      // The page id carries the canvas number ("p011" -> 11) when `canvas` is absent
+      const canvas = Number(pg.canvas) || parseInt(id.replace(/^\D+/, ''), 10) || 0;
+      if (!id || canvas <= 0 || pagesByCanvas.has(canvas)) continue;
+      const lines = Math.max(0, Number(pg.lines) || 0);
+      pagesByCanvas.set(canvas, { id, lines });
+      if (lines > 0) textCanvases.push(canvas);
+    }
+    textCanvases.sort((a, b) => a - b);
+    return { pagesByCanvas, textCanvases };
+  }
+
+  /**
+   * Normalizes one Gpura Corpus page file (e.g. `data/p011.json`) into
+   * render-ready regions plus a flat line list:
+   *   - lines without text are dropped (and regions left empty by that),
+   *   - `[x, y, w, h]` boxes (in scan pixels) are kept only when well formed,
+   *   - a line is `uncertain` when the corpus marks it `unclear` or when its
+   *     text comes from a Tesseract-only or AI reading.
+   *
+   * Example line: `{id: 'p011_r03_l001', bbox: [651, 935, 338, 65], text: 'ബാല്യകാലം', src: 'sarvam'}`
+   *   -> `{id: 'p011_r03_l001', text: 'ബാല്യകാലം', bbox: [651, 935, 338, 65], src: 'sarvam', uncertain: false}`
+   */
+  function normalizeOcrPage(raw) {
+    const regions = [];
+    const lines = [];
+    const sourceCounts = {};
+    let uncertainCount = 0;
+    const rawRegions = Array.isArray(raw && raw.regions) ? raw.regions : [];
+    for (let r = 0; r < rawRegions.length; r++) {
+      const reg = rawRegions[r] || {};
+      const rawLines = Array.isArray(reg.lines) ? reg.lines : [];
+      const regionLines = [];
+      for (let l = 0; l < rawLines.length; l++) {
+        const ln = rawLines[l] || {};
+        const text = String(ln.text === null || ln.text === undefined ? '' : ln.text).trim();
+        if (!text) continue;
+        let bbox = null;
+        if (Array.isArray(ln.bbox) && ln.bbox.length === 4) {
+          const nums = ln.bbox.map(Number);
+          if (nums.every(Number.isFinite) && nums[2] > 0 && nums[3] > 0) bbox = nums;
+        }
+        const src = String(ln.src || '').trim();
+        const uncertain = Boolean(ln.unclear) || OCR_UNCERTAIN_SOURCES.includes(src);
+        const line = { id: String(ln.id || `r${r + 1}_l${l + 1}`), text, bbox, src, uncertain };
+        regionLines.push(line);
+        lines.push(line);
+        if (src) sourceCounts[src] = (sourceCounts[src] || 0) + 1;
+        if (uncertain) uncertainCount++;
+      }
+      if (regionLines.length > 0) {
+        regions.push({
+          type: String(reg.type || 'paragraph'),
+          handwritten: reg.production === 'handwritten',
+          lines: regionLines,
+        });
+      }
+    }
+    return {
+      width: Number(raw && raw.width) || 0,
+      height: Number(raw && raw.height) || 0,
+      regions,
+      lines,
+      sourceCounts,
+      uncertainCount,
+      unplaced: Math.max(0, Number(raw && raw.unplaced) || 0),
+    };
+  }
+
+  /**
+   * Finds the text line under a point given in scan pixels. When line boxes
+   * overlap (e.g. a drop cap inside its paragraph line), the smallest box wins.
+   * Returns `null` when the point is on no line.
+   */
+  function findOcrLineAt(page, px, py) {
+    const lines = (page && page.lines) || [];
+    let best = null;
+    let bestArea = Infinity;
+    for (let i = 0; i < lines.length; i++) {
+      const bbox = lines[i].bbox;
+      if (!bbox) continue;
+      const inside =
+        px >= bbox[0] && px <= bbox[0] + bbox[2] && py >= bbox[1] && py <= bbox[1] + bbox[3];
+      if (inside && bbox[2] * bbox[3] < bestArea) {
+        best = lines[i];
+        bestArea = bbox[2] * bbox[3];
+      }
+    }
+    return best;
+  }
+
+  /**
+   * Estimates OCR pane font size (px) and line-height ratio so printed OCR text
+   * visually matches the rendered scan text size and vertical line rhythm.
+   * Uses the median body-line bbox height (ignoring tiny fragments and oversized
+   * titles) scaled by `renderedHeight / page.height`.
+   *
+   * Example: Newton p. 11 (`1751x2643`, median body bbox height `79.5px`,
+   * median line step `94.8px`) rendered at `440x664`:
+   *   `renderedBoxH ≈ 20px` -> `{ fontSize: 13, lineHeight: 1.83 }`.
+   */
+  function estimateOcrTypography(page, renderedWidth, renderedHeight, opts) {
+    const minFontPx = (opts && opts.minFontPx) || 11;
+    const maxFontPx = (opts && opts.maxFontPx) || 34;
+    const fallbackFontPx = (opts && opts.fallbackFontPx) || 14.5;
+    const fallbackLineHeight = (opts && opts.fallbackLineHeight) || 1.7;
+    if (!page || !page.height || !page.width) {
+      return { fontSize: fallbackFontPx, lineHeight: fallbackLineHeight };
+    }
+    const scale =
+      renderedHeight > 0
+        ? renderedHeight / page.height
+        : renderedWidth > 0
+          ? renderedWidth / page.width
+          : 0;
+    if (!Number.isFinite(scale) || scale <= 0) {
+      return { fontSize: fallbackFontPx, lineHeight: fallbackLineHeight };
+    }
+
+    const median = (nums) => {
+      if (!nums.length) return 0;
+      const sorted = nums.slice().sort((a, b) => a - b);
+      const mid = sorted.length >> 1;
+      return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    };
+
+    const BODY_TYPES = { paragraph: 1, list: 1, verse: 1, table: 1, footnote: 1 };
+    const bodyRegions = [];
+    const regions = Array.isArray(page.regions) ? page.regions : [];
+    for (let r = 0; r < regions.length; r++) {
+      if (BODY_TYPES[regions[r].type]) bodyRegions.push(regions[r]);
+    }
+    const sampleRegions = bodyRegions.length ? bodyRegions : regions;
+
+    const longHeights = [];
+    const allHeights = [];
+    for (let r = 0; r < sampleRegions.length; r++) {
+      const rLines = sampleRegions[r].lines || [];
+      for (let l = 0; l < rLines.length; l++) {
+        const ln = rLines[l];
+        if (!ln.bbox) continue;
+        allHeights.push(ln.bbox[3]);
+        if (ln.text && ln.text.length >= 3) longHeights.push(ln.bbox[3]);
+      }
+    }
+    const heights = longHeights.length >= 2 ? longHeights : allHeights;
+    const medianBoxH = median(heights);
+    if (!medianBoxH) {
+      return { fontSize: fallbackFontPx, lineHeight: fallbackLineHeight };
+    }
+
+    // Collect vertical center-to-center pitches between consecutive lines inside
+    // each region (skipping column jumps or large gaps).
+    const steps = [];
+    for (let r = 0; r < sampleRegions.length; r++) {
+      const rLines = sampleRegions[r].lines || [];
+      let prevCy = null;
+      for (let l = 0; l < rLines.length; l++) {
+        const bbox = rLines[l].bbox;
+        if (!bbox) {
+          prevCy = null;
+          continue;
+        }
+        const cy = bbox[1] + bbox[3] / 2;
+        if (prevCy !== null) {
+          const dy = cy - prevCy;
+          if (dy >= medianBoxH * 0.6 && dy <= medianBoxH * 2.5) steps.push(dy);
+        }
+        prevCy = cy;
+      }
+    }
+    const medianStep = median(steps);
+
+    // Line bboxes include ascenders, descenders, and slight detector margin, so
+    // ~0.65 of the rendered bbox height matches visual Noto Serif Malayalam / Georgia size.
+    const renderedBoxH = medianBoxH * scale;
+    const rawFont = renderedBoxH * 0.65;
+    const clampedFont = Math.max(minFontPx, Math.min(maxFontPx, rawFont));
+    const fontSize = Math.round(clampedFont * 2) / 2;
+
+    let lineHeight = 1.65;
+    if (medianStep > 0) {
+      const renderedStepH = medianStep * scale;
+      const clampedLh = Math.max(1.42, Math.min(2.05, renderedStepH / fontSize));
+      lineHeight = Math.round(clampedLh * 100) / 100;
+    }
+    return { fontSize, lineHeight };
+  }
+
   return {
+    indexOcrBookPages,
+    normalizeOcrPage,
+    findOcrLineAt,
+    estimateOcrTypography,
     MEDIA_TYPE_LABELS,
     LANGUAGE_LABELS,
     normalizeSearchText,
@@ -7303,6 +7879,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   const STORAGE_KEY_STATE = 'gpura_last_search_v2';
   const STORAGE_KEY_THEME = 'gpura_theme';
   const STORAGE_KEY_TRY_USES = 'gpura_try_uses_v2';
+  const STORAGE_KEY_OCR_PANE = 'gpura_ocr_pane_v1';
+  const STORAGE_KEY_OCR_SPLIT = 'gpura_ocr_split_v1';
   const TRY_RETIRE_THRESHOLD = 5;
 
   // Curated pool of verified, rich, multi-clause queries organized into 5
@@ -12217,6 +12795,175 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     });
   }
 
+  // -------------------------------------------------------------------------
+  // OCR Text Layer (line-level page text from the independent Gpura Corpus)
+  //
+  // gpura.org has no full-text API, so page text comes from the Gpura Corpus
+  // project (https://beniza.github.io/gpura-corpus/), which places each line of
+  // machine-read text on its scan. Its static, CORS-enabled JSON:
+  //   specimen/index.json             the books it covers (a subset of the archive)
+  //   specimen/<book>/book.json       which pages (IIIF canvases) of a book have text
+  //   specimen/<book>/data/p011.json  regions and lines with [x, y, w, h] scan boxes
+  // -------------------------------------------------------------------------
+
+  const OCR_CORPUS_SITE = 'https://beniza.github.io/gpura-corpus/';
+  const OCR_CORPUS_DATA = `${OCR_CORPUS_SITE}specimen/`;
+  const OCR_ERROR_SOURCE = 'OCR text';
+  // Where the text of a line comes from (the corpus records this per line)
+  const OCR_SOURCE_LABELS = {
+    gpura: "Gpura's own text (machine-made)",
+    sarvam: 'Sarvam Vision OCR',
+    ai: 'AI reading of the line image',
+    tesseract: 'Tesseract OCR only',
+    reviewed: 'Checked line by line by an AI model',
+  };
+  // Corpus region type -> text style in the pane (anything else reads as a paragraph)
+  const OCR_REGION_CLASSES = {
+    heading: 'ocr-heading',
+    'page-number': 'ocr-furniture',
+    header: 'ocr-furniture',
+    footer: 'ocr-furniture',
+    marginalia: 'ocr-margin',
+    'annotation-graphic': 'ocr-margin',
+  };
+  const OCR_MAX_ALIAS_LOOKUPS = 8;
+  const OCR_PAGE_CACHE_MAX = 160;
+
+  let ocrIndexPromise = null;
+  let ocrIndexReady = null; // { bySlug: Map<gpura.org slug, corpus book id> } once loaded
+  const ocrBookCache = new Map(); // corpus book id -> Promise<book page index>
+  const ocrPageCache = new Map(); // "<book id>/<page id>" -> Promise<normalized page>
+
+  // Fetches corpus JSON, rejecting with an Error that carries a readable
+  // `message` (e.g. "HTTP 404 Not Found") and the failing `url`.
+  async function fetchOcrJson(url) {
+    let resp;
+    try {
+      resp = await fetch(url);
+    } catch (err) {
+      const netErr = new Error(formatFetchNetworkError(err));
+      netErr.url = url;
+      throw netErr;
+    }
+    if (!resp.ok) {
+      const httpErr = new Error(await formatFetchHttpError(resp));
+      httpErr.url = url;
+      throw httpErr;
+    }
+    try {
+      return await resp.json();
+    } catch (_) {
+      const parseErr = new Error('Unexpected non-JSON response');
+      parseErr.url = url;
+      throw parseErr;
+    }
+  }
+
+  // "https://gpura.org/items/1957-sir-isaac-newton/" -> "1957-sir-isaac-newton"
+  function gpuraSlugFromItemUrl(url) {
+    const m = String(url || '').match(/\/items?\/([^/?#]+)/);
+    if (!m) return '';
+    try {
+      return decodeURIComponent(m[1]);
+    } catch (_) {
+      return m[1];
+    }
+  }
+
+  function loadOcrBook(corpusItem) {
+    if (ocrBookCache.has(corpusItem)) return ocrBookCache.get(corpusItem);
+    const url = `${OCR_CORPUS_DATA}${encodeURIComponent(corpusItem)}/book.json`;
+    const promise = fetchOcrJson(url).then((raw) => {
+      const indexed = P.indexOcrBookPages(raw);
+      return {
+        corpusItem,
+        pagesByCanvas: indexed.pagesByCanvas,
+        textCanvases: indexed.textCanvases,
+        textCanvasSet: new Set(indexed.textCanvases),
+        gpuraSlug: gpuraSlugFromItemUrl(raw && raw.gpura_item),
+        titleEn: String((raw && (raw.title_en || raw.title)) || corpusItem),
+        status: String((raw && raw.summary && raw.summary.status) || ''),
+      };
+    });
+    // A failed load is not kept, so a later retry fetches again
+    promise.catch(() => ocrBookCache.delete(corpusItem));
+    ocrBookCache.set(corpusItem, promise);
+    return promise;
+  }
+
+  /**
+   * Loads the list of books the corpus covers and maps them to gpura.org slugs.
+   * Nearly all corpus book ids are the gpura.org slug itself. The few that are
+   * not (e.g. corpus `american-aikyanadu-1971` is gpura.org
+   * `1971-american-aikyanadinte-charithram`) are resolved through the IIIF image
+   * prefix in the index or the gpura.org link in their `book.json`.
+   */
+  function loadOcrCorpusIndex() {
+    if (ocrIndexPromise) return ocrIndexPromise;
+    ocrIndexPromise = (async () => {
+      const list = await fetchOcrJson(`${OCR_CORPUS_DATA}index.json`);
+      const entries = Array.isArray(list) ? list : [];
+      const bySlug = new Map();
+      const unresolved = [];
+      for (let i = 0; i < entries.length; i++) {
+        const corpusItem = String((entries[i] && entries[i].item) || '').trim();
+        if (!corpusItem) continue;
+        bySlug.set(corpusItem, corpusItem);
+        if (ITEMS_BY_SLUG.has(corpusItem)) continue;
+        // ".../iiif/3/<slug>__" -> "<slug>"
+        const prefix = String(entries[i].image_base || '').match(/\/iiif\/\d+\/([^/]+?)__$/);
+        let iiifSlug = '';
+        if (prefix) {
+          try {
+            iiifSlug = decodeURIComponent(prefix[1]);
+          } catch (_) {
+            iiifSlug = prefix[1];
+          }
+        }
+        if (iiifSlug && ITEMS_BY_SLUG.has(iiifSlug)) {
+          bySlug.set(iiifSlug, corpusItem);
+        } else {
+          unresolved.push(corpusItem);
+        }
+      }
+      await Promise.all(
+        unresolved.slice(0, OCR_MAX_ALIAS_LOOKUPS).map(async (corpusItem) => {
+          try {
+            const book = await loadOcrBook(corpusItem);
+            if (book.gpuraSlug) bySlug.set(book.gpuraSlug, corpusItem);
+          } catch (_) {}
+        })
+      );
+      ocrIndexReady = { bySlug };
+      return ocrIndexReady;
+    })();
+    // A failed load is forgotten, so the next opened item tries again
+    ocrIndexPromise.catch(() => {
+      ocrIndexPromise = null;
+    });
+    return ocrIndexPromise;
+  }
+
+  // Corpus book id for a gpura.org slug, or '' (also '' while the index is not loaded yet)
+  function lookupOcrCorpusItem(slug) {
+    if (!slug || !ocrIndexReady) return '';
+    return ocrIndexReady.bySlug.get(slug) || '';
+  }
+
+  function loadOcrPage(corpusItem, pageId) {
+    const key = `${corpusItem}/${pageId}`;
+    if (ocrPageCache.has(key)) return ocrPageCache.get(key);
+    const url = `${OCR_CORPUS_DATA}${encodeURIComponent(corpusItem)}/data/${encodeURIComponent(pageId)}.json`;
+    const promise = fetchOcrJson(url).then(P.normalizeOcrPage);
+    promise.catch(() => ocrPageCache.delete(key));
+    ocrPageCache.set(key, promise);
+    if (ocrPageCache.size > OCR_PAGE_CACHE_MAX) {
+      // Maps keep insertion order, so this drops the oldest page
+      ocrPageCache.delete(ocrPageCache.keys().next().value);
+    }
+    return promise;
+  }
+
   // Active document viewer controls (bound while an item viewer is mounted)
   let activeViewerControls = null;
 
@@ -12315,6 +13062,27 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     let lastPdfRenderKey = '';
     let destroyed = false;
 
+    // OCR text pane state (page text from the Gpura Corpus, when it covers this item)
+    let ocrCorpusItem = ''; // corpus book id, once this item is known to have OCR text
+    let ocrBook = null; // which pages (IIIF canvases) of the book have text
+    let ocrBookLoading = false;
+    let ocrBookError = null;
+    let ocrPaneOpen = false;
+    let ocrPageData = null; // normalized text of the page the pane shows
+    let ocrPageCanvas = 0; // 1-based page number the pane currently describes
+    let ocrLoadSeq = 0;
+    let ocrLoadingTimer = null;
+    let ocrHoverLineId = '';
+    let ocrSelectedLineId = '';
+    let ocrErrorRetry = null;
+    let ocrErrorLine = '';
+    let ocrHoverRaf = 0;
+    let ocrPointer = null;
+    let ocrDownPt = null;
+    let ocrAlignPadTop = 0;
+    let ocrAlignPadBottom = 0;
+    let syncOcrFontSize = () => {};
+
     // Shared normalized annotations across all pages of this item
     const annotations = Array.isArray(deepLink && deepLink.annotations)
       ? deepLink.annotations.map((a) => ({ ...a }))
@@ -12383,6 +13151,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                 <button type="button" class="doc-fit-btn" id="doc-zoom-fit" title="Reset to fit width">Fit</button>
               </div>
               <div class="iiif-zoom-actions">
+                <button type="button" class="doc-tool-btn doc-ocr-toggle is-unavailable" id="doc-ocr-toggle" aria-pressed="false" aria-hidden="true" tabindex="-1" title="Show the machine-read (OCR) text of this page beside the scan">OCR text</button>
                 <button type="button" class="doc-link-inline-btn is-hidden" id="doc-native-pdf-btn" title="Switch to browser built-in PDF viewer (for PDF text search)">Browser PDF</button>
                 <a class="iiif-full-link" id="iiif-full-link" href="#" target="_blank" rel="noopener noreferrer">Full scan ↗</a>
               </div>
@@ -12427,6 +13196,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               </div>
             </div>
 
+            <div class="doc-stage-row" id="doc-stage-row">
             <div class="doc-stage-wrap">
               <div class="doc-page-loader is-hidden" id="doc-page-loader" role="status" aria-live="polite">
                 <span class="doc-spinner" aria-hidden="true"></span>
@@ -12439,6 +13209,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                   <div class="doc-page-surface" id="doc-page-surface">
                     <img id="iiif-zoom-img" class="iiif-zoom-img${mode === 'iiif' ? '' : ' is-hidden'}" src="" alt="" draggable="false" />
                     <canvas id="doc-pdf-canvas" class="doc-pdf-canvas${mode === 'pdf' ? '' : ' is-hidden'}"></canvas>
+                    <div class="doc-ocr-layer" aria-hidden="true">
+                      <div class="doc-ocr-box is-hover" id="doc-ocr-box-hover"></div>
+                      <div class="doc-ocr-box is-selected" id="doc-ocr-box-selected"></div>
+                    </div>
                     <svg id="doc-annot-svg" class="doc-annot-svg" viewBox="0 0 1000 1414" aria-label="Page annotations"></svg>
                     <div class="doc-text-editor is-hidden" id="doc-text-editor" role="dialog" aria-label="Add text annotation">
                       <textarea class="doc-text-input" id="doc-text-input" rows="2" maxlength="160" placeholder="Add note (English or മലയാളം)…"></textarea>
@@ -12453,6 +13227,24 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                   </div>
                 </div>
               </div>
+            </div>
+            <div class="doc-split-handle is-hidden" id="doc-ocr-resizer" role="separator" aria-orientation="vertical" aria-label="Resize scan and OCR text panes" aria-valuemin="20" aria-valuemax="75" aria-valuenow="46" tabindex="0" title="Drag to resize (double-click to reset)"></div>
+            <aside class="doc-ocr-pane is-hidden" id="doc-ocr-pane" aria-label="OCR text of this page">
+              <div class="doc-ocr-inner">
+                <div class="doc-ocr-head">
+                  <span class="doc-ocr-title"><a class="doc-ocr-source-link" id="doc-ocr-source-link" href="${OCR_CORPUS_SITE}" target="_blank" rel="noopener noreferrer" title="Open this page in Gpura Corpus">OCR text</a> <span class="doc-ocr-page" id="doc-ocr-page"></span></span>
+                  <span class="doc-ocr-head-actions">
+                    <button type="button" class="doc-tool-btn doc-ocr-nav" id="doc-ocr-prev" disabled aria-label="Previous page with OCR text">‹</button>
+                    <button type="button" class="doc-tool-btn doc-ocr-nav" id="doc-ocr-next" disabled aria-label="Next page with OCR text">›</button>
+                    <button type="button" class="doc-tool-btn" id="doc-ocr-copy" disabled title="Copy the text of this page">Copy</button>
+                    <button type="button" class="doc-tool-btn doc-ocr-close" id="doc-ocr-close" title="Hide the OCR text pane" aria-label="Hide the OCR text pane">×</button>
+                  </span>
+                </div>
+                <div class="doc-ocr-scroll" id="doc-ocr-scroll" tabindex="0" role="region" aria-label="Machine-read text of this page">
+                  <div class="doc-ocr-body" id="doc-ocr-body"></div>
+                </div>
+              </div>
+            </aside>
             </div>
           </div>
           <div class="iiif-strip${mode === 'iiif' ? '' : ' is-hidden'}" id="iiif-strip" role="list"></div>
@@ -12506,6 +13298,20 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const textCancelBtn = container.querySelector('#doc-text-cancel');
     const pageLoaderEl = container.querySelector('#doc-page-loader');
     const pageLoaderTextEl = container.querySelector('#doc-page-loader-text');
+    const stageRowEl = container.querySelector('#doc-stage-row');
+    const ocrToggleBtn = container.querySelector('#doc-ocr-toggle');
+    const ocrResizerEl = container.querySelector('#doc-ocr-resizer');
+    const ocrPaneEl = container.querySelector('#doc-ocr-pane');
+    const ocrSourceLinkEl = container.querySelector('#doc-ocr-source-link');
+    const ocrPageNoteEl = container.querySelector('#doc-ocr-page');
+    const ocrPrevBtn = container.querySelector('#doc-ocr-prev');
+    const ocrNextBtn = container.querySelector('#doc-ocr-next');
+    const ocrCopyBtn = container.querySelector('#doc-ocr-copy');
+    const ocrCloseBtn = container.querySelector('#doc-ocr-close');
+    const ocrScrollEl = container.querySelector('#doc-ocr-scroll');
+    const ocrBodyEl = container.querySelector('#doc-ocr-body');
+    const ocrHoverBox = container.querySelector('#doc-ocr-box-hover');
+    const ocrSelectedBox = container.querySelector('#doc-ocr-box-selected');
 
     const showPageLoader = (msg) => {
       if (pageLoaderTextEl && msg) pageLoaderTextEl.textContent = msg;
@@ -13241,7 +14047,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           if (!annotResizeRaf) {
             annotResizeRaf = requestAnimationFrame(() => {
               annotResizeRaf = 0;
-              if (!destroyed) renderAnnotations();
+              if (!destroyed) {
+                renderAnnotations();
+                syncOcrFontSize();
+              }
             });
           }
         }
@@ -13695,6 +14504,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         clearRetrievalError({ itemId, source: pageSource });
         setSurfaceAspect(imgEl.naturalWidth, imgEl.naturalHeight);
         renderAnnotations();
+        syncOcrFontSize();
         if (pendingViewport) {
           consumePendingViewportRestore();
         } else if (resetScrollOnFinish) {
@@ -13780,6 +14590,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       surfaceEl.style.width = `${zoomPct}%`;
       stageEl.classList.toggle('is-zoomed', activeTool === 'pan' && zoomPct > 100);
       renderAnnotations();
+      syncOcrFontSize();
 
       if (mode === 'iiif') {
         const targetRes = desiredIiifRes(zoomPct);
@@ -13824,6 +14635,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (!hasIiif || idx < 0 || idx >= iiifTotal) return;
       const pageChanged = idx !== displayedIdx;
       activeIdx = idx;
+      syncOcrPage();
       const pageObj = pageBases[idx];
       currentImgRes = desiredIiifRes(zoomPct);
       pageInput.value = String(idx + 1);
@@ -13862,11 +14674,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         for (let i = renderedThumbs; i < end; i++) {
           const btn = document.createElement('button');
           btn.type = 'button';
+          const thumbHasOcr = ocrThumbHasText(i + 1);
           btn.className = `iiif-thumb-btn${i === activeIdx ? ' is-active' : ''}${
             annotatedPages.has(i + 1) ? ' has-annot' : ''
-          }`;
+          }${thumbHasOcr ? ' has-ocr' : ''}`;
           btn.dataset.pageIdx = String(i);
-          btn.title = `View page ${i + 1}`;
+          btn.title = thumbHasOcr ? `View page ${i + 1} (OCR text available)` : `View page ${i + 1}`;
 
           const img = document.createElement('img');
           img.className = 'iiif-thumb-img';
@@ -13997,6 +14810,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (pdfDoc) totalPages = pdfDoc.numPages;
         loadPage(activeIdx, isInitialMount);
       }
+      // The OCR text pane belongs to the Pages (scan) view only
+      syncOcrForMode();
     };
 
     container.querySelectorAll('[data-doc-mode]').forEach((btn) => {
@@ -14095,6 +14910,726 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     stageEl.addEventListener('pointerup', endDrag);
     stageEl.addEventListener('pointercancel', endDrag);
 
+    // ---- OCR text pane: machine-read page text (Gpura Corpus) beside the scan ----
+    // Text and scan are linked both ways: hover or click a line of text to find
+    // it on the scan, or point at the scan to find its line of text.
+
+    const ocrScrollBehavior =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth';
+
+    // The pane opens by default for books that have text; hiding it is remembered
+    const ocrPaneWanted = () => safeReadStorage(STORAGE_KEY_OCR_PANE) !== '0';
+
+    // Books with scattered coverage (e.g. text for 25 of 67 pages) get thumbnail
+    // markers and previous/next "page with text" buttons. Fully covered books do not.
+    const ocrIsPartialBook = () =>
+      Boolean(
+        ocrBook &&
+          ocrBook.textCanvases.length > 0 &&
+          ocrBook.textCanvases.length < iiifTotal * 0.85
+      );
+
+    const ocrThumbHasText = (canvas) => ocrIsPartialBook() && ocrBook.textCanvasSet.has(canvas);
+
+    const syncThumbOcrBadges = () => {
+      if (!stripEl) return;
+      stripEl.querySelectorAll('.iiif-thumb-btn').forEach((b) => {
+        const canvas = Number(b.dataset.pageIdx) + 1;
+        const has = ocrThumbHasText(canvas);
+        b.classList.toggle('has-ocr', has);
+        b.title = has ? `View page ${canvas} (OCR text available)` : `View page ${canvas}`;
+      });
+    };
+
+    // Nearest pages before and after `canvas` that have text (0 when there is none)
+    const ocrNeighbourTextPages = (canvas) => {
+      let prev = 0;
+      let next = 0;
+      const list = ocrBook ? ocrBook.textCanvases : [];
+      for (let i = 0; i < list.length; i++) {
+        if (list[i] > iiifTotal) break;
+        if (list[i] < canvas) {
+          prev = list[i];
+        } else if (list[i] > canvas) {
+          next = list[i];
+          break;
+        }
+      }
+      return { prev, next };
+    };
+
+    // Corpus line boxes are in scan pixels. They can be drawn only while the scan
+    // on screen is the page the pane describes and has the same shape.
+    const ocrBoxesUsable = () => {
+      if (!ocrPaneOpen || !ocrPageData || mode !== 'iiif') return false;
+      if (displayedIdx + 1 !== ocrPageCanvas) return false;
+      if (!ocrPageData.width || !ocrPageData.height) return false;
+      const textAspectH = (1000 * ocrPageData.height) / ocrPageData.width;
+      return Math.abs(textAspectH - aspectH) / textAspectH < 0.03;
+    };
+
+    const placeOcrBox = (boxEl, line) => {
+      if (!line || !line.bbox || !ocrBoxesUsable()) {
+        boxEl.classList.remove('is-shown');
+        return;
+      }
+      const [x, y, w, h] = line.bbox;
+      boxEl.style.left = `${((x / ocrPageData.width) * 100).toFixed(3)}%`;
+      boxEl.style.top = `${((y / ocrPageData.height) * 100).toFixed(3)}%`;
+      boxEl.style.width = `${((w / ocrPageData.width) * 100).toFixed(3)}%`;
+      boxEl.style.height = `${((h / ocrPageData.height) * 100).toFixed(3)}%`;
+      boxEl.classList.add('is-shown');
+    };
+
+    const ocrLineById = (id) => {
+      if (!id || !ocrPageData) return null;
+      for (let i = 0; i < ocrPageData.lines.length; i++) {
+        if (ocrPageData.lines[i].id === id) return ocrPageData.lines[i];
+      }
+      return null;
+    };
+
+    const ocrLineEl = (id) => {
+      if (!id) return null;
+      const els = ocrBodyEl.querySelectorAll('.ocr-line');
+      for (let i = 0; i < els.length; i++) {
+        if (els[i].dataset.line === id) return els[i];
+      }
+      return null;
+    };
+
+    const clearOcrLineState = () => {
+      ocrHoverLineId = '';
+      ocrSelectedLineId = '';
+      ocrHoverBox.classList.remove('is-shown');
+      ocrSelectedBox.classList.remove('is-shown');
+      ocrBodyEl.querySelectorAll('.ocr-line.is-hover, .ocr-line.is-selected').forEach((el) => {
+        el.classList.remove('is-hover', 'is-selected');
+      });
+    };
+
+    const setOcrAlignPads = (topPx, bottomPx) => {
+      const t = Math.max(0, Math.round(topPx || 0));
+      const b = Math.max(0, Math.round(bottomPx || 0));
+      if (t !== ocrAlignPadTop) {
+        ocrAlignPadTop = t;
+        ocrBodyEl.style.setProperty('--ocr-pad-top', `${t}px`);
+      }
+      if (b !== ocrAlignPadBottom) {
+        ocrAlignPadBottom = b;
+        ocrBodyEl.style.setProperty('--ocr-pad-bottom', `${b}px`);
+      }
+    };
+
+    const ocrIsSideBySide = () => {
+      if (!ocrPaneOpen) return false;
+      const sRect = stageEl.getBoundingClientRect();
+      const pRect = ocrPaneEl.getBoundingClientRect();
+      return pRect.width > 0 && pRect.left >= sRect.right - 20;
+    };
+
+    // Scale OCR font size and line pitch so printed OCR lines visually match the
+    // rendered scan text across modal widths, divider resizes, and zoom levels.
+    syncOcrFontSize = () => {
+      if (!ocrPaneOpen || !ocrPageData || !ocrBoxesUsable()) {
+        ocrBodyEl.style.removeProperty('--ocr-font-size');
+        ocrBodyEl.style.removeProperty('--ocr-line-height');
+        return;
+      }
+      const pRect = surfaceEl.getBoundingClientRect();
+      if (pRect.width < 40 || pRect.height < 40) return;
+      const stacked = !ocrIsSideBySide();
+      const typo = P.estimateOcrTypography(ocrPageData, pRect.width, pRect.height, {
+        minFontPx: stacked ? 12 : 11,
+        maxFontPx: stacked ? 24 : 34,
+      });
+      ocrBodyEl.style.setProperty('--ocr-font-size', `${typo.fontSize}px`);
+      ocrBodyEl.style.setProperty('--ocr-line-height', String(typo.lineHeight));
+    };
+
+    // Scrolls the scan so a selected line aligns horizontally with the clicked OCR
+    // line (side-by-side desktop), or brings it cleanly into view (mobile / off-screen).
+    const scrollScanToOcrLine = (line, anchorEl) => {
+      if (!line.bbox || !ocrBoxesUsable()) return;
+      const sRect = stageEl.getBoundingClientRect();
+      const pRect = surfaceEl.getBoundingClientRect();
+      if (!pRect.width || !pRect.height) return;
+      const [x, y, w, h] = line.bbox;
+      const lineTop = pRect.top - sRect.top + (y / ocrPageData.height) * pRect.height;
+      const lineBottom = lineTop + (h / ocrPageData.height) * pRect.height;
+      const lineCenterY = (lineTop + lineBottom) / 2;
+      const lineLeft = pRect.left - sRect.left + (x / ocrPageData.width) * pRect.width;
+      const lineRight = lineLeft + (w / ocrPageData.width) * pRect.width;
+      const maxStageScroll = Math.max(0, stageEl.scrollHeight - stageEl.clientHeight);
+      const target = {};
+
+      if (ocrIsSideBySide() && anchorEl) {
+        const aRect = anchorEl.getBoundingClientRect();
+        const anchorOffsetInStage = aRect.top + aRect.height / 2 - sRect.top;
+        if (anchorOffsetInStage >= 14 && anchorOffsetInStage <= stageEl.clientHeight - 14) {
+          const desiredTop = Math.max(
+            0,
+            Math.min(maxStageScroll, Math.round(stageEl.scrollTop + lineCenterY - anchorOffsetInStage))
+          );
+          if (Math.abs(desiredTop - stageEl.scrollTop) > 2) target.top = desiredTop;
+        } else if (lineTop < 10 || lineBottom > stageEl.clientHeight - 10) {
+          target.top = Math.max(0, Math.min(maxStageScroll, stageEl.scrollTop + lineCenterY - stageEl.clientHeight * 0.4));
+        }
+      } else if (lineTop < 10 || lineBottom > stageEl.clientHeight - 10) {
+        target.top = Math.max(0, Math.min(maxStageScroll, stageEl.scrollTop + lineCenterY - stageEl.clientHeight * 0.4));
+      }
+
+      if (lineLeft < 0 || lineRight > stageEl.clientWidth) {
+        // Zoomed in and wider than the view: start from the line's left edge
+        target.left = Math.max(0, stageEl.scrollLeft + lineLeft - 16);
+      }
+      if (target.top === undefined && target.left === undefined) return;
+      target.behavior = ocrScrollBehavior;
+      stageEl.scrollTo(target);
+    };
+
+    // Aligns the matching OCR line horizontally right next to the clicked line on
+    // the scan (using temporary top/bottom alignment padding when needed near the
+    // top or bottom margin of a page). Falls back to centering on stacked mobile.
+    const alignOcrTextToScanLine = (el, line) => {
+      syncOcrFontSize();
+      const cRect = ocrScrollEl.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      if (!ocrIsSideBySide() || !line || !line.bbox || !ocrBoxesUsable()) {
+        setOcrAlignPads(0, 0);
+        if (eRect.top >= cRect.top + 6 && eRect.bottom <= cRect.bottom - 6) return;
+        ocrScrollEl.scrollTo({
+          top: Math.max(
+            0,
+            ocrScrollEl.scrollTop + (eRect.top - cRect.top) - ocrScrollEl.clientHeight * 0.35
+          ),
+          behavior: ocrScrollBehavior,
+        });
+        return;
+      }
+
+      const pRect = surfaceEl.getBoundingClientRect();
+      if (!pRect.width || !pRect.height) return;
+      const scanCenterY = pRect.top + ((line.bbox[1] + line.bbox[3] / 2) / ocrPageData.height) * pRect.height;
+      const halfH = Math.min(eRect.height / 2, cRect.height / 3);
+      const targetClientY = Math.max(
+        cRect.top + halfH + 4,
+        Math.min(cRect.bottom - halfH - 4, scanCenterY)
+      );
+
+      const elCenterY = eRect.top + eRect.height / 2;
+      const naturalCenterY = ocrScrollEl.scrollTop + (elCenterY - cRect.top) - ocrAlignPadTop;
+      const naturalScrollH = Math.max(0, ocrScrollEl.scrollHeight - ocrAlignPadTop - ocrAlignPadBottom);
+      const naturalMaxScroll = Math.max(0, naturalScrollH - ocrScrollEl.clientHeight);
+      const desiredScroll = naturalCenterY - (targetClientY - cRect.top);
+      const maxPad = Math.max(0, Math.round(cRect.height));
+
+      let nextPadTop = 0;
+      let nextPadBottom = 0;
+      let nextScrollTop = 0;
+      if (desiredScroll < 0) {
+        nextPadTop = Math.min(maxPad, Math.round(-desiredScroll));
+        nextScrollTop = 0;
+      } else if (desiredScroll > naturalMaxScroll) {
+        nextPadBottom = Math.min(maxPad, Math.round(desiredScroll - naturalMaxScroll));
+        nextScrollTop = Math.round(desiredScroll);
+      } else {
+        nextScrollTop = Math.round(desiredScroll);
+      }
+
+      const padsChanged = nextPadTop !== ocrAlignPadTop || nextPadBottom !== ocrAlignPadBottom;
+      setOcrAlignPads(nextPadTop, nextPadBottom);
+      if (padsChanged) {
+        ocrScrollEl.scrollTop = nextScrollTop;
+      } else {
+        ocrScrollEl.scrollTo({ top: nextScrollTop, behavior: ocrScrollBehavior });
+      }
+    };
+
+    const setOcrHover = (id) => {
+      const nextId = id || '';
+      if (nextId === ocrHoverLineId) return;
+      const prevEl = ocrLineEl(ocrHoverLineId);
+      if (prevEl) prevEl.classList.remove('is-hover');
+      ocrHoverLineId = nextId;
+      const el = ocrLineEl(nextId);
+      if (el) el.classList.add('is-hover');
+      placeOcrBox(ocrHoverBox, ocrLineById(nextId));
+    };
+
+    // Selecting a line marks it in both places and aligns its counterpart right
+    // next to it. Selecting the selected line again clears the mark.
+    const selectOcrLine = (id, from) => {
+      const prevEl = ocrLineEl(ocrSelectedLineId);
+      if (prevEl) prevEl.classList.remove('is-selected');
+      ocrSelectedLineId = id && id !== ocrSelectedLineId ? id : '';
+      const line = ocrLineById(ocrSelectedLineId);
+      const el = ocrLineEl(ocrSelectedLineId);
+      if (el) el.classList.add('is-selected');
+      placeOcrBox(ocrSelectedBox, line);
+      if (!line) return;
+      if (from === 'text') scrollScanToOcrLine(line, el);
+      else if (el) alignOcrTextToScanLine(el, line);
+    };
+
+    const ocrLineAtClientPoint = (clientX, clientY) => {
+      if (!ocrBoxesUsable()) return null;
+      const r = surfaceEl.getBoundingClientRect();
+      if (!r.width || !r.height) return null;
+      return P.findOcrLineAt(
+        ocrPageData,
+        ((clientX - r.left) / r.width) * ocrPageData.width,
+        ((clientY - r.top) / r.height) * ocrPageData.height
+      );
+    };
+
+    const syncOcrToggle = () => {
+      const available = Boolean(ocrCorpusItem) && mode === 'iiif';
+      const pageInfo = ocrBook ? ocrBook.pagesByCanvas.get(activeIdx + 1) : null;
+      const pageHasText = !ocrBook || Boolean(pageInfo && pageInfo.lines > 0);
+      // Kept in the layout (invisible) when unavailable, so the toolbar never shifts
+      ocrToggleBtn.classList.toggle('is-unavailable', !available);
+      ocrToggleBtn.setAttribute('aria-hidden', String(!available));
+      ocrToggleBtn.tabIndex = available ? 0 : -1;
+      ocrToggleBtn.classList.toggle('is-active', available && ocrPaneOpen);
+      ocrToggleBtn.setAttribute('aria-pressed', String(available && ocrPaneOpen));
+      ocrToggleBtn.classList.toggle('is-dim', available && !ocrPaneOpen && !pageHasText);
+      ocrToggleBtn.title = ocrPaneOpen
+        ? 'Hide the machine-read (OCR) text of this page'
+        : pageHasText
+          ? 'Show the machine-read (OCR) text of this page beside the scan'
+          : 'This page has no OCR text yet. Open the text pane to jump to pages that do.';
+    };
+
+    const syncOcrNav = (canvas) => {
+      ocrPaneEl.classList.toggle('is-partial', ocrIsPartialBook());
+      const { prev, next } = ocrNeighbourTextPages(canvas);
+      ocrPrevBtn.disabled = !prev;
+      ocrNextBtn.disabled = !next;
+      ocrPrevBtn.dataset.ocrJump = prev ? String(prev) : '';
+      ocrNextBtn.dataset.ocrJump = next ? String(next) : '';
+      ocrPrevBtn.title = prev
+        ? `Previous page with OCR text (p. ${prev})`
+        : 'No earlier page has OCR text';
+      ocrNextBtn.title = next ? `Next page with OCR text (p. ${next})` : 'No later page has OCR text';
+    };
+
+    const updateOcrSourceLink = (pageId) => {
+      if (!ocrSourceLinkEl || !ocrCorpusItem) return;
+      ocrSourceLinkEl.href = `${OCR_CORPUS_SITE}read/?b=${encodeURIComponent(ocrCorpusItem)}${
+        pageId ? `#${encodeURIComponent(pageId)}` : ''
+      }`;
+    };
+
+    // Resizable split between the scan stage and the OCR text pane
+    const OCR_SPLIT_DEFAULT = 46;
+    const readSavedOcrSplit = () => {
+      const raw = Number(safeReadStorage(STORAGE_KEY_OCR_SPLIT));
+      return Number.isFinite(raw) && raw >= 20 && raw <= 75 ? raw : OCR_SPLIT_DEFAULT;
+    };
+    let ocrSplitPct = readSavedOcrSplit();
+
+    const applyOcrSplitPct = (pct, persist) => {
+      const rowW = stageRowEl ? stageRowEl.getBoundingClientRect().width : 0;
+      let minPct = 20;
+      let maxPct = 75;
+      if (rowW > 300) {
+        minPct = Math.max(20, Math.min(45, (210 / rowW) * 100));
+        maxPct = Math.min(75, Math.max(55, ((rowW - 230) / rowW) * 100));
+      }
+      ocrSplitPct = Math.max(minPct, Math.min(maxPct, Number(pct) || OCR_SPLIT_DEFAULT));
+      ocrPaneEl.style.flexBasis = `${ocrSplitPct.toFixed(2)}%`;
+      if (ocrResizerEl) ocrResizerEl.setAttribute('aria-valuenow', String(Math.round(ocrSplitPct)));
+      if (persist) safeWriteStorage(STORAGE_KEY_OCR_SPLIT, ocrSplitPct.toFixed(1));
+    };
+
+    if (ocrResizerEl && stageRowEl) {
+      let splitDragPointerId = null;
+      const stopSplitDrag = (e) => {
+        if (splitDragPointerId === null) return;
+        if (e && e.pointerId !== undefined && e.pointerId !== splitDragPointerId) return;
+        splitDragPointerId = null;
+        stageRowEl.classList.remove('is-resizing');
+        applyOcrSplitPct(ocrSplitPct, true);
+        renderAnnotations();
+        syncOcrFontSize();
+      };
+      ocrResizerEl.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || !ocrPaneOpen) return;
+        e.preventDefault();
+        splitDragPointerId = e.pointerId;
+        if (ocrResizerEl.setPointerCapture) ocrResizerEl.setPointerCapture(e.pointerId);
+        stageRowEl.classList.add('is-resizing');
+      });
+      ocrResizerEl.addEventListener('pointermove', (e) => {
+        if (splitDragPointerId === null || e.pointerId !== splitDragPointerId) return;
+        const rowRect = stageRowEl.getBoundingClientRect();
+        if (!rowRect.width) return;
+        const nextPct = ((rowRect.right - e.clientX) / rowRect.width) * 100;
+        applyOcrSplitPct(nextPct, false);
+        syncOcrFontSize();
+      });
+      ocrResizerEl.addEventListener('pointerup', stopSplitDrag);
+      ocrResizerEl.addEventListener('pointercancel', stopSplitDrag);
+      ocrResizerEl.addEventListener('dblclick', () => {
+        applyOcrSplitPct(OCR_SPLIT_DEFAULT, true);
+        renderAnnotations();
+        syncOcrFontSize();
+      });
+      ocrResizerEl.addEventListener('keydown', (e) => {
+        if (!ocrPaneOpen) return;
+        const step = e.shiftKey ? 8 : 3;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          applyOcrSplitPct(ocrSplitPct + step, true);
+          syncOcrFontSize();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          applyOcrSplitPct(ocrSplitPct - step, true);
+          syncOcrFontSize();
+        } else if (e.key === 'Home' || e.key === 'Enter') {
+          e.preventDefault();
+          applyOcrSplitPct(OCR_SPLIT_DEFAULT, true);
+          syncOcrFontSize();
+        }
+      });
+    }
+
+    // While new text loads, the previous page's text stays (dimmed) so the pane
+    // does not flicker. A slow load replaces it with a note instead.
+    const showOcrLoading = () => {
+      ocrPaneEl.classList.add('is-loading');
+      ocrCopyBtn.disabled = true;
+      clearTimeout(ocrLoadingTimer);
+      ocrLoadingTimer = setTimeout(
+        () => {
+          if (destroyed || !ocrPaneEl.classList.contains('is-loading')) return;
+          ocrPageData = null;
+          clearOcrLineState();
+          setOcrAlignPads(0, 0);
+          syncOcrFontSize();
+          ocrBodyEl.innerHTML = '<div class="doc-ocr-note"><p>Loading OCR text…</p></div>';
+        },
+        ocrBodyEl.firstChild ? 450 : 0
+      );
+    };
+
+    const endOcrLoading = () => {
+      clearTimeout(ocrLoadingTimer);
+      ocrPaneEl.classList.remove('is-loading');
+    };
+
+    const renderOcrPage = (data, canvas, pageId) => {
+      endOcrLoading();
+      clearOcrLineState();
+      setOcrAlignPads(0, 0);
+      ocrPageData = data;
+      ocrPageCanvas = canvas;
+      clearRetrievalError({ itemId, source: OCR_ERROR_SOURCE });
+      let html = '';
+      for (let r = 0; r < data.regions.length; r++) {
+        const reg = data.regions[r];
+        html += `<div class="ocr-region ${OCR_REGION_CLASSES[reg.type] || 'ocr-paragraph'}">`;
+        if (reg.handwritten) html += '<span class="ocr-tag">handwritten</span>';
+        for (let l = 0; l < reg.lines.length; l++) {
+          const line = reg.lines[l];
+          const tip = `${OCR_SOURCE_LABELS[line.src] || line.src || 'Machine-read text'}${
+            line.uncertain ? ' · uncertain reading' : ''
+          }`;
+          html += `<span class="ocr-line${line.uncertain ? ' is-uncertain' : ''}" data-line="${escapeHtml(line.id)}" title="${escapeHtml(tip)}">${formatScriptHtml(line.text)}</span>`;
+        }
+        html += '</div>';
+      }
+      ocrBodyEl.innerHTML =
+        html || `<div class="doc-ocr-note"><p>No text lines on page ${canvas}.</p></div>`;
+      ocrScrollEl.scrollTop = 0;
+      ocrCopyBtn.disabled = data.lines.length === 0;
+      updateOcrSourceLink(pageId);
+      syncOcrFontSize();
+    };
+
+    // A page the corpus has no text for: say so, and offer the nearest pages that do
+    const renderOcrEmpty = (canvas, pageInfo) => {
+      endOcrLoading();
+      clearOcrLineState();
+      setOcrAlignPads(0, 0);
+      ocrPageData = null;
+      ocrPageCanvas = canvas;
+      ocrCopyBtn.disabled = true;
+      clearRetrievalError({ itemId, source: OCR_ERROR_SOURCE });
+      syncOcrFontSize();
+      const { prev, next } = ocrNeighbourTextPages(canvas);
+      let textPageCount = 0;
+      for (let i = 0; i < ocrBook.textCanvases.length; i++) {
+        if (ocrBook.textCanvases[i] <= iiifTotal) textPageCount++;
+      }
+      const lead = pageInfo
+        ? `Page ${canvas} has no text lines (a blank or pictorial page).`
+        : `No OCR text for page ${canvas} yet.`;
+      const jumpBtns =
+        (prev
+          ? `<button type="button" class="doc-tool-btn" data-ocr-jump="${prev}">‹ Page ${prev}</button>`
+          : '') +
+        (next
+          ? `<button type="button" class="doc-tool-btn" data-ocr-jump="${next}">Page ${next} ›</button>`
+          : '');
+      ocrBodyEl.innerHTML = `
+        <div class="doc-ocr-note">
+          <p class="doc-ocr-note-lead">${escapeHtml(lead)}</p>
+          <p>The Gpura Corpus has text for ${textPageCount.toLocaleString()} of the ${iiifTotal.toLocaleString()} pages of this document.</p>
+          ${jumpBtns ? `<p class="doc-ocr-note-actions"><span>Nearest pages with text:</span>${jumpBtns}</p>` : ''}
+        </div>
+      `;
+      ocrScrollEl.scrollTop = 0;
+      updateOcrSourceLink(pageInfo ? pageInfo.id : '');
+    };
+
+    // The error stays in the page area (no banner at the top of the modal) and is
+    // also picked up by Suggest correction, like other viewer errors.
+    const renderOcrError = (err, canvas, retry) => {
+      endOcrLoading();
+      clearOcrLineState();
+      setOcrAlignPads(0, 0);
+      ocrPageData = null;
+      ocrPageCanvas = canvas;
+      ocrCopyBtn.disabled = true;
+      syncOcrFontSize();
+      const message = String((err && err.message) || 'Could not load the OCR text');
+      const url = String((err && err.url) || '');
+      recordRetrievalError({
+        itemId,
+        source: OCR_ERROR_SOURCE,
+        url,
+        message,
+        page: canvas,
+        scope: 'viewer',
+      });
+      ocrErrorRetry = retry;
+      ocrErrorLine = formatRetrievalErrorLine({ source: OCR_ERROR_SOURCE, url, message });
+      ocrBodyEl.innerHTML = `
+        <div class="retrieval-error-banner doc-ocr-error" role="alert">
+          <div class="retrieval-error-head">
+            <span class="retrieval-error-title">⚠ OCR text retrieval error</span>
+            <div class="retrieval-error-actions">
+              <button type="button" class="retrieval-error-btn" data-ocr-action="retry">Retry</button>
+              <button type="button" class="retrieval-error-btn" data-ocr-action="copy-error">Copy error</button>
+            </div>
+          </div>
+          <div class="retrieval-error-item">
+            <div class="retrieval-error-msg">${escapeHtml(message)}</div>
+            ${url ? `<div class="retrieval-error-url">${escapeHtml(url)}</div>` : ''}
+          </div>
+        </div>
+      `;
+      ocrScrollEl.scrollTop = 0;
+      updateOcrSourceLink('');
+    };
+
+    const ensureOcrBook = () => {
+      if (ocrBook || ocrBookLoading || !ocrCorpusItem) return;
+      ocrBookLoading = true;
+      loadOcrBook(ocrCorpusItem).then(
+        (book) => {
+          ocrBookLoading = false;
+          if (destroyed) return;
+          ocrBook = book;
+          ocrBookError = null;
+          syncThumbOcrBadges();
+          syncOcrPage();
+        },
+        (err) => {
+          ocrBookLoading = false;
+          if (destroyed) return;
+          ocrBookError = err;
+          syncOcrPage();
+        }
+      );
+    };
+
+    // Brings the pane in line with the page being viewed (called on every page change)
+    const syncOcrPage = () => {
+      syncOcrToggle();
+      if (!ocrPaneOpen || mode !== 'iiif' || !ocrCorpusItem) return;
+      const canvas = activeIdx + 1;
+      const mySeq = ++ocrLoadSeq;
+      ocrPageNoteEl.textContent = `p. ${canvas}`;
+      syncOcrNav(canvas);
+      if (canvas !== ocrPageCanvas) clearOcrLineState();
+
+      if (!ocrBook) {
+        if (ocrBookError) {
+          renderOcrError(ocrBookError, canvas, () => {
+            ocrBookError = null;
+            syncOcrPage();
+          });
+        } else {
+          showOcrLoading();
+          ensureOcrBook();
+        }
+        return;
+      }
+      const pageInfo = ocrBook.pagesByCanvas.get(canvas) || null;
+      if (!pageInfo || pageInfo.lines <= 0) {
+        renderOcrEmpty(canvas, pageInfo);
+        return;
+      }
+      if (ocrPageData && ocrPageCanvas === canvas) {
+        // Already showing this page (e.g. the pane was hidden and shown again)
+        endOcrLoading();
+        ocrCopyBtn.disabled = ocrPageData.lines.length === 0;
+        updateOcrSourceLink(pageInfo.id);
+        syncOcrFontSize();
+        return;
+      }
+      showOcrLoading();
+      loadOcrPage(ocrCorpusItem, pageInfo.id).then(
+        (data) => {
+          if (destroyed || mySeq !== ocrLoadSeq) return;
+          renderOcrPage(data, canvas, pageInfo.id);
+        },
+        (err) => {
+          if (destroyed || mySeq !== ocrLoadSeq) return;
+          renderOcrError(err, canvas, syncOcrPage);
+        }
+      );
+    };
+
+    const setOcrPaneOpen = (open, persist) => {
+      if (persist) safeWriteStorage(STORAGE_KEY_OCR_PANE, open ? '1' : '0');
+      const next = Boolean(open) && Boolean(ocrCorpusItem) && mode === 'iiif';
+      if (next !== ocrPaneOpen) {
+        // Keep the same spot of the page centred while the scan area changes width
+        const vp = getViewportCenterNorm();
+        ocrPaneOpen = next;
+        ocrPaneEl.classList.toggle('is-hidden', !next);
+        if (ocrResizerEl) ocrResizerEl.classList.toggle('is-hidden', !next);
+        if (next) {
+          applyOcrSplitPct(ocrSplitPct, false);
+        } else {
+          clearOcrLineState();
+          setOcrAlignPads(0, 0);
+        }
+        if (vp) scrollToViewportNorm(vp);
+      }
+      syncOcrToggle();
+      if (ocrPaneOpen) {
+        syncOcrPage();
+        requestAnimationFrame(() => {
+          if (!destroyed) syncOcrFontSize();
+        });
+      }
+    };
+
+    const syncOcrForMode = () => {
+      if (!ocrCorpusItem) return;
+      setOcrPaneOpen(mode === 'iiif' && ocrPaneWanted(), false);
+    };
+
+    const jumpToOcrPage = (canvas) => {
+      if (!(canvas >= 1) || canvas > iiifTotal) return;
+      ensureStripCovers(canvas + 11);
+      loadPage(canvas - 1);
+    };
+
+    // Finds out whether the corpus covers this item. The index is usually loaded
+    // already (it is requested when the modal opens), so the pane can be part of
+    // the first layout instead of popping in later.
+    const initOcrTextPane = () => {
+      if (!hasIiif || !itemSlug) return;
+      const adopt = () => {
+        if (destroyed) return;
+        ocrCorpusItem = lookupOcrCorpusItem(itemSlug);
+        if (!ocrCorpusItem) return;
+        ensureOcrBook();
+        syncOcrForMode();
+      };
+      if (ocrIndexReady) {
+        adopt();
+        return;
+      }
+      loadOcrCorpusIndex().then(adopt, () => {});
+    };
+
+    ocrToggleBtn.addEventListener('click', () => setOcrPaneOpen(!ocrPaneOpen, true));
+    ocrCloseBtn.addEventListener('click', () => setOcrPaneOpen(false, true));
+    ocrPrevBtn.addEventListener('click', () => jumpToOcrPage(Number(ocrPrevBtn.dataset.ocrJump)));
+    ocrNextBtn.addEventListener('click', () => jumpToOcrPage(Number(ocrNextBtn.dataset.ocrJump)));
+    ocrCopyBtn.addEventListener('click', async () => {
+      if (!ocrPageData || ocrPageData.lines.length === 0) return;
+      const paragraphs = [];
+      for (let r = 0; r < ocrPageData.regions.length; r++) {
+        paragraphs.push(ocrPageData.regions[r].lines.map((l) => l.text).join('\n'));
+      }
+      await copyTextToClipboard(paragraphs.join('\n\n'));
+      showViewerToast(`Text of page ${ocrPageCanvas} copied`);
+    });
+
+    ocrBodyEl.addEventListener('click', async (e) => {
+      const jumpBtn = e.target.closest('[data-ocr-jump]');
+      if (jumpBtn) {
+        jumpToOcrPage(Number(jumpBtn.dataset.ocrJump));
+        return;
+      }
+      const actionBtn = e.target.closest('[data-ocr-action]');
+      if (actionBtn) {
+        if (actionBtn.dataset.ocrAction === 'retry' && ocrErrorRetry) {
+          const retry = ocrErrorRetry;
+          ocrErrorRetry = null;
+          retry();
+        } else if (actionBtn.dataset.ocrAction === 'copy-error') {
+          await copyTextToClipboard(ocrErrorLine);
+          showViewerToast('Error message copied');
+        }
+        return;
+      }
+      const lineEl = e.target.closest('.ocr-line');
+      if (!lineEl) return;
+      // Leave the selection alone when the reader is selecting text to copy
+      if (window.getSelection && String(window.getSelection())) return;
+      selectOcrLine(lineEl.dataset.line, 'text');
+    });
+    ocrBodyEl.addEventListener('mouseover', (e) => {
+      const lineEl = e.target.closest('.ocr-line');
+      setOcrHover(lineEl ? lineEl.dataset.line : '');
+    });
+    ocrBodyEl.addEventListener('mouseleave', () => setOcrHover(''));
+
+    // Scan side: find the line under the pointer from its position, so this works
+    // whether the event lands on the image, the annotation layer, or the stage.
+    const ocrScanPointActive = (e) =>
+      ocrPaneOpen &&
+      activeTool === 'pan' &&
+      !dragState &&
+      !(e.target.closest && e.target.closest('.annot-mark, .annot-handle, #doc-text-editor'));
+
+    stageEl.addEventListener('pointermove', (e) => {
+      if (!ocrPaneOpen) return;
+      ocrPointer = ocrScanPointActive(e) ? { x: e.clientX, y: e.clientY } : null;
+      if (ocrHoverRaf) return;
+      ocrHoverRaf = requestAnimationFrame(() => {
+        ocrHoverRaf = 0;
+        if (destroyed) return;
+        const line = ocrPointer ? ocrLineAtClientPoint(ocrPointer.x, ocrPointer.y) : null;
+        setOcrHover(line ? line.id : '');
+      });
+    });
+    stageEl.addEventListener('pointerleave', () => {
+      ocrPointer = null;
+      setOcrHover('');
+    });
+    stageEl.addEventListener('pointerdown', (e) => {
+      ocrDownPt = { x: e.clientX, y: e.clientY };
+    });
+    stageEl.addEventListener('click', (e) => {
+      if (!ocrScanPointActive(e)) return;
+      // A drag (panning the zoomed page) is not a click on a line
+      if (ocrDownPt && Math.hypot(e.clientX - ocrDownPt.x, e.clientY - ocrDownPt.y) > 5) return;
+      const line = ocrLineAtClientPoint(e.clientX, e.clientY);
+      if (line) selectOcrLine(line.id, 'scan');
+    });
+
     activeViewerControls = {
       isFullscreen: isViewerFullscreen,
       exitFullscreen,
@@ -14120,6 +15655,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         clearTimeout(fsToastTimer);
         clearTimeout(copyFlashTimer);
         clearTimeout(pdfCanvasRenderTimer);
+        clearTimeout(ocrLoadingTimer);
+        if (ocrHoverRaf) {
+          cancelAnimationFrame(ocrHoverRaf);
+          ocrHoverRaf = 0;
+        }
         if (annotResizeRaf) {
           cancelAnimationFrame(annotResizeRaf);
           annotResizeRaf = 0;
@@ -14178,6 +15718,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
     activeIdx = startIdx;
     applyZoom(zoomPct, undefined, undefined, Boolean(pendingViewport));
+    initOcrTextPane();
     activateMode(mode, true);
     renderAnnotations();
 
@@ -14446,6 +15987,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     hideCoverPeek();
     state.modalItemId = it.id;
     state.itemRetrievalErrors.delete(it.id);
+    // Ask early which books have OCR text, so the viewer knows by the time it mounts
+    if (it.slug) loadOcrCorpusIndex().catch(() => {});
 
     const typeLabel = P.MEDIA_TYPE_LABELS[it.type] || it.type;
     const langLabel = P.LANGUAGE_LABELS[it.lang] || it.lang;
@@ -15354,8 +16897,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               <p class="guide-card-desc">Click <strong>Permalink</strong> in either the modal or Fullscreen header to copy a compact <span class="guide-mono">?p=…</span> link restoring the exact page, zoom level, viewport center, fullscreen mode, and all annotations.</p>
             </div>
             <div class="guide-card">
-              <h4 class="guide-card-title">Curator Notes &amp; Corrections</h4>
-              <p class="guide-card-desc">Abstracts and linked curator blog writeups appear together right above the viewer. Spot a typo or scan issue? Click <strong>Suggest correction</strong> to copy a pre-formatted note (with exact gpura.org API &amp; page links) and hand off cleanly to gpura.org.</p>
+              <h4 class="guide-card-title">Curator Notes, OCR Text &amp; Corrections</h4>
+              <p class="guide-card-desc">Abstracts and linked curator blog writeups appear together right above the viewer. For books covered by the Gpura Corpus, <strong>OCR text</strong> shows the machine-read text in a resizable pane beside the scan, scaled to match the scan text size; click any line to align its counterpart right next to it. Spot a typo or scan issue? Click <strong>Suggest correction</strong> to copy a pre-formatted note (with exact gpura.org API &amp; page links) and hand off cleanly to gpura.org.</p>
             </div>
           </div>
 
