@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#faf7f2" />
-  <title>Granthappura Viewer · ഗ്രന്ഥപ്പുര</title>
+  <title>Granthappura Browser</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -2536,6 +2536,7 @@ mark.match-hl {
 }
 
 .item-modal {
+  --stage-h: clamp(380px, calc(94vh - 310px), 610px);
   width: min(860px, 100%);
   max-height: 94vh;
   background: var(--white);
@@ -2548,6 +2549,7 @@ mark.match-hl {
 }
 
 .item-modal.is-expanded {
+  --stage-h: clamp(420px, calc(96vh - 300px), 680px);
   width: min(1280px, 96vw);
   max-height: 96vh;
 }
@@ -2588,6 +2590,8 @@ mark.match-hl {
 .modal-bar-sep {
   color: var(--mute);
   flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
 .modal-bar-title {
@@ -2599,6 +2603,13 @@ mark.match-hl {
   overflow: hidden;
   text-overflow: ellipsis;
   min-width: 0;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.modal-bar.is-scrolled .modal-bar-sep,
+.modal-bar.is-scrolled .modal-bar-title {
+  opacity: 1;
 }
 
 .modal-bar-right {
@@ -2673,7 +2684,7 @@ mark.match-hl {
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  padding: 12px 16px 18px;
+  padding: 10px 16px 12px;
 }
 
 .modal-layout {
@@ -2995,7 +3006,7 @@ mark.match-hl {
 }
 
 .modal-viewer-skeleton {
-  min-height: 360px;
+  min-height: var(--stage-h, 460px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--tint) 42%, var(--paper));
@@ -3005,6 +3016,12 @@ mark.match-hl {
   gap: 8px;
   font-size: 13px;
   color: var(--soft);
+  animation: gpura-skel-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes gpura-skel-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.68; }
 }
 
 .badge-pages {
@@ -3172,26 +3189,28 @@ mark.match-hl {
 
 .iiif-strip {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
-  padding: 4px 2px 8px;
+  padding: 6px 8px 7px;
+  background: var(--tint);
+  border-top: 1px solid var(--line);
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
 }
 
 .iiif-thumb-btn {
   appearance: none;
-  flex: 0 0 74px;
+  flex: 0 0 64px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--paper);
+  background: var(--white);
   cursor: pointer;
-  transition: border-color 0.12s ease, background-color 0.12s ease;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
 .iiif-thumb-btn:hover {
@@ -3206,8 +3225,8 @@ mark.match-hl {
 }
 
 .iiif-thumb-img {
-  width: 66px;
-  height: 92px;
+  width: 56px;
+  height: 76px;
   object-fit: cover;
   border-radius: 2px;
   background: var(--tint);
@@ -3218,29 +3237,30 @@ mark.match-hl {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 10.5px;
+  line-height: 1.25;
   color: var(--soft);
 }
 
 .iiif-more-btn {
   appearance: none;
-  flex: 0 0 78px;
-  height: 114px;
+  flex: 0 0 68px;
+  height: 98px;
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius);
-  background: var(--tint);
+  background: var(--paper);
   color: var(--teal-d);
   font-family: var(--font-body);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
-  padding: 6px;
-  line-height: 1.35;
+  padding: 5px;
+  line-height: 1.3;
 }
 
 .iiif-more-btn span {
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--soft);
 }
 
@@ -3250,7 +3270,7 @@ mark.match-hl {
 }
 
 .iiif-zoom-panel {
-  margin-bottom: 10px;
+  margin-bottom: 0;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--paper);
@@ -3308,13 +3328,43 @@ mark.match-hl {
   box-shadow: 0 1px 2px rgba(27, 42, 65, 0.08);
 }
 
+.doc-ico {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.doc-btn-ico-slot {
+  display: inline-flex;
+  align-items: center;
+}
+
+.doc-more-item-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.doc-bar-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--line-strong);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+.doc-tools-sep.is-unavailable {
+  visibility: hidden;
+}
+
 .doc-fs-btn,
 .doc-link-btn {
-  border: 1px solid var(--line);
-  background: var(--white);
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--ink);
   height: 26px;
-  padding: 0 8px;
+  padding: 0 7px;
   border-radius: var(--radius);
   font-family: var(--font-body);
   font-size: 11.5px;
@@ -3323,17 +3373,23 @@ mark.match-hl {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 
 .doc-fs-btn:hover,
 .doc-link-btn:hover {
-  border-color: var(--teal);
+  border-color: var(--teal-border);
   background: var(--teal-l);
   color: var(--teal-d);
 }
 
 .doc-link-btn {
-  min-width: 88px;
+  min-width: 90px;
+  justify-content: center;
+}
+
+.doc-fs-btn {
+  min-width: 90px;
   justify-content: center;
 }
 
@@ -4192,13 +4248,13 @@ mark.match-hl {
 /* Draggable vertical divider between the scan stage and the OCR text pane */
 .doc-split-handle {
   position: relative;
-  flex: 0 0 9px;
+  flex: 0 0 7px;
   cursor: col-resize;
   touch-action: none;
   background: var(--paper);
-  border-left: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line);
   border-right: 1px solid var(--line);
-  transition: background 0.12s ease;
+  transition: background var(--dur-fast) var(--ease-out);
 }
 
 .doc-split-handle::after {
@@ -4206,12 +4262,12 @@ mark.match-hl {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 3px;
-  height: 30px;
+  width: 2.5px;
+  height: 28px;
   transform: translate(-50%, -50%);
   border-radius: 999px;
   background: var(--line-strong);
-  transition: background 0.12s ease, height 0.12s ease;
+  transition: background var(--dur-fast) var(--ease-out), height var(--dur-fast) var(--ease-out);
 }
 
 .doc-split-handle:hover,
@@ -4234,7 +4290,7 @@ mark.match-hl {
   position: relative;
   flex: 0 0 46%;
   min-width: 0;
-  background: var(--white);
+  background: var(--paper);
 }
 
 .doc-ocr-inner {
@@ -4280,7 +4336,7 @@ mark.match-hl {
 }
 
 .doc-ocr-body {
-  padding: calc(12px + var(--ocr-pad-top, 0px)) 14px calc(16px + var(--ocr-pad-bottom, 0px));
+  padding: calc(16px + var(--ocr-pad-top, 0px)) 20px calc(20px + var(--ocr-pad-bottom, 0px));
   font-family: var(--font-body);
   font-size: var(--ocr-font-size, 14.5px);
   line-height: var(--ocr-line-height, 1.7);
@@ -4754,13 +4810,14 @@ mark.match-hl {
   transform: translateX(-50%) translateY(6px);
   background: var(--ink);
   color: var(--paper);
-  padding: 6px 14px;
-  border-radius: 999px;
+  padding: 8px 15px;
+  border-radius: var(--radius-md);
   font-size: 12.5px;
+  font-weight: 600;
   box-shadow: var(--shadow-lg);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 150ms ease, transform 150ms ease;
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
   z-index: 25;
   white-space: nowrap;
 }
@@ -4801,14 +4858,38 @@ mark.match-hl {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 6px 8px;
-  padding: 6px 10px;
+  gap: 5px 6px;
+  padding: 5px 8px;
   background: var(--tint);
   border-bottom: 1px solid var(--line);
 }
 
+/* De-boxed borderless toolbar buttons inside the single bordered viewer toolbar strip */
+.iiif-zoom-bar .modal-nav-btn,
+.iiif-zoom-bar .doc-tool-btn {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.iiif-zoom-bar .modal-nav-btn:hover:not(:disabled),
+.iiif-zoom-bar .doc-tool-btn:hover:not(:disabled) {
+  background: var(--teal-l);
+  border-color: var(--teal-border);
+  color: var(--teal-d);
+}
+
+.iiif-zoom-bar .doc-tool-btn.is-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--on-accent);
+}
+
 .doc-viewer-section.is-native-pdf .iiif-zoom-nav,
 .doc-viewer-section.is-native-pdf .doc-zoom-controls,
+.doc-viewer-section.is-native-pdf .doc-zoom-sep,
+.doc-viewer-section.is-native-pdf .doc-tools-sep,
 .doc-viewer-section.is-native-pdf .doc-bar-ocr-group,
 .doc-viewer-section.is-native-pdf .doc-annot-toggle,
 .doc-viewer-section.is-native-pdf .doc-ocr-search-wrap,
@@ -4874,19 +4955,34 @@ mark.match-hl {
 }
 
 .doc-fit-btn {
-  border: 1px solid var(--line);
-  background: var(--white);
-  color: var(--soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 52px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
   height: 26px;
-  padding: 0 8px;
+  padding: 0 7px;
   border-radius: var(--radius);
   font-family: var(--font-body);
   font-size: 11.5px;
+  font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 
 .doc-fit-btn:hover {
-  border-color: var(--teal);
+  background: var(--teal-l);
+  border-color: var(--teal-border);
+  color: var(--teal-d);
+}
+
+.doc-fit-btn.is-vertical {
+  background: var(--teal-l);
+  border-color: var(--teal-border);
   color: var(--teal-d);
 }
 
@@ -5148,7 +5244,7 @@ mark.match-hl {
 }
 
 .iiif-zoom-stage {
-  height: 440px;
+  height: var(--stage-h, 480px);
   overflow: auto;
   padding: 12px;
   background: color-mix(in srgb, var(--tint) 52%, var(--paper));
@@ -5157,8 +5253,11 @@ mark.match-hl {
   scrollbar-color: var(--line-strong) transparent;
 }
 
-.item-modal.is-expanded .iiif-zoom-stage {
-  height: 66vh;
+/* Dark-mode archival scan glare attenuation (preserves true ink/stamp hues; excludes SVG/HTML annotations) */
+[data-theme="dark"] .iiif-zoom-img,
+[data-theme="dark"] .doc-pdf-canvas,
+[data-theme="dark"] .iiif-thumb-img {
+  filter: brightness(0.84) contrast(1.06) sepia(0.06);
 }
 
 .iiif-zoom-stage.is-zoomed {
@@ -5547,19 +5646,19 @@ mark.match-hl {
   position: fixed;
   bottom: max(18px, env(safe-area-inset-bottom));
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(6px);
   background: var(--ink);
   color: var(--white);
-  padding: 9px 15px;
-  border-radius: var(--radius);
+  padding: 8px 15px;
+  border-radius: var(--radius-md);
   font-family: var(--font-body);
   font-size: 12.5px;
   line-height: 1.38;
-  font-weight: 700;
+  font-weight: 600;
   box-shadow: var(--shadow-lg);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
   z-index: 120;
   width: max-content;
   max-width: min(360px, calc(100vw - 28px));
@@ -5568,6 +5667,7 @@ mark.match-hl {
 
 .toast.is-shown {
   opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 [data-theme="dark"] .toast {
@@ -5910,11 +6010,15 @@ mark.match-hl {
   }
   .item-modal,
   .item-modal.is-expanded {
+    --stage-h: 50vh;
     width: 100%;
     max-width: 100%;
     max-height: 92vh;
     border-radius: 10px 10px 0 0;
     border-bottom: none;
+  }
+  .doc-bar-sep {
+    display: none;
   }
   .modal-scroll {
     padding: 10px 12px calc(18px + env(safe-area-inset-bottom));
@@ -6455,10 +6559,10 @@ mark.match-hl {
 .guide-tabs {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
+  gap: 4px;
+  padding: 0 20px;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--tint) 42%, var(--paper));
+  background: var(--paper);
   flex-shrink: 0;
   overflow-x: auto;
   scrollbar-width: none;
@@ -6472,9 +6576,11 @@ mark.match-hl {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  padding: 10px 12px 8px;
+  margin-bottom: -1px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
   background: transparent;
   color: var(--soft);
   font-family: var(--font-body);
@@ -6482,18 +6588,19 @@ mark.match-hl {
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
 
 .guide-tab-btn:hover {
-  background: var(--white);
+  background: transparent;
   color: var(--ink);
-  border-color: var(--line-strong);
+  border-bottom-color: var(--line-strong);
 }
 
 .guide-tab-btn.is-active {
-  background: var(--teal);
-  color: var(--on-accent);
-  border-color: var(--teal);
+  background: transparent;
+  color: var(--teal-d);
+  border-bottom-color: var(--teal);
 }
 
 .guide-tab-num {
@@ -7008,11 +7115,40 @@ mark.match-hl {
 .doc-fs-btn:focus-visible,
 .doc-link-btn:focus-visible,
 .doc-fit-btn:focus-visible,
+.doc-mode-btn:focus-visible,
 .doc-more-item:focus-visible,
 .modal-close:focus-visible,
-.modal-nav-btn:focus-visible {
+.modal-nav-btn:focus-visible,
+.btn-secondary:focus-visible,
+.example-pill:focus-visible,
+.toolbar-toggle:focus-visible,
+.view-btn:focus-visible,
+.meta-pill-btn:focus-visible,
+.chip-reset:focus-visible,
+.chip-remove:focus-visible,
+.donut-leg-row:focus-visible,
+.mosaic-tile:focus-visible,
+.hbar-row:focus-visible,
+.iiif-thumb-btn:focus-visible {
   outline: 2px solid var(--teal);
   outline-offset: 2px;
+}
+
+/* Subtle tactile press feedback across interactive controls */
+.btn-secondary:active:not(:disabled),
+.example-pill:active:not(:disabled),
+.toolbar-toggle:active:not(:disabled),
+.view-btn:active:not(:disabled),
+.modal-nav-btn:active:not(:disabled),
+.modal-close:active:not(:disabled),
+.doc-tool-btn:active:not(:disabled),
+.doc-fs-btn:active:not(:disabled),
+.doc-link-btn:active:not(:disabled),
+.doc-fit-btn:active:not(:disabled),
+.doc-mode-btn:active:not(:disabled),
+.charts-mob-tab:active:not(:disabled),
+.meta-pill-btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.985);
 }
 
 @media (pointer: coarse) {
@@ -7114,7 +7250,8 @@ mark.match-hl {
   }
 
   .catalog-meta-inline.is-syncing::before,
-  .doc-spinner {
+  .doc-spinner,
+  .modal-viewer-skeleton {
     animation: none !important;
   }
 
@@ -7124,7 +7261,8 @@ mark.match-hl {
   .donut-slice:hover,
   .donut-slice.is-selected,
   .modal-ext-link:hover .modal-ext-arrow,
-  .modal-pdf-link:hover .modal-ext-arrow {
+  .modal-pdf-link:hover .modal-ext-arrow,
+  button:active {
     transform: none !important;
   }
 }
@@ -7146,9 +7284,7 @@ mark.match-hl {
     <header class="site-header">
       <div class="header-top-row">
         <div class="header-brand">
-          <h1 class="site-title">
-            Granthappura Viewer <span class="brand-ml">ഗ്രന്ഥപ്പുര</span>
-          </h1>
+          <h1 class="site-title">Granthappura Browser</h1>
           <span id="catalog-meta-line" class="catalog-meta-inline">Loading archive…</span>
         </div>
 
@@ -7390,7 +7526,7 @@ mark.match-hl {
 
     <footer class="footer">
       <span>
-        Unofficial viewer · Archive data from <a href="https://gpura.org" target="_blank" rel="noopener noreferrer">Granthappura (gpura.org)</a> · Indic Digital Archive Foundation
+        Unofficial browser · Archive data from <a href="https://gpura.org" target="_blank" rel="noopener noreferrer">Granthappura (gpura.org)</a> · Indic Digital Archive Foundation
       </span>
       <span class="footer-right">
         <span id="footer-sync-note">Kerala Digital Archive</span>
@@ -7437,7 +7573,7 @@ mark.match-hl {
     <div class="item-modal guide-modal">
       <div class="panel-stripe stripe-saff" aria-hidden="true"></div>
       <div class="modal-bar guide-modal-bar">
-        <span class="modal-eyebrow" id="guide-modal-heading">User Guide · Granthappura Viewer</span>
+        <span class="modal-eyebrow" id="guide-modal-heading">User Guide · Granthappura Browser</span>
         <div class="modal-bar-right">
           <span class="guide-kbd-hint">Press <kbd>?</kbd> anytime</span>
           <button type="button" id="guide-close" class="modal-close" aria-label="Close user guide">×</button>
@@ -10537,7 +10673,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   const PRISTINE_SINGLE_FILE_HTML = IS_SINGLE_FILE_BUILD
     ? '<!DOCTYPE html>\n' + document.documentElement.outerHTML
     : null;
-  const SINGLE_FILE_NAME = 'granthappura-viewer.html';
+  const SINGLE_FILE_NAME = 'granthappura-browser.html';
 
   const P = window.GpuraParser;
   let CATALOG = window.GPURA_CATALOG || {
@@ -11297,7 +11433,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
     const viewerBtn = document.getElementById('doc-suggest-btn');
     if (viewerBtn) {
-      viewerBtn.innerHTML = `<span>✎ Suggest</span>${badgeHtml}`;
+      viewerBtn.innerHTML = `<span class="doc-more-item-inner"><svg class="doc-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.2 2.4a1.6 1.6 0 0 1 2.3 2.3L5.6 12.6 2.5 13.5l.9-3.1 7.8-8Z"/></svg><span>Suggest</span></span>${badgeHtml}`;
       viewerBtn.title =
         count > 0
           ? `Report ${count} captured retrieval ${count === 1 ? 'error' : 'errors'} or scan issue on gpura.org`
@@ -16289,6 +16425,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const iiifInflight = new Map(); // url -> Promise<HTMLImageElement>
     let zoomPct =
       (deepLink && deepLink.zoom) || (resumeView && resumeView.zoom) || 100;
+    let fitMode = zoomPct === 100 ? 'width' : null; // 'width' (horizontal fit) | 'height' (vertical fit) | null (manual zoom)
     const desiredIiifRes = (pct) => (pct >= 300 ? Infinity : pct >= 140 ? 2400 : 1100);
     let currentImgRes = desiredIiifRes(zoomPct);
     let nativePdfLoaded = false;
@@ -16394,6 +16531,23 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       ? `(${iiifTotal.toLocaleString()} ${iiifTotal === 1 ? 'page' : 'pages'})`
       : '(PDF)';
 
+    const ICO_FIT_H =
+      '<svg class="doc-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M4.8 5.2 2 8l2.8 2.8M11.2 5.2 14 8l-2.8 2.8"/></svg>';
+    const ICO_FIT_V =
+      '<svg class="doc-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v12M5.2 4.8 8 2l2.8 2.8M5.2 11.2 8 14l2.8-2.8"/></svg>';
+    const ICO_ANNOT =
+      '<svg class="doc-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.2 2.4a1.6 1.6 0 0 1 2.3 2.3L5.6 12.6 2.5 13.5l.9-3.1 7.8-8Z"/></svg>';
+    const ICO_LINK =
+      '<svg class="doc-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.8 9.2a3 3 0 0 0 4.2 0l1.8-1.8a3 3 0 0 0-4.2-4.2L7.5 4.3"/><path d="M9.2 6.8a3 3 0 0 0-4.2 0L3.2 8.6a3 3 0 0 0 4.2 4.2l1.1-1.1"/></svg>';
+    const ICO_CHECK =
+      '<svg class="doc-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.4 12 13 4.5"/></svg>';
+    const ICO_FS_ENTER =
+      '<svg class="doc-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>';
+    const ICO_FS_EXIT =
+      '<svg class="doc-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M10 2.5V6h3.5M13.5 10H10v3.5M2.5 10H6v3.5"/></svg>';
+    const ICO_MORE =
+      '<svg class="doc-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.2" cy="8" r="1.25"/><circle cx="8" cy="8" r="1.25"/><circle cx="12.8" cy="8" r="1.25"/></svg>';
+
     container.innerHTML = `
       <div class="modal-section doc-viewer-section" id="doc-viewer-section">
         <div class="doc-fs-head">
@@ -16413,17 +16567,19 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               </div>
               ${
                 hasIiif && hasPdf
-                  ? `<div class="doc-mode-switch" role="group" aria-label="Viewer mode">
+                  ? `<span class="doc-bar-sep" aria-hidden="true"></span>
+                     <div class="doc-mode-switch" role="group" aria-label="Viewer mode">
                        <button type="button" class="doc-mode-btn${mode === 'iiif' ? ' is-active' : ''}" data-doc-mode="iiif">Pages</button>
                        <button type="button" class="doc-mode-btn${mode === 'pdf' ? ' is-active' : ''}" data-doc-mode="pdf">PDF</button>
                      </div>`
                   : ''
               }
+              <span class="doc-bar-sep doc-zoom-sep" aria-hidden="true"></span>
               <div class="doc-zoom-controls">
-                <button type="button" class="modal-nav-btn" id="doc-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+                <button type="button" class="modal-nav-btn" id="doc-zoom-out" title="Zoom out (-)" aria-label="Zoom out">−</button>
                 <span class="doc-zoom-readout" id="doc-zoom-readout">${zoomPct}%</span>
-                <button type="button" class="modal-nav-btn" id="doc-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
-                <button type="button" class="doc-fit-btn" id="doc-zoom-fit" title="Reset to fit width">Fit</button>
+                <button type="button" class="modal-nav-btn" id="doc-zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+                <button type="button" class="doc-fit-btn" id="doc-zoom-fit" data-fit-mode="${fitMode || 'width'}" title="Fitted to width · click for vertical fit (0)" aria-label="Fit width active — click for vertical fit">${ICO_FIT_H}<span>Fit</span></button>
               </div>
             </div>
 
@@ -16434,30 +16590,32 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                 <button type="button" class="doc-tool-btn doc-ocr-nav" id="doc-ocr-next" disabled aria-label="Next page with OCR text">›</button>
                 <button type="button" class="doc-tool-btn doc-ocr-copy-btn is-hidden" id="doc-ocr-copy" disabled title="Copy the OCR text of this page">Copy OCR</button>
                 <button type="button" class="doc-tool-btn doc-ocr-find-btn is-hidden" id="doc-ocr-find-toggle" aria-expanded="false" aria-controls="doc-ocr-search-wrap" title="Search OCR text across the whole document">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3" stroke-linecap="round"/></svg>
-                  Find
+                  <svg class="doc-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3" stroke-linecap="round"/></svg>
+                  <span>Find</span>
                 </button>
               </div>
+              <span class="doc-bar-sep doc-tools-sep" aria-hidden="true"></span>
               <button type="button" class="doc-tool-btn doc-annot-toggle" id="doc-annot-toggle" aria-expanded="false" aria-controls="doc-annot-bar" title="Open annotation tools (Box, Underline, Arrow, Text, U+ Chars; shortcuts B/U/A/T/C)">
-                ✎ Annotate
+                ${ICO_ANNOT}<span>Annotate</span>
                 <span class="doc-annot-badge is-hidden" id="doc-annot-badge"></span>
               </button>
               <button type="button" class="doc-link-btn" id="doc-permalink-btn" title="Copy permalink to this exact page, zoom, view, and annotations">
-                <span id="doc-permalink-label">🔗 Permalink</span>
+                <span class="doc-btn-ico-slot" id="doc-permalink-ico">${ICO_LINK}</span>
+                <span id="doc-permalink-label">Permalink</span>
                 <span class="doc-link-count is-hidden" id="doc-permalink-count"></span>
               </button>
               <button type="button" class="doc-fs-btn" id="doc-fullscreen-btn" title="Open viewer in fullscreen (Esc to exit)">
-                ⛶ Fullscreen
+                ${ICO_FS_ENTER}<span>Fullscreen</span>
               </button>
               <div class="doc-more-wrap">
                 <button type="button" class="doc-tool-btn doc-more-btn" id="doc-more-btn" aria-haspopup="menu" aria-expanded="false" aria-label="More viewer options" title="More viewer options">
-                  ⋯
+                  ${ICO_MORE}
                   <span class="suggest-error-badge is-hidden" id="doc-more-err-badge"></span>
                 </button>
                 <div class="doc-more-menu is-hidden" id="doc-more-menu" role="menu">
                   <button type="button" class="doc-more-item${hasIiif && mode === 'iiif' ? '' : ' is-hidden'}" id="doc-strip-toggle-btn" role="menuitem">Hide page thumbnails</button>
                   <button type="button" class="doc-more-item is-hidden" id="doc-native-pdf-btn" role="menuitem">Switch to browser PDF</button>
-                  <button type="button" class="doc-more-item" id="doc-suggest-btn" role="menuitem"><span>✎ Suggest</span></button>
+                  <button type="button" class="doc-more-item" id="doc-suggest-btn" role="menuitem"><span class="doc-more-item-inner">${ICO_ANNOT}<span>Suggest</span></span></button>
                 </div>
               </div>
             </div>
@@ -16571,6 +16729,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const countNoteEl = container.querySelector('#doc-count-note');
     const fsBtn = container.querySelector('#doc-fullscreen-btn');
     const permalinkBtn = container.querySelector('#doc-permalink-btn');
+    const permalinkIco = container.querySelector('#doc-permalink-ico');
     const permalinkLabel = container.querySelector('#doc-permalink-label');
     const permalinkCount = container.querySelector('#doc-permalink-count');
     const viewerSuggestBtn = container.querySelector('#doc-suggest-btn');
@@ -17407,12 +17566,19 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       syncThumbAnnotBadges();
     };
 
+    let applyFitHeight = () => {};
     const setSurfaceAspect = (natW, natH) => {
       if (!natW || !natH) return;
       const nextH = Math.max(100, Math.round((1000 * natH) / natW));
       if (nextH !== aspectH) {
         aspectH = nextH;
-        renderAnnotations();
+        if (fitMode === 'height') {
+          applyFitHeight();
+        } else {
+          renderAnnotations();
+        }
+      } else if (fitMode === 'height') {
+        applyFitHeight();
       }
     };
 
@@ -19227,6 +19393,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     let lastObservedSvgW = 0;
     let lastObservedOcrW = 0;
     let lastObservedOcrH = 0;
+    let lastObservedStageW = 0;
+    let lastObservedStageH = 0;
     let annotResizeRaf = 0;
     if (typeof ResizeObserver !== 'undefined' && surfaceEl) {
       surfaceResizeObserver = new ResizeObserver(() => {
@@ -19235,11 +19403,22 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const ocrR = ocrSurfaceEl ? ocrSurfaceEl.getBoundingClientRect() : null;
         const ow = ocrR ? Math.round(ocrR.width) : 0;
         const oh = ocrR ? Math.round(ocrR.height) : 0;
+        const stW = stageEl ? Math.round(stageEl.clientWidth) : 0;
+        const stH = stageEl ? Math.round(stageEl.clientHeight) : 0;
+        const stageChanged =
+          fitMode === 'height' &&
+          stW > 40 &&
+          stH > 40 &&
+          (Math.abs(stW - lastObservedStageW) >= 2 || Math.abs(stH - lastObservedStageH) >= 2);
         const scanChanged = w > 40 && Math.abs(w - lastObservedSvgW) >= 2;
         const ocrChanged =
           ow > 40 &&
           (Math.abs(ow - lastObservedOcrW) >= 2 || Math.abs(oh - lastObservedOcrH) >= 2);
-        if (scanChanged || ocrChanged) {
+        if (stageChanged || scanChanged || ocrChanged) {
+          if (stageChanged) {
+            lastObservedStageW = stW;
+            lastObservedStageH = stH;
+          }
           if (scanChanged) lastObservedSvgW = w;
           if (ocrChanged) {
             lastObservedOcrW = ow;
@@ -19249,14 +19428,19 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             annotResizeRaf = requestAnimationFrame(() => {
               annotResizeRaf = 0;
               if (!destroyed) {
-                if (scanChanged) syncOcrFontSize();
-                renderAnnotations();
+                if (stageChanged && fitMode === 'height') {
+                  applyFitHeight();
+                } else {
+                  if (scanChanged) syncOcrFontSize();
+                  renderAnnotations();
+                }
               }
             });
           }
         }
       });
       surfaceResizeObserver.observe(surfaceEl);
+      if (stageEl) surfaceResizeObserver.observe(stageEl);
       if (ocrSurfaceEl) surfaceResizeObserver.observe(ocrSurfaceEl);
     }
 
@@ -19317,7 +19501,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const syncFsBtn = () => {
       if (!fsBtn) return;
       const fs = isViewerFullscreen();
-      fsBtn.textContent = fs ? '✕ Exit' : '⛶ Fullscreen';
+      fsBtn.innerHTML = fs ? `${ICO_FS_EXIT}<span>Exit</span>` : `${ICO_FS_ENTER}<span>Fullscreen</span>`;
       fsBtn.classList.toggle('is-active', fs);
     };
 
@@ -19382,11 +19566,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (qIdx >= 0) replaceBrowserWithQs(url.slice(qIdx + 1));
         await copyTextToClipboard(url);
         permalinkBtn.classList.add('is-copied');
-        if (permalinkLabel) permalinkLabel.textContent = '✓ Copied';
+        if (permalinkIco) permalinkIco.innerHTML = ICO_CHECK;
+        if (permalinkLabel) permalinkLabel.textContent = 'Copied';
         clearTimeout(copyFlashTimer);
         copyFlashTimer = setTimeout(() => {
           permalinkBtn.classList.remove('is-copied');
-          if (permalinkLabel) permalinkLabel.textContent = '🔗 Permalink';
+          if (permalinkIco) permalinkIco.innerHTML = ICO_LINK;
+          if (permalinkLabel) permalinkLabel.textContent = 'Permalink';
         }, 1800);
         const extras = [];
         if (annotations.length > 0) {
@@ -20169,7 +20355,79 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       );
     };
 
-    const applyZoom = (nextPct, anchorRatioX, anchorRatioY, preservePending, viewOffsetX, viewOffsetY) => {
+    const syncFitBtn = () => {
+      if (!zoomFitBtn) return;
+      const isVertical = fitMode === 'height';
+      zoomFitBtn.dataset.fitMode = fitMode || 'custom';
+      zoomFitBtn.classList.toggle('is-vertical', isVertical);
+      zoomFitBtn.innerHTML = isVertical ? `${ICO_FIT_V}<span>Fit</span>` : `${ICO_FIT_H}<span>Fit</span>`;
+      if (isVertical) {
+        zoomFitBtn.title = 'Fitted to height · click for horizontal fit (0)';
+        zoomFitBtn.setAttribute('aria-label', 'Vertical fit active — click for horizontal fit');
+      } else if (fitMode === 'width') {
+        zoomFitBtn.title = 'Fitted to width · click for vertical fit (0)';
+        zoomFitBtn.setAttribute('aria-label', 'Horizontal fit active — click for vertical fit');
+      } else {
+        zoomFitBtn.title = 'Reset to horizontal fit (0)';
+        zoomFitBtn.setAttribute('aria-label', 'Reset zoom to fit width');
+      }
+    };
+
+    applyFitHeight = () => {
+      if (destroyed || !stageEl || !surfaceEl) return;
+      const availW = Math.max(120, stageEl.clientWidth - 24);
+      const availH = Math.max(140, stageEl.clientHeight - 24);
+      const aspect = Math.max(100, aspectH || 1414);
+      // Size surface width in exact pixels so the full page height fits cleanly inside the stage
+      const rawW = Math.floor((availH * 1000) / aspect);
+      const targetW = Math.max(120, Math.min(availW, rawW));
+      const pct = Math.max(15, Math.min(DOC_ZOOM_MAX, Math.round((targetW / availW) * 100)));
+
+      pendingViewport = null;
+      fitMode = 'height';
+      zoomPct = pct;
+      zoomReadout.textContent = `${zoomPct}%`;
+      zoomOutBtn.disabled = zoomPct <= DOC_ZOOM_MIN;
+      zoomInBtn.disabled = zoomPct >= DOC_ZOOM_MAX;
+      surfaceEl.style.width = `${targetW}px`;
+      stageEl.classList.toggle('is-zoomed', false);
+      syncFitBtn();
+      renderAnnotations();
+      syncOcrFontSize();
+
+      if (mode === 'pdf' && !pdfUseNative && pdfDoc) {
+        clearTimeout(pdfCanvasRenderTimer);
+        pdfCanvasRenderTimer = setTimeout(() => {
+          renderPdfCanvasPage(displayedIdx >= 0 ? displayedIdx : activeIdx, false);
+        }, 120);
+      }
+
+      requestAnimationFrame(() => {
+        if (!destroyed && stageEl) {
+          stageEl.scrollLeft = 0;
+          stageEl.scrollTop = 0;
+        }
+      });
+    };
+
+    const toggleFitMode = () => {
+      if (fitMode === 'width') {
+        applyFitHeight();
+      } else {
+        fitMode = 'width';
+        applyZoom(100, undefined, undefined, false, undefined, undefined, 'width');
+      }
+    };
+
+    const applyZoom = (
+      nextPct,
+      anchorRatioX,
+      anchorRatioY,
+      preservePending,
+      viewOffsetX,
+      viewOffsetY,
+      explicitFitMode
+    ) => {
       if (!preservePending) pendingViewport = null;
       const clamped = Math.max(DOC_ZOOM_MIN, Math.min(DOC_ZOOM_MAX, Math.round(nextPct / 5) * 5));
       const prevScrollW = Math.max(1, stageEl.scrollWidth);
@@ -20185,12 +20443,14 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           ? anchorRatioY
           : (stageEl.scrollTop + vyOff) / prevScrollH;
 
+      fitMode = explicitFitMode !== undefined ? explicitFitMode : clamped === 100 ? 'width' : null;
       zoomPct = clamped;
       zoomReadout.textContent = `${zoomPct}%`;
       zoomOutBtn.disabled = zoomPct <= DOC_ZOOM_MIN;
       zoomInBtn.disabled = zoomPct >= DOC_ZOOM_MAX;
       surfaceEl.style.width = `${zoomPct}%`;
       stageEl.classList.toggle('is-zoomed', activeTool === 'pan' && zoomPct > 100);
+      syncFitBtn();
       renderAnnotations();
       syncOcrFontSize();
 
@@ -20569,7 +20829,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     zoomOutBtn.addEventListener('click', () => applyZoom(stepZoomPct(zoomPct, -1)));
     zoomInBtn.addEventListener('click', () => applyZoom(stepZoomPct(zoomPct, 1)));
-    zoomFitBtn.addEventListener('click', () => applyZoom(100));
+    zoomFitBtn.addEventListener('click', toggleFitMode);
 
     // Double-click cycles 100% -> 250% -> 600% -> 100% right where clicked (Pan mode only)
     stageEl.addEventListener('dblclick', (e) => {
@@ -20934,6 +21194,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const pageHasText = !ocrBook || Boolean(pageInfo && pageInfo.lines > 0);
       // Kept in the layout (invisible) when unavailable, so the toolbar never shifts
       ocrToggleBtn.classList.toggle('is-unavailable', !available);
+      const toolsSepEl = container.querySelector('.doc-tools-sep');
+      if (toolsSepEl) toolsSepEl.classList.toggle('is-unavailable', !available);
       ocrToggleBtn.setAttribute('aria-hidden', String(!available));
       ocrToggleBtn.tabIndex = available ? 0 : -1;
       ocrToggleBtn.classList.toggle('is-active', available && ocrPaneOpen);
@@ -22439,7 +22701,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (!pdfUseNative) applyZoom(stepZoomPct(zoomPct, delta >= 0 ? 1 : -1));
       },
       resetZoom: () => {
-        if (!pdfUseNative) applyZoom(100);
+        if (!pdfUseNative) toggleFitMode();
       },
       undoAnnotation: undoPageAnnotation,
       deleteSelectedAnnotation,
@@ -23089,7 +23351,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     elModalBackdrop.classList.remove('is-hidden');
     const modalScrollEl = elModalBackdrop.querySelector('.modal-scroll');
+    const modalBarEl = elModalBackdrop.querySelector('.modal-bar');
     if (modalScrollEl) modalScrollEl.scrollTop = 0;
+    if (modalBarEl) modalBarEl.classList.remove('is-scrolled');
     document.body.style.overflow = 'hidden';
     bindModalInteractivePills(elModalContent);
     pushFocusScope('item-modal', openModalCard || elModalBackdrop, elModalClose);
@@ -23656,7 +23920,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         <div class="guide-tab-panel" id="guide-panel-search" role="tabpanel" data-guide-panel="search">
           <header class="guide-hero">
             <p class="guide-hero-kicker">Interactive Reference · ${ITEMS.length.toLocaleString()} Archive Records</p>
-            <h2 class="guide-hero-title">Granthappura Viewer</h2>
+            <h2 class="guide-hero-title">Granthappura Browser</h2>
             <p class="guide-hero-lead">
               Search Kerala’s digital archive in plain English, Malayalam, or phonetic Manglish (with optional Mozhi 2 Malayalam typing), slice the catalog visually with interactive charts, inspect high-resolution scans side by side with OCR text, and share annotated page permalinks. Click any example below to run it live.
             </p>
@@ -23677,11 +23941,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                 <text x="22" y="34" class="gsvg-mono" font-size="11.5">books by pathmanabha before 1930</text>
                 <path d="M266 30 H298" stroke="var(--saff)" stroke-width="1.8" stroke-linecap="round"/>
                 <polygon points="304,30 296,25 296,35" fill="var(--saff)"/>
-                <rect x="310" y="14" width="66" height="32" rx="16" class="gsvg-pill-teal"/>
+                <rect x="310" y="14" width="66" height="32" rx="3" class="gsvg-pill-teal"/>
                 <text x="343" y="34" text-anchor="middle" class="gsvg-pill-txt">Books</text>
-                <rect x="384" y="14" width="140" height="32" rx="16" class="gsvg-pill-teal"/>
+                <rect x="384" y="14" width="140" height="32" rx="3" class="gsvg-pill-teal"/>
                 <text x="454" y="34" text-anchor="middle" class="gsvg-pill-txt">Author: pathmanabha</text>
-                <rect x="532" y="14" width="100" height="32" rx="16" class="gsvg-pill-saff"/>
+                <rect x="532" y="14" width="100" height="32" rx="3" class="gsvg-pill-saff"/>
                 <text x="582" y="34" text-anchor="middle" class="gsvg-pill-txt">Year ≤ 1929</text>
 
                 <rect x="8" y="68" width="624" height="54" rx="7" class="gsvg-tint"/>
@@ -23968,7 +24232,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               <div class="guide-kbd-item"><kbd>?</kbd><span>Open or close this user guide</span></div>
               <div class="guide-kbd-item"><kbd>B</kbd> <kbd>U</kbd> <kbd>A</kbd> <kbd>T</kbd> <kbd>C</kbd><span>Toggle Box, Underline, Arrow, Text, or U+ Chars mode</span></div>
               <div class="guide-kbd-item"><kbd>←</kbd> <kbd>→</kbd><span>Turn book pages (<kbd>Shift+←</kbd>/<kbd>→</kbd> for prev/next record)</span></div>
-              <div class="guide-kbd-item"><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd><span>Zoom in, zoom out, or Fit width in reader</span></div>
+              <div class="guide-kbd-item"><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd><span>Zoom in, zoom out, or toggle horizontal/vertical Fit</span></div>
               <div class="guide-kbd-item"><kbd>Ctrl/⌘</kbd>+<kbd>Scroll</kbd><span>Pointer-anchored smooth zoom</span></div>
               <div class="guide-kbd-item"><kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd><span>Undo last annotation on current page</span></div>
               <div class="guide-kbd-item"><kbd>Delete</kbd><span>Remove selected annotation</span></div>
@@ -24856,6 +25120,17 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     elModalBackdrop.addEventListener('click', (e) => {
       if (e.target === elModalBackdrop) closeModal();
     });
+    const elModalScrollPane = elModalBackdrop.querySelector('.modal-scroll');
+    const elModalBarHeader = elModalBackdrop.querySelector('.modal-bar');
+    if (elModalScrollPane && elModalBarHeader) {
+      elModalScrollPane.addEventListener(
+        'scroll',
+        () => {
+          elModalBarHeader.classList.toggle('is-scrolled', elModalScrollPane.scrollTop > 56);
+        },
+        { passive: true }
+      );
+    }
     if (elGuideClose) elGuideClose.addEventListener('click', closeUserGuide);
     if (elGuideBackdrop) {
       elGuideBackdrop.addEventListener('click', (e) => {
