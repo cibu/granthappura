@@ -3257,9 +3257,9 @@ html[data-theme="dark"] .modal-abstract {
 .doc-text-editor {
   position: absolute;
   z-index: 20;
-  min-width: 268px;
-  max-width: 348px;
-  padding: 6px 7px;
+  min-width: 244px;
+  max-width: 336px;
+  padding: 6px 7px 7px;
   border-radius: 7px;
   border: 1.5px solid var(--teal);
   background: var(--white);
@@ -3271,8 +3271,8 @@ html[data-theme="dark"] .modal-abstract {
 }
 
 .doc-text-editor.is-chars-mode {
-  min-width: 288px;
-  max-width: 360px;
+  min-width: 268px;
+  max-width: 356px;
 }
 
 .doc-text-editor-head {
@@ -3282,11 +3282,33 @@ html[data-theme="dark"] .modal-abstract {
   gap: 6px;
 }
 
+.doc-text-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
 .doc-text-head-right {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex-shrink: 0;
+}
+
+.doc-text-save-btn {
+  height: 22px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+
+.doc-text-close-btn {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
 }
 
 .doc-text-mozhi-btn {
@@ -3323,37 +3345,6 @@ html[data-theme="dark"] .modal-abstract {
 .doc-text-mozhi-btn.is-loading {
   opacity: 0.72;
   cursor: wait;
-}
-
-.doc-text-mode-tabs {
-  display: inline-flex;
-  padding: 2px;
-  border-radius: 5px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  gap: 2px;
-}
-
-.doc-text-mode-btn {
-  border: 0;
-  border-radius: 3.5px;
-  background: transparent;
-  color: var(--soft);
-  padding: 2px 7px;
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  line-height: 1.35;
-}
-
-.doc-text-mode-btn:hover {
-  color: var(--ink);
-}
-
-.doc-text-mode-btn.is-active {
-  background: var(--teal);
-  color: #ffffff;
 }
 
 .doc-text-char-count {
@@ -3735,6 +3726,17 @@ html[data-theme="dark"] .modal-abstract {
   box-shadow: var(--shadow-lg);
   overflow: hidden;
   font-family: var(--font-body);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.ocr-char-popover:active {
+  cursor: grabbing;
+}
+
+.ocr-char-popover button {
+  cursor: pointer;
 }
 
 .ocr-char-popover.is-hidden {
@@ -4406,11 +4408,21 @@ html[data-theme="dark"] .blog-card {
   border-color: var(--teal);
 }
 
+.modal-badges-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
 .modal-badges {
   display: flex;
+  align-items: center;
   gap: 6px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin: 0;
 }
 
 .modal-meta-list {
@@ -4477,9 +4489,11 @@ html[data-theme="dark"] .blog-card {
 
 .modal-actions {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
   flex-wrap: wrap;
-  margin-top: 16px;
+  margin: 0 0 0 auto;
 }
 
 .btn-primary-link {
@@ -4506,9 +4520,17 @@ html[data-theme="dark"] .blog-card {
   text-decoration: none;
 }
 
+.modal-actions .btn-primary-link {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  gap: 5px;
+}
+
 .modal-actions .btn-secondary {
-  height: 34px;
-  padding: 0 13px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
 }
 
 .sibling-list {
@@ -7737,7 +7759,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const y2 = clampNormCoord(a.y2);
       if (t1 === t2 && Math.hypot(x2 - x1, y2 - y1) < 5) continue;
       const curve = a.type === 'a' || a.type === 'u' ? clampCurve(a.c) : 0;
-      const curveSuffix = curve ? `.c${curve}` : '';
+      const curveT = curve ? clampCurve(a.ct) : 0;
+      const curveSuffix = curve ? (curveT ? `.c${curve}.${curveT}` : `.c${curve}`) : '';
       parts.push(`${page}-${pfx}${a.type}.${x1}.${y1}.${x2}.${y2}.${color}${curveSuffix}`);
     }
     return parts.join('_');
@@ -7747,7 +7770,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
    * Parses and sanitizes the "ann" permalink parameter back into normalized
    * annotation objects (accepts both "-"/"_" and legacy ":"/"~" separators,
    * "o" prefix for OCR pane marks, "so"/"os" prefixes for cross-pane marks,
-   * "ct" for Unicode character-card marks, and ".c<int>" for curved arrows/lines).
+   * "ct" for Unicode character-card marks, and ".c<int>[.<int>]" for curved arrows/lines).
    */
   function parseAnnotations(raw) {
     if (!raw || typeof raw !== 'string') return [];
@@ -7779,7 +7802,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         continue;
       }
       const m = tok.match(
-        /^(\d{1,5})[-:](so|os|o?)([bua])\.(\d{1,4})\.(\d{1,4})\.(\d{1,4})\.(\d{1,4})(?:\.([rstk]))?(?:\.c(-?\d{1,3}))?$/
+        /^(\d{1,5})[-:](so|os|o?)([bua])\.(\d{1,4})\.(\d{1,4})\.(\d{1,4})\.(\d{1,4})(?:\.([rstk]))?(?:\.c(-?\d{1,3})(?:\.(-?\d{1,3}))?)?$/
       );
       if (!m) continue;
       const page = Math.max(1, parseInt(m[1], 10));
@@ -7795,7 +7818,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const ann = { page, type, x1, y1, x2, y2, color };
       if ((type === 'a' || type === 'u') && m[9] !== undefined) {
         const curve = clampCurve(m[9]);
-        if (curve) ann.c = curve;
+        if (curve) {
+          ann.c = curve;
+          const curveT = m[10] !== undefined ? clampCurve(m[10]) : 0;
+          if (curveT) ann.ct = curveT;
+        }
       }
       if (pfx === 'o') {
         ann.target = 'ocr';
@@ -8072,8 +8099,21 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           if (a.type !== 'a') hasCrossNonArrow = true;
         }
         const curve = a.type === 'a' || a.type === 'u' ? clampCurve(a.c) : 0;
+        const curveT = curve ? clampCurve(a.ct) : 0;
         if (curve) hasCurvedAnns = true;
-        cleanAnns.push({ page: apg, type: a.type, color, isOcr1, isOcr2, x1, y1, x2, y2, c: curve });
+        cleanAnns.push({
+          page: apg,
+          type: a.type,
+          color,
+          isOcr1,
+          isOcr2,
+          x1,
+          y1,
+          x2,
+          y2,
+          c: curve,
+          ct: curveT,
+        });
       }
     }
 
@@ -8196,6 +8236,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             if (a.c) {
               w.write(1, 1);
               w.write(a.c + 250, 9);
+              if (a.ct) {
+                w.write(1, 1);
+                w.write(a.ct + 250, 9);
+              } else {
+                w.write(0, 1);
+              }
             } else {
               w.write(0, 1);
             }
@@ -8207,6 +8253,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             if (a.c) {
               w.write(1, 1);
               w.write(a.c + 250, 9);
+              if (a.ct) {
+                w.write(1, 1);
+                w.write(a.ct + 250, 9);
+              } else {
+                w.write(0, 1);
+              }
             } else {
               w.write(0, 1);
             }
@@ -8218,7 +8270,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     return useV4 ? `...${b64}` : useV3 ? `..${b64}` : b64;
   }
 
-  function decodeDocPermalinkWithMode(token, isV4, isV3, isV2, readV4Curves) {
+  function decodeDocPermalinkWithMode(token, isV4, isV3, isV2, v4CurveMode) {
     const r = createBitReader(
       isV4 ? token.slice(3) : isV3 ? token.slice(2) : isV2 ? token.slice(1) : token
     );
@@ -8295,14 +8347,23 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           const x2 = clampNormCoord(r.read(10));
           const y2 = r.read(1) === 1 ? y1 : clampNormCoord(r.read(10));
           let curve = 0;
-          if (isV4 && readV4Curves && r.read(1) === 1) {
+          let curveT = 0;
+          if (isV4 && v4CurveMode > 0 && r.read(1) === 1) {
             const rawC = r.read(9);
             if (rawC > 500) return null;
             curve = rawC - 250;
+            if (v4CurveMode >= 2 && r.read(1) === 1) {
+              const rawCt = r.read(9);
+              if (rawCt > 500) return null;
+              curveT = rawCt - 250;
+            }
           }
           if (isCross || Math.hypot(x2 - x1, y2 - y1) >= 5) {
             const ann = { page: apg, type: 'u', x1, y1, x2, y2, color };
-            if (curve) ann.c = curve;
+            if (curve) {
+              ann.c = curve;
+              if (curveT) ann.ct = curveT;
+            }
             if (isCross) {
               ann.target = isOcr1 ? 'ocr' : 'scan';
               ann.target2 = isOcr2 ? 'ocr' : 'scan';
@@ -8315,14 +8376,23 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           const x2 = clampNormCoord(r.read(10));
           const y2 = clampNormCoord(r.read(10));
           let curve = 0;
-          if (isV4 && readV4Curves && type === 'a' && r.read(1) === 1) {
+          let curveT = 0;
+          if (isV4 && v4CurveMode > 0 && type === 'a' && r.read(1) === 1) {
             const rawC = r.read(9);
             if (rawC > 500) return null;
             curve = rawC - 250;
+            if (v4CurveMode >= 2 && r.read(1) === 1) {
+              const rawCt = r.read(9);
+              if (rawCt > 500) return null;
+              curveT = rawCt - 250;
+            }
           }
           if (isCross || Math.hypot(x2 - x1, y2 - y1) >= 5) {
             const ann = { page: apg, type, x1, y1, x2, y2, color };
-            if (curve) ann.c = curve;
+            if (curve) {
+              ann.c = curve;
+              if (curveT) ann.ct = curveT;
+            }
             if (isCross) {
               ann.target = isOcr1 ? 'ocr' : 'scan';
               ann.target2 = isOcr2 ? 'ocr' : 'scan';
@@ -8354,9 +8424,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const isV4 = token.startsWith('...');
     const isV3 = !isV4 && token.startsWith('..');
     const isV2 = !isV4 && !isV3 && token.charCodeAt(0) === 46;
-    const res = decodeDocPermalinkWithMode(token, isV4, isV3, isV2, isV4);
+    const res = decodeDocPermalinkWithMode(token, isV4, isV3, isV2, isV4 ? 2 : 0);
     if (res || !isV4) return res;
-    return decodeDocPermalinkWithMode(token, true, false, false, false);
+    return (
+      decodeDocPermalinkWithMode(token, true, false, false, 1) ||
+      decodeDocPermalinkWithMode(token, true, false, false, 0)
+    );
   }
 
   // -------------------------------------------------------------------------
@@ -14381,7 +14454,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                 <button type="button" class="doc-tool-btn doc-ocr-toggle is-unavailable" id="doc-ocr-toggle" aria-pressed="false" aria-hidden="true" tabindex="-1" title="Show the machine-read (OCR) text of this page beside the scan">OCR text</button>
                 <button type="button" class="doc-tool-btn doc-ocr-nav" id="doc-ocr-next" disabled aria-label="Next page with OCR text">›</button>
                 <button type="button" class="doc-link-inline-btn is-hidden" id="doc-native-pdf-btn" title="Switch to browser built-in PDF viewer (for PDF text search)">Browser PDF</button>
-                <a class="iiif-full-link" id="iiif-full-link" href="#" target="_blank" rel="noopener noreferrer">Full scan ↗</a>
               </div>
             </div>
 
@@ -14445,24 +14517,17 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                     <svg id="doc-annot-svg" class="doc-annot-svg" viewBox="0 0 1000 1414" aria-label="Page annotations"></svg>
                     <div class="doc-text-editor is-hidden" id="doc-text-editor" role="dialog" aria-label="Add text annotation">
                       <div class="doc-text-editor-head">
-                        <div class="doc-text-mode-tabs" role="tablist" aria-label="Text annotation style">
-                          <button type="button" class="doc-text-mode-btn is-active" data-text-mode="note" role="tab" aria-selected="true">Note</button>
-                          <button type="button" class="doc-text-mode-btn" data-text-mode="chars" role="tab" aria-selected="false">U+ Chars</button>
+                        <div class="doc-text-head-left">
+                          <button type="button" class="doc-text-mozhi-btn" id="doc-text-mozhi-btn" aria-pressed="false" title="Mozhi 2 Malayalam typing (type Manglish, e.g. ente → എൻ്റെ, \word for English)">മ Mozhi</button>
+                          <span class="doc-text-char-count is-hidden" id="doc-text-char-count"></span>
                         </div>
                         <div class="doc-text-head-right">
-                          <span class="doc-text-char-count is-hidden" id="doc-text-char-count"></span>
-                          <button type="button" class="doc-text-mozhi-btn" id="doc-text-mozhi-btn" aria-pressed="false" title="Mozhi 2 Malayalam typing (type Manglish, e.g. ente → എൻ്റെ, \word for English)">മ Mozhi</button>
+                          <button type="button" class="doc-tool-btn is-active doc-text-save-btn" id="doc-text-save" title="Save (Enter)">Add</button>
+                          <button type="button" class="doc-tool-btn doc-text-close-btn" id="doc-text-cancel" aria-label="Cancel" title="Cancel (Esc)">×</button>
                         </div>
                       </div>
                       <textarea class="doc-text-input" id="doc-text-input" rows="2" maxlength="160" placeholder="Add note (English or മലയാളം)…"></textarea>
                       <div class="doc-text-char-preview is-hidden" id="doc-text-char-preview" aria-live="polite"></div>
-                      <div class="doc-text-editor-foot">
-                        <span class="doc-text-editor-tip">Enter to save · Esc to cancel</span>
-                        <span class="doc-text-editor-btns">
-                          <button type="button" class="doc-tool-btn" id="doc-text-cancel">Cancel</button>
-                          <button type="button" class="doc-tool-btn is-active" id="doc-text-save">Save</button>
-                        </span>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -14522,7 +14587,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const zoomOutBtn = container.querySelector('#doc-zoom-out');
     const zoomInBtn = container.querySelector('#doc-zoom-in');
     const zoomFitBtn = container.querySelector('#doc-zoom-fit');
-    const zoomFullLink = container.querySelector('#iiif-full-link');
     const nativePdfSwitchBtn = container.querySelector('#doc-native-pdf-btn');
     const prevBtn = container.querySelector('#iiif-prev');
     const nextBtn = container.querySelector('#iiif-next');
@@ -14535,7 +14599,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const textCharCountEl = container.querySelector('#doc-text-char-count');
     const textCharPreviewEl = container.querySelector('#doc-text-char-preview');
     const textMozhiBtn = container.querySelector('#doc-text-mozhi-btn');
-    const textModeBtns = container.querySelectorAll('[data-text-mode]');
     const textSaveBtn = container.querySelector('#doc-text-save');
     const textCancelBtn = container.querySelector('#doc-text-cancel');
     const pageLoaderEl = container.querySelector('#doc-page-loader');
@@ -14825,13 +14888,14 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       return `M ${x.toFixed(1)} ${(y + rad).toFixed(1)} A ${rad.toFixed(2)} ${rad.toFixed(2)} 0 0 1 ${(x + rad).toFixed(1)} ${y.toFixed(1)} H ${(x + w - rad).toFixed(1)} A ${rad.toFixed(2)} ${rad.toFixed(2)} 0 0 1 ${(x + w).toFixed(1)} ${(y + rad).toFixed(1)} V ${(y + h).toFixed(1)} H ${x.toFixed(1)} Z`;
     };
 
-    const computeLineCurveGeom = (sx1, sy1, sx2, sy2, curveVal) => {
+    const computeLineCurveGeom = (sx1, sy1, sx2, sy2, curveVal, curveShiftVal) => {
       const dx = sx2 - sx1;
       const dy = sy2 - sy1;
       const dist = Math.hypot(dx, dy);
       const midX = (sx1 + sx2) / 2;
       const midY = (sy1 + sy2) / 2;
       const c = Number(curveVal) || 0;
+      const ct = c ? Number(curveShiftVal) || 0 : 0;
       if (!c || dist < 1e-3) {
         return {
           dist,
@@ -14843,13 +14907,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           endAng: Math.atan2(dy, dx),
         };
       }
+      const tx = dx / dist;
+      const ty = dy / dist;
       const nx = -dy / dist;
       const ny = dx / dist;
       const sagitta = (c / 250) * dist;
-      const mx = midX + nx * sagitta;
-      const my = midY + ny * sagitta;
-      const cx = midX + 2 * nx * sagitta;
-      const cy = midY + 2 * ny * sagitta;
+      const shift = (ct / 250) * dist;
+      const mx = midX + tx * shift + nx * sagitta;
+      const my = midY + ty * shift + ny * sagitta;
+      const cx = midX + 2 * tx * shift + 2 * nx * sagitta;
+      const cy = midY + 2 * ty * shift + 2 * ny * sagitta;
       return {
         dist,
         curved: true,
@@ -14979,7 +15046,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (m.type === 'u') {
         const haloW = (5.6 * uPerPx).toFixed(2);
         const mainW = (2.8 * uPerPx).toFixed(2);
-        const cg = computeLineCurveGeom(sx1, sy1, sx2, sy2, m.c);
+        const cg = computeLineCurveGeom(sx1, sy1, sx2, sy2, m.c, m.ct);
         const handles = isSel
           ? renderHandle(sx1, sy1, 'p1') + renderMidHandle(cg.mx, cg.my, cg.curved) + renderHandle(sx2, sy2, 'p2')
           : '';
@@ -15030,7 +15097,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
 
       // Arrow ('a'): straight or quadratic Bezier shaft + crisp constant-screen-size triangular arrowhead
-      const cg = computeLineCurveGeom(sx1, sy1, sx2, sy2, m.c);
+      const cg = computeLineCurveGeom(sx1, sy1, sx2, sy2, m.c, m.ct);
       const dist = cg.dist;
       const ang = cg.endAng;
       const headLen = Math.min(16 * uPerPx, Math.max(7 * uPerPx, dist * 0.6));
@@ -15454,11 +15521,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       textEditorMode = nextMode === 'chars' ? 'chars' : 'note';
       const isChars = textEditorMode === 'chars';
       if (textEditorEl) textEditorEl.classList.toggle('is-chars-mode', isChars);
-      textModeBtns.forEach((b) => {
-        const act = b.dataset.textMode === textEditorMode;
-        b.classList.toggle('is-active', act);
-        b.setAttribute('aria-selected', String(act));
-      });
       syncTextEditorPlaceholder();
       updateTextCharPreview();
     };
@@ -15550,12 +15612,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       syncBrowserPermalinkIfAnnotated();
     };
 
-    textModeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        setTextEditorMode(btn.dataset.textMode);
-        if (textInputEl) textInputEl.focus();
-      });
-    });
     if (textSaveBtn) textSaveBtn.addEventListener('click', commitTextEditor);
     if (textCancelBtn) textCancelBtn.addEventListener('click', closeTextEditor);
     if (textInputEl) {
@@ -15704,8 +15760,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       e.preventDefault();
       e.stopPropagation();
       lastMidTap = null;
-      if (mark.c) {
+      if (mark.c || mark.ct) {
         delete mark.c;
+        delete mark.ct;
         renderAnnotations();
         syncBrowserPermalinkIfAnnotated();
       }
@@ -15746,8 +15803,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (handleName === 'mid' && lastMidTap && lastMidTap.idx === idx && now - lastMidTap.time < 420) {
           lastMidTap = null;
           markDragState = null;
-          if (mark.c) {
+          if (mark.c || mark.ct) {
             delete mark.c;
+            delete mark.ct;
             renderAnnotations();
             syncBrowserPermalinkIfAnnotated();
           }
@@ -15933,13 +15991,28 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           if (dist >= 2) {
             const midX = (p1.x + p2.x) / 2;
             const midY = (p1.y + p2.y) / 2;
+            const tx = dx / dist;
+            const ty = dy / dist;
             const nx = -dy / dist;
             const ny = dx / dist;
             const sagitta = (e.clientX - midX) * nx + (e.clientY - midY) * ny;
+            const along = (e.clientX - midX) * tx + (e.clientY - midY) * ty;
             let curve = Math.max(-250, Math.min(250, Math.round((sagitta / dist) * 250)));
-            if (Math.abs(sagitta) < 5 || Math.abs(curve) <= 4) curve = 0;
-            if (curve) mark.c = curve;
-            else delete mark.c;
+            let curveT = Math.max(-250, Math.min(250, Math.round((along / dist) * 250)));
+            if (Math.abs(sagitta) < 5 || Math.abs(curve) <= 4) {
+              curve = 0;
+              curveT = 0;
+            } else if (Math.abs(along) < 5 || Math.abs(curveT) <= 4) {
+              curveT = 0;
+            }
+            if (curve) {
+              mark.c = curve;
+              if (curveT) mark.ct = curveT;
+              else delete mark.ct;
+            } else {
+              delete mark.c;
+              delete mark.ct;
+            }
           }
         }
         renderAnnotations();
@@ -16795,7 +16868,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       pageInput.value = String(idx + 1);
       pageInput.max = String(iiifTotal);
       pageTotalEl.textContent = `/ ${iiifTotal}`;
-      zoomFullLink.href = iiifUrlForPage(pageObj, 'max');
       prevBtn.disabled = idx === 0;
       nextBtn.disabled = idx === iiifTotal - 1;
       ensureStripCovers(idx + 12);
@@ -16952,7 +17024,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       zoomImg.classList.toggle('is-hidden', mode !== 'iiif');
       pdfCanvas.classList.toggle('is-hidden', mode !== 'pdf');
       stripEl.classList.toggle('is-hidden', mode !== 'iiif' || !hasIiif);
-      zoomFullLink.classList.toggle('is-hidden', mode !== 'iiif');
       nativePdfSwitchBtn.classList.toggle('is-hidden', mode !== 'pdf');
 
       if (mode === 'iiif') {
@@ -17397,6 +17468,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const OCR_CHAR_POP_MAX = 32;
     let charPopTimer = null;
     let lastCharCopyText = '';
+    let lastCharRawText = '';
+    let popDragCancel = null;
 
     hideCharPopover = () => {
       clearTimeout(charPopTimer);
@@ -17549,6 +17622,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
       const range = sel.getRangeAt(0);
       activeOcrCharSel = extractOcrSelectionRange(range);
+      lastCharRawText = raw;
       lastCharCopyText = items
         .map((c) => `${c.display || c.badge} [U+${c.hex}] ${c.name}`)
         .join('\n');
@@ -17569,7 +17643,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         .join('');
 
       ocrCharPopoverEl.innerHTML = `
-        <div class="ocr-char-pop-head">
+        <div class="ocr-char-pop-head" title="Drag to pin as a U+ Chars annotation">
           <div class="ocr-char-pop-title">
             <span class="ocr-char-pop-sample">${formatScriptHtml(raw)}</span>
             <span class="ocr-char-pop-count">${items.length} ${items.length === 1 ? 'char' : 'chars'}</span>
@@ -17845,8 +17919,93 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     };
     if (ocrCharPopoverEl) {
       ocrCharPopoverEl.addEventListener('mousedown', (e) => {
-        // Keep the user's OCR text selection intact when clicking Copy inside the popover
+        // Keep the user's OCR text selection intact when clicking Copy or starting a drag
         e.preventDefault();
+      });
+      ocrCharPopoverEl.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (e.target.closest && e.target.closest('button, [data-char-action]')) return;
+        if (!lastCharRawText) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (popDragCancel) popDragCancel();
+        const popRect = ocrCharPopoverEl.getBoundingClientRect();
+        const drag = {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          origLeft: popRect.left,
+          origTop: popRect.top,
+          rawText: lastCharRawText,
+          promotedIdx: -1,
+        };
+        const clampToStage = (tx, ty) => {
+          const boundsEl = isOcrAnnotReady() && stageRowEl ? stageRowEl : surfaceEl;
+          const b = boundsEl ? boundsEl.getBoundingClientRect() : null;
+          if (!b) return { tx, ty };
+          return {
+            tx: Math.max(b.left + 8, Math.min(b.right - 16, tx)),
+            ty: Math.max(b.top + 8, Math.min(b.bottom - 16, ty)),
+          };
+        };
+        const onMove = (me) => {
+          if (me.pointerId !== drag.pointerId) return;
+          const dx = me.clientX - drag.startX;
+          const dy = me.clientY - drag.startY;
+          if (drag.promotedIdx < 0) {
+            if (Math.hypot(dx, dy) < 4) return;
+            const { tx, ty } = clampToStage(drag.origLeft + dx, drag.origTop + dy);
+            const pt = resolvePanePoint(tx, ty, 'ocr');
+            const newMark = {
+              page: currentPageNum(),
+              type: 't',
+              x1: pt.nx,
+              y1: pt.ny,
+              color: activeColor,
+              text: drag.rawText,
+              chars: true,
+            };
+            if (pt.target === 'ocr') newMark.target = 'ocr';
+            annotations.push(newMark);
+            drag.promotedIdx = annotations.length - 1;
+            selectedAnnotIdx = drag.promotedIdx;
+            hideCharPopover();
+            try {
+              const sel = window.getSelection ? window.getSelection() : null;
+              if (sel && sel.removeAllRanges) sel.removeAllRanges();
+            } catch (_) {}
+            renderAnnotations();
+            return;
+          }
+          const mark = annotations[drag.promotedIdx];
+          if (!mark) return;
+          me.preventDefault();
+          const { tx, ty } = clampToStage(drag.origLeft + dx, drag.origTop + dy);
+          const pt = resolvePanePoint(tx, ty, 'ocr');
+          mark.x1 = pt.nx;
+          mark.y1 = pt.ny;
+          delete mark.target2;
+          if (pt.target === 'ocr') mark.target = 'ocr';
+          else delete mark.target;
+          renderAnnotations();
+        };
+        const finish = (ue) => {
+          if (ue && ue.pointerId !== drag.pointerId) return;
+          if (popDragCancel) popDragCancel();
+          if (drag.promotedIdx >= 0) {
+            syncBrowserPermalinkIfAnnotated();
+            showViewerToast('Pinned as U+ Chars annotation');
+          }
+        };
+        popDragCancel = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', finish);
+          window.removeEventListener('pointercancel', finish);
+          popDragCancel = null;
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', finish);
+        window.addEventListener('pointercancel', finish);
       });
       ocrCharPopoverEl.addEventListener('click', async (e) => {
         const btn = e.target.closest('[data-char-action]');
@@ -18407,6 +18566,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         persistBookView();
         destroyed = true;
         hideCharPopover();
+        if (popDragCancel) popDragCancel();
         closeTextEditor();
         annotMozhi.detach();
         window.removeEventListener('pagehide', persistBookView);
@@ -18920,11 +19080,25 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       <div class="modal-header-main">
         <h2 class="modal-title" id="modal-heading">${formatScriptHtml(it.displayTitle)}</h2>
         ${altTitleSubtitle}
-        <div class="modal-badges">
-          <span class="badge-type">${escapeHtml(typeLabel)}</span>
-          ${langBadgesHtml}
-          ${pagesBadgeHtml}
-          ${siblings.length > 1 ? `<span class="series-count-pill">${siblings.length} in series</span>` : ''}
+        <div class="modal-badges-actions-row">
+          <div class="modal-badges">
+            <span class="badge-type">${escapeHtml(typeLabel)}</span>
+            ${langBadgesHtml}
+            ${pagesBadgeHtml}
+            ${siblings.length > 1 ? `<span class="series-count-pill">${siblings.length} in series</span>` : ''}
+          </div>
+          <div class="modal-actions" id="modal-actions">
+            <a class="btn-primary-link" href="${escapeHtml(it.itemUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(it.itemUrl.replace(/^https?:\/\//, ''))}">
+              Open Book Reader ↗
+            </a>
+            <span id="modal-pdf-slot"></span>
+            <button type="button" class="btn-secondary" id="btn-copy-cite">
+              Copy Citation
+            </button>
+            <button type="button" class="btn-secondary modal-correction-btn" id="btn-suggest-correction" title="Report a metadata or scan issue via gpura.org">
+              ✎ Suggest correction
+            </button>
+          </div>
         </div>
 
         <div class="modal-meta-grid" id="modal-meta-grid">
@@ -18932,19 +19106,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         </div>
         <div id="modal-meta-loading" class="modal-loading-note">Loading archive metadata, viewer &amp; writeup…</div>
         <div id="modal-error-slot"></div>
-
-        <div class="modal-actions" id="modal-actions">
-          <a class="btn-primary-link" href="${escapeHtml(it.itemUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(it.itemUrl.replace(/^https?:\/\//, ''))}">
-            Open Book Reader ↗
-          </a>
-          <span id="modal-pdf-slot"></span>
-          <button type="button" class="btn-secondary" id="btn-copy-cite">
-            Copy Citation
-          </button>
-          <button type="button" class="btn-secondary modal-correction-btn" id="btn-suggest-correction" title="Report a metadata or scan issue via gpura.org">
-            ✎ Suggest correction
-          </button>
-        </div>
       </div>
 
       <div class="modal-full-span">
