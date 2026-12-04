@@ -15,14 +15,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inconsolata:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inconsolata:wght@400..700&family=Noto+Serif+Malayalam:wght@400..700&display=swap"
     media="print"
     onload="this.media='all'"
   />
   <noscript>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inconsolata:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inconsolata:wght@400..700&family=Noto+Serif+Malayalam:wght@400..700&display=swap"
     />
   </noscript>
   <style>
@@ -49,6 +49,7 @@
   --teal-d: #0f5c6b;
   --teal-l: #e1eff1;
   --teal-border: rgba(31, 122, 140, 0.42);
+  --on-accent: #ffffff;
 
   --indigo: #3d5a99;
   --indigo-l: #e6ebf6;
@@ -64,27 +65,39 @@
   --green: #2e7d4f;
   --green-l: #e3f1e8;
 
+  /* Mineral chart palette (shared across light & dark themes) */
+  --chart-1: var(--teal);
+  --chart-2: var(--indigo);
+  --chart-3: var(--red);
+  --chart-4: var(--saff);
+  --chart-5: var(--green);
+  --chart-6: #7c5ba6;
+
   /* Chart & timeline tokens */
   --bar-bg: #dfd8ca;
   --bar-active: var(--teal);
   --brush-fill: rgba(224, 159, 62, 0.22);
   --brush-stroke: var(--saff-d);
 
-  /* Surface shadows */
+  /* Surface shadows & tactile motion */
   --shadow-sm: 0 1px 2px rgba(27, 42, 65, 0.05);
   --shadow: 0 2px 8px rgba(27, 42, 65, 0.06);
+  --shadow-md: 0 6px 18px rgba(27, 42, 65, 0.13), 0 2px 6px rgba(27, 42, 65, 0.06);
   --shadow-lg: 0 18px 44px rgba(14, 21, 34, 0.28);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 110ms;
 
-  /* Typography — 100% Serif + Monospace (no sans-serif mixing) */
-  --font-title: 'Fraunces', Georgia, 'Noto Serif Malayalam', serif;
-  --font-body: Georgia, 'Noto Serif Malayalam', 'Times New Roman', serif;
-  --font-mono: 'Inconsolata', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Typography: 100% Serif + Monospace with modulated offline Malayalam fallbacks */
+  --font-title: 'Fraunces', Georgia, 'Noto Serif Malayalam', 'Malayalam MN', 'Rachana', serif;
+  --font-body: Georgia, 'Noto Serif Malayalam', 'Malayalam MN', 'Rachana', 'Times New Roman', serif;
+  --font-mono: 'Inconsolata', 'Noto Serif Malayalam', 'Malayalam MN', ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* 3-tier semantic radii: 3px controls, 6px cards/modals/popovers, 999px filter pills */
   --radius: 3px;
-  --radius-md: 4px;
+  --radius-md: 6px;
 }
 
-html[data-theme="dark"] {
+[data-theme="dark"] {
   color-scheme: dark;
   --paper: #0e1522;
   --ink: #e6edf7;
@@ -96,32 +109,43 @@ html[data-theme="dark"] {
   --tint-hover: #23324b;
   --white: #141e2e;
 
-  --teal: #38bdf8;
-  --teal-d: #7dd3fc;
-  --teal-l: #173047;
-  --teal-border: rgba(56, 189, 248, 0.45);
+  /* Archival verdigris accent family (7.76:1 --on-accent on --teal; 9.73:1 --teal-d on --white) */
+  --teal: #4ab8c4;
+  --teal-d: #7bd3dd;
+  --teal-l: #133240;
+  --teal-border: rgba(74, 184, 196, 0.42);
+  --on-accent: #0b1622;
 
-  --indigo: #818cf8;
+  --indigo: #7aa2f7;
   --indigo-l: #222b4c;
 
   --red: #f87171;
   --red-l: #3b1e24;
 
-  --saff: #f59e0b;
-  --saff-d: #fbbf24;
+  --saff: #e6a94e;
+  --saff-d: #f3c46b;
   --saff-l: #362a16;
-  --saff-border: rgba(245, 158, 11, 0.48);
+  --saff-border: rgba(230, 169, 78, 0.48);
 
-  --green: #34d399;
+  --green: #68b88e;
   --green-l: #153229;
+
+  /* Distinct mineral dark chart hues (5.67:1 to 8.09:1 on #141e2e) */
+  --chart-1: #4ab8c4;
+  --chart-2: #7aa2f7;
+  --chart-3: #e07a5f;
+  --chart-4: #e6a94e;
+  --chart-5: #68b88e;
+  --chart-6: #b794f4;
 
   --bar-bg: #24344d;
   --bar-active: var(--teal);
-  --brush-fill: rgba(245, 158, 11, 0.24);
+  --brush-fill: rgba(230, 169, 78, 0.24);
   --brush-stroke: var(--saff);
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
   --shadow: 0 4px 16px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.32);
   --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.68);
 }
 
@@ -257,7 +281,7 @@ a:hover {
 
 .brand-ml {
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: 21px;
   font-weight: 600;
   color: var(--teal);
   letter-spacing: 0;
@@ -307,7 +331,7 @@ a:hover {
 
 .btn-primary {
   background: var(--teal);
-  color: var(--white);
+  color: var(--on-accent);
   border: 1px solid var(--teal);
   font-weight: 700;
 }
@@ -395,7 +419,7 @@ a:hover {
   box-shadow: 0 0 0 2px rgba(31, 122, 140, 0.16);
 }
 
-html[data-theme="dark"] .search-input-row:focus-within {
+[data-theme="dark"] .search-input-row:focus-within {
   box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
 }
 
@@ -479,7 +503,7 @@ html[data-theme="dark"] .search-input-row:focus-within {
 .btn-mozhi-toggle.is-active {
   background: var(--teal);
   border-color: var(--teal);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .btn-mozhi-toggle.is-loading {
@@ -756,7 +780,7 @@ html[data-theme="dark"] .search-input-row:focus-within {
 .charts-mob-tab.is-active {
   background: var(--teal);
   border-color: var(--teal);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .charts-mob-tab.is-hidden {
@@ -1516,6 +1540,14 @@ html[data-theme="dark"] .search-input-row:focus-within {
   font-weight: 700;
 }
 
+.results-summary .results-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .show-all-inline {
   appearance: none;
   border: none;
@@ -1527,6 +1559,7 @@ html[data-theme="dark"] .search-input-row:focus-within {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
+  text-underline-position: under;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -1736,18 +1769,18 @@ html[data-theme="dark"] .search-input-row:focus-within {
   color: var(--saff);
 }
 
-html[data-theme="dark"] .results-table thead th {
+[data-theme="dark"] .results-table thead th {
   background: #0b1220;
   color: #e6edf7;
   border-bottom-color: var(--line);
   border-right-color: var(--line);
 }
 
-html[data-theme="dark"] .results-table thead th.sortable:hover {
+[data-theme="dark"] .results-table thead th.sortable:hover {
   background: #142138;
 }
 
-html[data-theme="dark"] .results-table thead th.is-sorted {
+[data-theme="dark"] .results-table thead th.is-sorted {
   background: #1b2c4a;
 }
 
@@ -1770,7 +1803,7 @@ html[data-theme="dark"] .results-table thead th.is-sorted {
   background: var(--tint);
 }
 
-html[data-theme="dark"] .results-table tbody tr:hover {
+[data-theme="dark"] .results-table tbody tr:hover {
   background: #19263b;
 }
 
@@ -1844,10 +1877,16 @@ html[data-theme="dark"] .results-table tbody tr:hover {
   white-space: nowrap;
 }
 
-/* Subtle optical balance between Georgia and Noto Serif Malayalam so Latin and
-   Malayalam text render at matching visual size and weight. */
+/* Optical balance between Georgia and variable Noto Serif Malayalam so Latin and
+   Malayalam text share matching visual weight and serif fallbacks offline. */
 .ml-text {
-  font-size: 0.95em;
+  font-family: 'Noto Serif Malayalam', 'Malayalam MN', 'Rachana', Georgia, serif;
+  font-size: 1em;
+  font-weight: 450;
+}
+
+[data-theme="dark"] .ml-text {
+  font-weight: 480;
 }
 
 .row-title .ml-text,
@@ -1855,14 +1894,22 @@ html[data-theme="dark"] .results-table tbody tr:hover {
 .col-author .ml-text,
 .series-child-title .ml-text,
 .hbar-label .ml-text {
-  font-size: 0.95em;
-  font-weight: 400;
+  font-size: 1em;
+  font-weight: 450;
+}
+
+[data-theme="dark"] .row-title .ml-text,
+[data-theme="dark"] .row-authors .ml-text,
+[data-theme="dark"] .col-author .ml-text,
+[data-theme="dark"] .series-child-title .ml-text,
+[data-theme="dark"] .hbar-label .ml-text {
+  font-weight: 480;
 }
 
 .card-title .ml-text,
 .kpi-author .ml-text,
 .modal-title .ml-text {
-  font-size: 0.95em;
+  font-size: 1em;
   font-weight: 600;
 }
 
@@ -1918,7 +1965,7 @@ mark.match-hl {
   -webkit-box-decoration-break: clone;
 }
 
-html[data-theme="dark"] mark.match-hl {
+[data-theme="dark"] mark.match-hl {
   background: rgba(245, 158, 11, 0.28);
 }
 
@@ -1994,11 +2041,11 @@ html[data-theme="dark"] mark.match-hl {
   background: var(--teal-l);
 }
 
-html[data-theme="dark"] .series-row {
+[data-theme="dark"] .series-row {
   background: #172336;
 }
 
-html[data-theme="dark"] .series-row.is-expanded {
+[data-theme="dark"] .series-row.is-expanded {
   background: #132833;
 }
 
@@ -2125,8 +2172,8 @@ html[data-theme="dark"] .series-row.is-expanded {
   background: color-mix(in srgb, var(--tint) 65%, var(--white)) !important;
 }
 
-html[data-theme="dark"] .series-run-row,
-html[data-theme="dark"] .series-run-row:hover {
+[data-theme="dark"] .series-run-row,
+[data-theme="dark"] .series-run-row:hover {
   background: #121d2e !important;
 }
 
@@ -2383,7 +2430,7 @@ html[data-theme="dark"] .series-run-row:hover {
 .card-title {
   font-size: 13.5px;
   font-weight: 700;
-  line-height: 1.38;
+  line-height: 1.48;
   color: var(--ink);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -2670,7 +2717,7 @@ html[data-theme="dark"] .series-run-row:hover {
   font-family: var(--font-title);
   font-size: 18px;
   font-weight: 600;
-  line-height: 1.24;
+  line-height: 1.38;
   color: var(--ink);
 }
 
@@ -2792,6 +2839,7 @@ html[data-theme="dark"] .series-run-row:hover {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
   text-underline-offset: 3px;
+  text-underline-position: under;
   text-decoration-thickness: 1px;
   transition: text-decoration-color 0.12s ease;
 }
@@ -2822,14 +2870,6 @@ html[data-theme="dark"] .series-run-row:hover {
   transform: translateY(1px);
 }
 
-html[data-theme="dark"] .modal-ext-link {
-  color: #5eead4;
-}
-
-html[data-theme="dark"] .modal-ext-link:hover {
-  color: #99f6e4;
-}
-
 .modal-hero-buttons {
   display: flex;
   align-items: center;
@@ -2854,14 +2894,14 @@ html[data-theme="dark"] .modal-ext-link:hover {
   border-color: var(--soft);
 }
 
-html[data-theme="dark"] .modal-hero-buttons .btn-secondary {
+[data-theme="dark"] .modal-hero-buttons .btn-secondary {
   background: var(--paper);
   border-color: var(--line-strong);
   color: var(--ink);
   box-shadow: none;
 }
 
-html[data-theme="dark"] .modal-hero-buttons .btn-secondary:hover:not(:disabled) {
+[data-theme="dark"] .modal-hero-buttons .btn-secondary:hover:not(:disabled) {
   background: var(--tint-hover);
   border-color: var(--soft);
 }
@@ -2876,12 +2916,6 @@ html[data-theme="dark"] .modal-hero-buttons .btn-secondary:hover:not(:disabled) 
   border-color: var(--teal);
   background: var(--teal-l);
   color: var(--teal-d);
-}
-
-html[data-theme="dark"] .modal-hero-buttons .modal-details-toggle.is-open {
-  border-color: var(--teal);
-  background: rgba(45, 212, 191, 0.16);
-  color: #5eead4;
 }
 
 .modal-details-dot {
@@ -2907,7 +2941,7 @@ html[data-theme="dark"] .modal-hero-buttons .modal-details-toggle.is-open {
   background: color-mix(in srgb, var(--tint) 36%, var(--white));
 }
 
-html[data-theme="dark"] .modal-details-panel {
+[data-theme="dark"] .modal-details-panel {
   background: #121c2c;
 }
 
@@ -2957,13 +2991,13 @@ html[data-theme="dark"] .modal-details-panel {
   color: var(--saff-d);
 }
 
-html[data-theme="dark"] .meta-pill-btn.meta-pill-col {
+[data-theme="dark"] .meta-pill-btn.meta-pill-col {
   background: rgba(217, 119, 6, 0.14);
   border-color: rgba(245, 158, 11, 0.34);
   color: #fbbf24;
 }
 
-html[data-theme="dark"] .meta-pill-btn.meta-pill-col:hover {
+[data-theme="dark"] .meta-pill-btn.meta-pill-col:hover {
   background: rgba(217, 119, 6, 0.24);
   border-color: #fbbf24;
   color: #fde68a;
@@ -3035,7 +3069,7 @@ html[data-theme="dark"] .meta-pill-btn.meta-pill-col:hover {
   border-radius: 0 var(--radius) var(--radius) 0;
 }
 
-html[data-theme="dark"] .modal-abstract {
+[data-theme="dark"] .modal-abstract {
   background: #141f31;
 }
 
@@ -3284,7 +3318,7 @@ html[data-theme="dark"] .modal-abstract {
 .doc-fs-btn.is-active {
   border-color: var(--teal);
   background: var(--teal);
-  color: var(--white);
+  color: var(--on-accent);
   font-weight: 700;
 }
 
@@ -3305,8 +3339,8 @@ html[data-theme="dark"] .modal-abstract {
 }
 
 .doc-annot-toggle.is-active .doc-annot-badge {
-  background: rgba(255, 255, 255, 0.24);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--on-accent) 18%, transparent);
+  color: var(--on-accent);
 }
 
 .doc-annot-badge.is-hidden {
@@ -3550,7 +3584,7 @@ html[data-theme="dark"] .modal-abstract {
 .doc-tool-btn.is-active {
   border-color: var(--teal);
   background: var(--teal);
-  color: var(--white);
+  color: var(--on-accent);
   font-weight: 700;
 }
 
@@ -3579,7 +3613,7 @@ html[data-theme="dark"] .modal-abstract {
   --swatch: #1b2a41;
 }
 
-html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
+[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
   --swatch: #cbd5e1;
 }
 
@@ -3704,18 +3738,18 @@ html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
   max-width: min(344px, calc(100% - 16px));
   display: flex;
   flex-direction: column;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--line-strong);
   border-top: 2.5px solid var(--char-accent);
   background: var(--white);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+  box-shadow: var(--shadow);
   overflow: hidden;
   user-select: none;
   touch-action: none;
 }
 
 [data-theme="dark"] .doc-char-win {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow);
 }
 
 .doc-char-win.annot-c-r { --char-accent: #d63333; }
@@ -3763,7 +3797,7 @@ html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
 }
 
 .doc-char-win-chars-btn.is-active .doc-tool-mono {
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .doc-char-win.is-resizing {
@@ -3944,7 +3978,7 @@ html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
 .doc-text-mozhi-btn.is-active {
   background: var(--teal);
   border-color: var(--teal);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .doc-text-mozhi-btn.is-loading {
@@ -4266,10 +4300,10 @@ html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--white);
   color: var(--ink);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
   overflow: hidden;
   font-family: var(--font-body);
   cursor: grab;
@@ -4457,6 +4491,7 @@ html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
   text-decoration: underline dotted var(--saff-d);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
+  text-underline-position: under;
 }
 
 .ocr-heading {
@@ -4678,7 +4713,7 @@ html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
   white-space: nowrap;
 }
 
-html[data-theme="dark"] .doc-fs-toast {
+[data-theme="dark"] .doc-fs-toast {
   background: #1f2d45;
   color: #f1f5f9;
   border: 1px solid #354b6e;
@@ -4937,7 +4972,7 @@ html[data-theme="dark"] .doc-fs-toast {
 .doc-ocr-search-mozhi.is-active {
   background: var(--teal);
   border-color: var(--teal-d);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .doc-ocr-search-mozhi.is-loading {
@@ -4985,7 +5020,7 @@ html[data-theme="dark"] .doc-fs-toast {
   box-shadow: inset 0 -1.5px 0 var(--saff-d);
 }
 
-[data-theme='dark'] .ocr-line .ocr-search-hit {
+[data-theme="dark"] .ocr-line .ocr-search-hit {
   background: color-mix(in srgb, var(--saff) 34%, transparent);
   box-shadow: inset 0 -1.5px 0 var(--saff);
 }
@@ -5003,8 +5038,8 @@ html[data-theme="dark"] .doc-fs-toast {
   height: 16px;
   padding: 0 4px;
   border-radius: 999px;
-  background: var(--teal-d);
-  color: #ffffff;
+  background: var(--teal);
+  color: var(--on-accent);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 10px;
@@ -5017,6 +5052,7 @@ html[data-theme="dark"] .doc-fs-toast {
 
 .iiif-thumb-btn.is-active .iiif-thumb-hits {
   background: var(--saff-d);
+  color: var(--on-accent);
 }
 
 .iiif-strip-empty {
@@ -5167,7 +5203,7 @@ html[data-theme="dark"] .doc-fs-toast {
   background: color-mix(in srgb, var(--tint) 48%, var(--white));
 }
 
-html[data-theme="dark"] .blog-card {
+[data-theme="dark"] .blog-card {
   background: #141f31;
 }
 
@@ -5285,32 +5321,20 @@ html[data-theme="dark"] .blog-card {
   padding: 2px 10px;
   margin: 2px 5px 2px 0;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent);
-  background: color-mix(in srgb, var(--teal-l) 68%, var(--white));
+  border: 1px solid var(--teal-border);
+  background: color-mix(in srgb, var(--teal-l) 74%, var(--white));
   color: var(--teal-d);
   font-size: 12px;
   font-family: var(--font-body);
   line-height: 1.35;
   cursor: pointer;
-  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
 .meta-pill-btn:hover {
   border-color: var(--teal);
   background: var(--teal-l);
   color: var(--teal-d);
-}
-
-html[data-theme="dark"] .meta-pill-btn {
-  background: rgba(45, 212, 191, 0.11);
-  border-color: rgba(94, 234, 212, 0.28);
-  color: #5eead4;
-}
-
-html[data-theme="dark"] .meta-pill-btn:hover {
-  background: rgba(45, 212, 191, 0.22);
-  border-color: #5eead4;
-  color: #99f6e4;
 }
 
 .modal-section {
@@ -5352,7 +5376,7 @@ html[data-theme="dark"] .meta-pill-btn:hover {
   border-radius: var(--radius);
   background: var(--teal);
   border: 1px solid var(--teal);
-  color: var(--white);
+  color: var(--on-accent);
   font-weight: 700;
   font-size: 13px;
   text-decoration: none;
@@ -5362,7 +5386,7 @@ html[data-theme="dark"] .meta-pill-btn:hover {
 .btn-primary-link:hover {
   background: var(--teal-d);
   border-color: var(--teal-d);
-  color: var(--white);
+  color: var(--on-accent);
   text-decoration: none;
 }
 
@@ -5494,7 +5518,7 @@ html[data-theme="dark"] .meta-pill-btn:hover {
   opacity: 1;
 }
 
-html[data-theme="dark"] .toast {
+[data-theme="dark"] .toast {
   background: #1f2d45;
   color: #f1f5f9;
   border: 1px solid #354b6e;
@@ -5584,7 +5608,7 @@ html[data-theme="dark"] .toast {
   }
 
   .brand-ml {
-    font-size: 14.5px;
+    font-size: 16.5px;
   }
 
   .header-actions .btn-label,
@@ -5727,7 +5751,7 @@ html[data-theme="dark"] .toast {
     background: color-mix(in srgb, var(--tint) 58%, var(--white));
     border-left: 3px solid var(--saff);
   }
-  html[data-theme="dark"] .results-table tbody tr.series-row {
+  [data-theme="dark"] .results-table tbody tr.series-row {
     background: #172336;
   }
   .results-table tbody tr.series-child-row {
@@ -5836,8 +5860,10 @@ html[data-theme="dark"] .toast {
     padding: 0;
     align-items: flex-end;
   }
-  .item-modal {
+  .item-modal,
+  .item-modal.is-expanded {
     width: 100%;
+    max-width: 100%;
     max-height: 92vh;
     border-radius: 10px 10px 0 0;
     border-bottom: none;
@@ -5929,8 +5955,8 @@ html[data-theme="dark"] .toast {
   background: var(--white);
   color: var(--ink);
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  box-shadow: var(--shadow-lg, 0 22px 54px rgba(14, 21, 34, 0.28));
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
   padding: 20px 22px;
   display: flex;
   flex-direction: column;
@@ -6143,7 +6169,7 @@ html[data-theme="dark"] .toast {
   border: 1px solid color-mix(in srgb, var(--err-crimson) 40%, var(--line));
   border-left: 3.5px solid var(--err-crimson);
   background: color-mix(in srgb, var(--err-crimson) 7%, var(--white));
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px 13px;
   color: var(--ink);
   font-size: 13px;
@@ -6418,7 +6444,7 @@ html[data-theme="dark"] .toast {
 
 .guide-tab-btn.is-active {
   background: var(--teal);
-  color: #ffffff;
+  color: var(--on-accent);
   border-color: var(--teal);
 }
 
@@ -6524,7 +6550,7 @@ html[data-theme="dark"] .toast {
   margin: 0 0 14px;
   padding: 8px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--tint) 30%, var(--paper));
 }
 
@@ -6592,7 +6618,7 @@ html[data-theme="dark"] .toast {
 .guide-card {
   padding: 13px 14px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--white);
   display: flex;
   flex-direction: column;
@@ -6686,13 +6712,13 @@ html[data-theme="dark"] .toast {
 }
 
 .guide-tristate-step.is-exc {
-  border-color: #c94c4c;
-  background: color-mix(in srgb, #c94c4c 8%, var(--white));
+  border-color: var(--red);
+  background: color-mix(in srgb, var(--red) 10%, var(--white));
 }
 
 .guide-tristate-step.is-exc strong {
   text-decoration: line-through;
-  color: #b43636;
+  color: var(--red);
 }
 
 .guide-tristate-badge {
@@ -6729,7 +6755,7 @@ html[data-theme="dark"] .toast {
 .guide-mock-series {
   padding: 13px 15px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--white);
   margin-bottom: 12px;
 }
@@ -6790,7 +6816,7 @@ html[data-theme="dark"] .toast {
 .guide-demo-bar {
   margin-top: 12px;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--line));
   background: color-mix(in srgb, var(--teal) 7%, var(--paper));
   display: flex;
@@ -6835,7 +6861,7 @@ html[data-theme="dark"] .toast {
 
 .guide-offline-note {
   padding: 13px 15px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--saff) 11%, var(--paper));
   font-size: 13px;
@@ -7016,6 +7042,33 @@ html[data-theme="dark"] .toast {
   .ocr-char-pop-btn {
     min-height: 36px;
     padding: 0 10px;
+  }
+}
+
+/* Reduced motion preference: disable infinite animations and transform transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .catalog-meta-inline.is-syncing::before,
+  .doc-spinner {
+    animation: none !important;
+  }
+
+  .book-card:hover,
+  .timeline-milestone:hover,
+  .mosaic-seg:hover,
+  .donut-slice:hover,
+  .donut-slice.is-selected,
+  .modal-ext-link:hover .modal-ext-arrow,
+  .modal-pdf-link:hover .modal-ext-arrow {
+    transform: none !important;
   }
 }
 
@@ -9762,7 +9815,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     let lineHeight = 1.65;
     if (medianStep > 0) {
       const renderedStepH = medianStep * scale;
-      const clampedLh = Math.max(1.42, Math.min(2.05, renderedStepH / fontSize));
+      const clampedLh = Math.max(1.5, Math.min(2.05, renderedStepH / fontSize));
       lineHeight = Math.round(clampedLh * 100) / 100;
     }
     return { fontSize, lineHeight };
@@ -10435,36 +10488,36 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   const SYNC_STALE_MS = 6 * 60 * 60 * 1000; // 6 hours
   const SYNC_CONCURRENCY = 6;
 
-  // Consistent color families for charts (adapt automatically to light & dark themes)
+  // Consistent mineral color families for charts (adapt cleanly across light & dark themes)
   const TYPE_COLORS = {
-    book: 'var(--teal)',
-    periodical: 'var(--saff)',
-    manuscript: 'var(--indigo)',
-    newspaper: 'var(--red)',
-    map: 'var(--green)',
-    audio: 'var(--teal-d)',
-    image: 'var(--saff-d)',
-    video: 'var(--indigo)',
+    book: 'var(--chart-1)',
+    periodical: 'var(--chart-4)',
+    manuscript: 'var(--chart-2)',
+    newspaper: 'var(--chart-3)',
+    map: 'var(--chart-5)',
+    audio: 'var(--chart-6)',
+    image: 'var(--teal-d)',
+    video: 'var(--chart-2)',
     untyped: 'var(--mute)',
   };
   const LANG_COLORS = {
-    ml: 'var(--teal)',
-    en: 'var(--indigo)',
-    sa: 'var(--saff)',
-    hi: 'var(--red)',
-    la: 'var(--green)',
-    ta: 'var(--saff-d)',
+    ml: 'var(--chart-1)',
+    en: 'var(--chart-2)',
+    sa: 'var(--chart-4)',
+    hi: 'var(--chart-3)',
+    la: 'var(--chart-5)',
+    ta: 'var(--chart-6)',
     kn: 'var(--teal-d)',
-    ar: 'var(--indigo)',
-    de: 'var(--green)',
-    pt: 'var(--red)',
+    ar: 'var(--chart-2)',
+    de: 'var(--chart-5)',
+    pt: 'var(--chart-3)',
     ur: 'var(--soft)',
-    he: 'var(--saff)',
-    fr: 'var(--indigo)',
+    he: 'var(--chart-4)',
+    fr: 'var(--chart-6)',
     syr: 'var(--teal-d)',
-    kok: 'var(--green)',
-    si: 'var(--saff-d)',
-    bn: 'var(--red)',
+    kok: 'var(--chart-5)',
+    si: 'var(--chart-6)',
+    bn: 'var(--chart-3)',
     und: 'var(--mute)',
   };
 
@@ -10762,7 +10815,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   // Wrap Malayalam script runs so Noto Serif Malayalam matches Georgia optically.
   const MALAYALAM_RUN_RE = /[\u0D00-\u0D7F\u200C\u200D]+(?:[ \u00A0]+[\u0D00-\u0D7F\u200C\u200D]+)*/g;
   function formatScriptHtml(s) {
-    return escapeHtml(s).replace(MALAYALAM_RUN_RE, '<span class="ml-text">$&</span>');
+    return escapeHtml(s).replace(MALAYALAM_RUN_RE, '<span class="ml-text" lang="ml">$&</span>');
   }
 
   function getActiveHighlightTerms() {
@@ -12636,7 +12689,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const pillsHtml = chosen
       .map(
         (ex) =>
-          `<button type="button" class="example-pill" data-query="${escapeHtml(ex.q)}">${formatScriptHtml(ex.label || ex.q)}</button>`
+          `<button type="button" class="example-pill" data-query="${escapeHtml(ex.q)}"><span>${formatScriptHtml(ex.label || ex.q)}</span></button>`
       )
       .join('');
     elExamplesRow.innerHTML = `<span class="examples-label">Try:</span>${pillsHtml}`;
@@ -12680,7 +12733,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   function addChip(label, value, onRemove, extraClass) {
     const span = document.createElement('span');
     span.className = 'chip' + (extraClass ? ' ' + extraClass : '');
-    span.innerHTML = `<span class="chip-label">${escapeHtml(label)}:</span> <span>${escapeHtml(value)}</span>`;
+    span.innerHTML = `<span class="chip-label">${escapeHtml(label)}:</span> <span>${formatScriptHtml(value)}</span>`;
     if (onRemove) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -15006,9 +15059,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
     const groupNote =
       state.grouped && totalGroups < totalItems
-        ? ` · ${totalGroups.toLocaleString()} ${totalGroups === 1 ? 'group' : 'groups'}`
+        ? ` · <span class="results-num">${totalGroups.toLocaleString()}</span> ${totalGroups === 1 ? 'group' : 'groups'}`
         : '';
-    elResultsDesc.textContent = `${typeDesc}${groupNote}`;
+    elResultsDesc.innerHTML = `${escapeHtml(typeDesc)}${groupNote}`;
 
     if (f.types.length > 0 && state.untypedMatchesCount > 0) {
       elBtnUntyped.classList.remove('is-hidden');
@@ -22084,7 +22137,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const pills = [...namesSet]
         .map(
           (nm) =>
-            `<button type="button" class="meta-pill-btn" data-search-term="${escapeHtml(nm)}">${formatScriptHtml(nm)}</button>`
+            `<button type="button" class="meta-pill-btn" data-search-term="${escapeHtml(nm)}"><span>${formatScriptHtml(nm)}</span></button>`
         )
         .join('');
       cells.push(renderMetaCell(roleLbl, pills));
@@ -22131,7 +22184,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const subjHtml = subjects
         .map(
           (s) =>
-            `<button type="button" class="meta-pill-btn" data-search-term="${escapeHtml(s)}">${formatScriptHtml(s)}</button>`
+            `<button type="button" class="meta-pill-btn" data-search-term="${escapeHtml(s)}"><span>${formatScriptHtml(s)}</span></button>`
         )
         .join('');
       cells.push(renderMetaCell('Subjects & Tags', subjHtml, subjects.length >= 4));
@@ -22198,7 +22251,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             ${meta.subjects
               .map(
                 (s) =>
-                  `<button type="button" class="meta-pill-btn" data-search-term="${escapeHtml(s)}">${escapeHtml(s)}</button>`
+                  `<button type="button" class="meta-pill-btn" data-search-term="${escapeHtml(s)}"><span>${formatScriptHtml(s)}</span></button>`
               )
               .join('')}
           </div>
@@ -22341,7 +22394,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const cm = getCollectionMeta(cid);
         const lbl = getCollectionLabel(cid);
         const titleAttr = cm && cm.title && cm.title !== lbl ? `${lbl} (${cm.title})` : lbl;
-        return `<button type="button" class="meta-pill-btn meta-pill-col" data-filter-collection="${escapeHtml(cid)}" title="Filter archive to ${escapeHtml(titleAttr)}">${formatScriptHtml(lbl)}</button>`;
+        return `<button type="button" class="meta-pill-btn meta-pill-col" data-filter-collection="${escapeHtml(cid)}" title="Filter archive to ${escapeHtml(titleAttr)}"><span>${formatScriptHtml(lbl)}</span></button>`;
       })
       .join('');
 
@@ -22349,7 +22402,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       ? it.authors
           .map(
             (a) =>
-              `<button type="button" class="meta-pill-btn" data-search-term="${escapeHtml(a)}" title="Search all works by ${escapeHtml(a)}">${formatScriptHtml(a)}</button>`
+              `<button type="button" class="meta-pill-btn" data-search-term="${escapeHtml(a)}" title="Search all works by ${escapeHtml(a)}"><span>${formatScriptHtml(a)}</span></button>`
           )
           .join('')
       : '<span class="cell-empty">Not listed</span>';
@@ -22359,7 +22412,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           .slice(0, 2)
           .map(
             (a) =>
-              `<button type="button" class="meta-pill-btn" data-search-term="${escapeHtml(a)}" title="Search all works by ${escapeHtml(a)}">${formatScriptHtml(a)}</button>`
+              `<button type="button" class="meta-pill-btn" data-search-term="${escapeHtml(a)}" title="Search all works by ${escapeHtml(a)}"><span>${formatScriptHtml(a)}</span></button>`
           )
           .join('')}${it.authors.length > 2 ? `<span class="cell-empty">+${it.authors.length - 2}</span>` : ''}</span>`
       : '';
@@ -22724,7 +22777,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               meta.subjects
                 .map(
                   (s) =>
-                    `<button type="button" class="meta-pill-btn" data-search-term="${escapeHtml(s)}">${formatScriptHtml(s)}</button>`
+                    `<button type="button" class="meta-pill-btn" data-search-term="${escapeHtml(s)}"><span>${formatScriptHtml(s)}</span></button>`
                 )
                 .join(''),
               meta.subjects.length >= 4
@@ -23038,7 +23091,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
   function buildUserGuideHtml() {
     const queryPill = (q, label) =>
-      `<button type="button" class="guide-try-pill" data-guide-query="${escapeHtml(q)}" title="Try this query live">${formatScriptHtml(label || q)} <span class="guide-pill-go" aria-hidden="true">↗</span></button>`;
+      `<button type="button" class="guide-try-pill" data-guide-query="${escapeHtml(q)}" title="Try this query live"><span>${formatScriptHtml(label || q)}</span> <span class="guide-pill-go" aria-hidden="true">↗</span></button>`;
 
     const tabs = [
       { id: 'search', num: '01', label: 'Search & Charts' },
