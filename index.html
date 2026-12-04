@@ -471,6 +471,47 @@ html[data-theme="dark"] .search-input-row:focus-within {
   color: var(--ink);
 }
 
+.btn-mozhi-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 68px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--soft);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.btn-mozhi-toggle:hover {
+  border-color: var(--teal);
+  color: var(--ink);
+}
+
+.btn-mozhi-toggle.is-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
+.btn-mozhi-toggle.is-loading {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.btn-mozhi-glyph {
+  font-size: 13px;
+  line-height: 1;
+}
+
 /* Sample Queries — always single line with smooth horizontal scroll */
 .examples-row {
   display: flex;
@@ -3061,8 +3102,15 @@ html[data-theme="dark"] .modal-abstract {
   touch-action: none;
 }
 
-.doc-annot-svg .annot-handle:active {
+.doc-annot-svg .annot-handle:active,
+.doc-bridge-annot-svg .annot-handle:active {
   cursor: grabbing;
+}
+
+.doc-annot-svg .annot-handle-mid:hover .annot-mid-diamond,
+.doc-bridge-annot-svg .annot-handle-mid:hover .annot-mid-diamond {
+  fill: #fde68a;
+  stroke: #b45309;
 }
 
 .doc-annot-svg .annot-text-label {
@@ -3070,6 +3118,135 @@ html[data-theme="dark"] .modal-abstract {
   font-size: 21px;
   font-weight: 700;
   user-select: none;
+}
+
+/* SVG Unicode character/codepoint/short-name annotation card (matches .ocr-char-popover) */
+.doc-annot-svg .annot-char-card-bg,
+.doc-bridge-annot-svg .annot-char-card-bg {
+  fill: var(--white);
+  stroke: var(--line-strong);
+  filter: drop-shadow(0 4px 12px rgba(15, 23, 42, 0.16));
+}
+
+[data-theme="dark"] .doc-annot-svg .annot-char-card-bg,
+[data-theme="dark"] .doc-bridge-annot-svg .annot-char-card-bg {
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45));
+}
+
+[data-theme="dark"] .doc-annot-svg .annot-char-card.annot-c-k .annot-ink-stroke,
+[data-theme="dark"] .doc-bridge-annot-svg .annot-char-card.annot-c-k .annot-ink-stroke {
+  stroke: #cbd5e1;
+}
+
+.doc-annot-svg .annot-char-card-head,
+.doc-bridge-annot-svg .annot-char-card-head {
+  fill: var(--paper);
+}
+
+.doc-annot-svg .annot-char-card-div,
+.doc-bridge-annot-svg .annot-char-card-div {
+  stroke: var(--line);
+}
+
+.doc-annot-svg .annot-char-card-sample,
+.doc-bridge-annot-svg .annot-char-card-sample {
+  font-family: var(--font-body);
+  font-weight: 700;
+  fill: var(--ink);
+  user-select: none;
+}
+
+.doc-annot-svg .annot-char-card-count,
+.doc-bridge-annot-svg .annot-char-card-count {
+  font-family: var(--font-mono);
+  fill: var(--soft);
+  user-select: none;
+}
+
+.doc-annot-svg .annot-char-card-stripe,
+.doc-bridge-annot-svg .annot-char-card-stripe {
+  fill: var(--paper);
+  fill-opacity: 0.72;
+}
+
+.doc-annot-svg .annot-char-card-stripe.is-format,
+.doc-bridge-annot-svg .annot-char-card-stripe.is-format {
+  fill: var(--saff-l);
+  fill-opacity: 0.65;
+}
+
+.doc-annot-svg .annot-char-card-glyph,
+.doc-bridge-annot-svg .annot-char-card-glyph {
+  font-family: var(--font-body);
+  fill: var(--ink);
+  user-select: none;
+}
+
+.doc-annot-svg .annot-char-card-glyph.is-combining,
+.doc-bridge-annot-svg .annot-char-card-glyph.is-combining {
+  fill: var(--teal-d);
+}
+
+.doc-annot-svg .annot-char-badge-bg,
+.doc-bridge-annot-svg .annot-char-badge-bg {
+  fill: var(--saff-l);
+  stroke: var(--saff-d);
+}
+
+.doc-annot-svg .annot-char-badge-lbl,
+.doc-bridge-annot-svg .annot-char-badge-lbl {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  fill: var(--ink);
+  user-select: none;
+}
+
+.doc-annot-svg .annot-char-card-hex,
+.doc-bridge-annot-svg .annot-char-card-hex {
+  font-family: var(--font-mono);
+  fill: var(--soft);
+  user-select: none;
+}
+
+.doc-annot-svg .annot-char-card-name,
+.doc-bridge-annot-svg .annot-char-card-name {
+  font-family: var(--font-mono);
+  fill: var(--ink);
+  user-select: none;
+}
+
+.doc-annot-svg .annot-char-copy,
+.doc-bridge-annot-svg .annot-char-copy {
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.doc-annot-svg .annot-char-copy-bg,
+.doc-bridge-annot-svg .annot-char-copy-bg {
+  fill: var(--white);
+  stroke: var(--line-strong);
+  transition: fill 0.12s ease, stroke 0.12s ease;
+}
+
+.doc-annot-svg .annot-char-copy:hover .annot-char-copy-bg,
+.doc-bridge-annot-svg .annot-char-copy:hover .annot-char-copy-bg {
+  fill: var(--teal-l);
+  stroke: var(--teal);
+}
+
+.doc-annot-svg .annot-char-copy-lbl,
+.doc-bridge-annot-svg .annot-char-copy-lbl {
+  font-family: var(--font-body);
+  fill: var(--ink);
+  user-select: none;
+}
+
+.doc-tool-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
 
 .doc-annot-svg.is-text-mode {
@@ -3080,10 +3257,10 @@ html[data-theme="dark"] .modal-abstract {
 .doc-text-editor {
   position: absolute;
   z-index: 20;
-  min-width: 210px;
-  max-width: 300px;
+  min-width: 268px;
+  max-width: 348px;
   padding: 6px 7px;
-  border-radius: 6px;
+  border-radius: 7px;
   border: 1.5px solid var(--teal);
   background: var(--white);
   box-shadow: var(--shadow-md);
@@ -3091,6 +3268,130 @@ html[data-theme="dark"] .modal-abstract {
   flex-direction: column;
   gap: 5px;
   line-height: 1.35;
+}
+
+.doc-text-editor.is-chars-mode {
+  min-width: 288px;
+  max-width: 360px;
+}
+
+.doc-text-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.doc-text-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.doc-text-mozhi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 62px;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4.5px;
+  background: var(--paper);
+  color: var(--soft);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.doc-text-mozhi-btn:hover {
+  border-color: var(--teal);
+  color: var(--ink);
+}
+
+.doc-text-mozhi-btn.is-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
+.doc-text-mozhi-btn.is-loading {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.doc-text-mode-tabs {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  gap: 2px;
+}
+
+.doc-text-mode-btn {
+  border: 0;
+  border-radius: 3.5px;
+  background: transparent;
+  color: var(--soft);
+  padding: 2px 7px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+.doc-text-mode-btn:hover {
+  color: var(--ink);
+}
+
+.doc-text-mode-btn.is-active {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.doc-text-char-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.doc-text-char-preview {
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 3px 4px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--white);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.doc-text-char-preview.is-hidden {
+  display: none;
+}
+
+.doc-text-char-empty {
+  padding: 6px 8px;
+  font-size: 11.5px;
+  color: var(--mute);
+  text-align: center;
+}
+
+.doc-text-char-more {
+  padding: 3px 6px 2px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--soft);
+  text-align: center;
 }
 
 .doc-text-editor.is-hidden {
@@ -3218,7 +3519,7 @@ html[data-theme="dark"] .modal-abstract {
   user-select: none;
 }
 
-[data-theme="dark"] .doc-bridge-annot-svg .annot-text-bg {
+[data-theme="dark"] .doc-bridge-annot-svg .annot-text-bg:not(.annot-char-card-bg) {
   fill: rgba(20, 30, 48, 0.94);
 }
 
@@ -3401,7 +3702,7 @@ html[data-theme="dark"] .modal-abstract {
   fill: rgba(14, 21, 34, 0.78);
 }
 
-[data-theme="dark"] .doc-ocr-annot-svg .annot-text-bg {
+[data-theme="dark"] .doc-ocr-annot-svg .annot-text-bg:not(.annot-char-card-bg) {
   fill: rgba(20, 30, 48, 0.94);
 }
 
@@ -5660,6 +5961,17 @@ html[data-theme="dark"] .blog-card {
             >
               ×
             </button>
+            <button
+              type="button"
+              id="btn-search-mozhi"
+              class="btn-mozhi-toggle"
+              aria-pressed="false"
+              aria-label="Toggle Mozhi 2 Malayalam typing in search box"
+              title="Mozhi 2 Malayalam typing (type Manglish as മലയാളം, \word for English)"
+            >
+              <span class="btn-mozhi-glyph" aria-hidden="true">മ</span>
+              <span class="btn-mozhi-label">Mozhi</span>
+            </button>
           </div>
 
           <!-- Single-Line Sample Queries (4 to 5 random picks; auto-retires after repeated use) -->
@@ -7362,6 +7674,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     return Math.max(0, Math.min(1000, n));
   }
 
+  function clampCurve(v) {
+    const n = Math.round(Number(v));
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(-250, Math.min(250, n));
+  }
+
   function encodeAnnotText(str) {
     const clean = String(str || '').replace(/\r\n/g, '\n').trim().slice(0, MAX_ANNOT_TEXT_LEN);
     if (!clean) return '';
@@ -7411,13 +7729,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (a.type === 't') {
         const enc = encodeAnnotText(a.text);
         if (!enc) continue;
-        parts.push(`${page}-${pfx}t.${x1}.${y1}.${color}.${enc}`);
+        const tKind = a.chars ? 'ct' : 't';
+        parts.push(`${page}-${pfx}${tKind}.${x1}.${y1}.${color}.${enc}`);
         continue;
       }
       const x2 = clampNormCoord(a.x2);
       const y2 = clampNormCoord(a.y2);
       if (t1 === t2 && Math.hypot(x2 - x1, y2 - y1) < 5) continue;
-      parts.push(`${page}-${pfx}${a.type}.${x1}.${y1}.${x2}.${y2}.${color}`);
+      const curve = a.type === 'a' || a.type === 'u' ? clampCurve(a.c) : 0;
+      const curveSuffix = curve ? `.c${curve}` : '';
+      parts.push(`${page}-${pfx}${a.type}.${x1}.${y1}.${x2}.${y2}.${color}${curveSuffix}`);
     }
     return parts.join('_');
   }
@@ -7425,7 +7746,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   /**
    * Parses and sanitizes the "ann" permalink parameter back into normalized
    * annotation objects (accepts both "-"/"_" and legacy ":"/"~" separators,
-   * "o" prefix for OCR pane marks, and "so"/"os" prefixes for cross-pane marks).
+   * "o" prefix for OCR pane marks, "so"/"os" prefixes for cross-pane marks,
+   * "ct" for Unicode character-card marks, and ".c<int>" for curved arrows/lines).
    */
   function parseAnnotations(raw) {
     if (!raw || typeof raw !== 'string') return [];
@@ -7433,19 +7755,20 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const tokens = raw.split(/[_~]/);
     for (let i = 0; i < tokens.length && out.length < MAX_ANNOTATIONS; i++) {
       const tok = tokens[i].trim();
-      const tm = tok.match(/^(\d{1,5})[-:](so|os|o?)t\.(\d{1,4})\.(\d{1,4})\.([rstk])\.([A-Za-z0-9.-]+)$/);
+      const tm = tok.match(/^(\d{1,5})[-:](so|os|o?)(c?)t\.(\d{1,4})\.(\d{1,4})\.([rstk])\.([A-Za-z0-9.-]+)$/);
       if (tm) {
-        const text = decodeAnnotText(tm[6]);
+        const text = decodeAnnotText(tm[7]);
         if (!text) continue;
         const pfx = tm[2];
         const ann = {
           page: Math.max(1, parseInt(tm[1], 10)),
           type: 't',
-          x1: clampNormCoord(tm[3]),
-          y1: clampNormCoord(tm[4]),
-          color: VALID_ANNOT_COLORS.has(tm[5]) ? tm[5] : 'r',
+          x1: clampNormCoord(tm[4]),
+          y1: clampNormCoord(tm[5]),
+          color: VALID_ANNOT_COLORS.has(tm[6]) ? tm[6] : 'r',
           text,
         };
+        if (tm[3] === 'c') ann.chars = true;
         if (pfx === 'o') {
           ann.target = 'ocr';
         } else if (pfx === 'so' || pfx === 'os') {
@@ -7456,7 +7779,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         continue;
       }
       const m = tok.match(
-        /^(\d{1,5})[-:](so|os|o?)([bua])\.(\d{1,4})\.(\d{1,4})\.(\d{1,4})\.(\d{1,4})(?:\.([rstk]))?$/
+        /^(\d{1,5})[-:](so|os|o?)([bua])\.(\d{1,4})\.(\d{1,4})\.(\d{1,4})\.(\d{1,4})(?:\.([rstk]))?(?:\.c(-?\d{1,3}))?$/
       );
       if (!m) continue;
       const page = Math.max(1, parseInt(m[1], 10));
@@ -7470,6 +7793,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (!cross && Math.hypot(x2 - x1, y2 - y1) < 5) continue;
       const color = m[8] && VALID_ANNOT_COLORS.has(m[8]) ? m[8] : 'r';
       const ann = { page, type, x1, y1, x2, y2, color };
+      if ((type === 'a' || type === 'u') && m[9] !== undefined) {
+        const curve = clampCurve(m[9]);
+        if (curve) ann.c = curve;
+      }
       if (pfx === 'o') {
         ann.target = 'ocr';
       } else if (cross) {
@@ -7703,6 +8030,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     let hasOcrAnns = false;
     let hasCrossAnns = false;
     let hasCrossNonArrow = false;
+    let hasCurvedAnns = false;
     const rawAnns = Array.isArray(opts.annotations) ? opts.annotations : [];
     for (let i = 0; i < rawAnns.length && cleanAnns.length < MAX_ANNOTATIONS; i++) {
       const a = rawAnns[i];
@@ -7723,7 +8051,17 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           hasCrossAnns = true;
           hasCrossNonArrow = true;
         }
-        cleanAnns.push({ page: apg, type: 't', color, isOcr1, isOcr2, x1, y1, enc });
+        cleanAnns.push({
+          page: apg,
+          type: 't',
+          color,
+          isOcr1,
+          isOcr2,
+          x1,
+          y1,
+          enc,
+          chars: Boolean(a.chars),
+        });
       } else {
         const x2 = clampNormCoord(a.x2);
         const y2 = clampNormCoord(a.y2);
@@ -7733,7 +8071,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           hasCrossAnns = true;
           if (a.type !== 'a') hasCrossNonArrow = true;
         }
-        cleanAnns.push({ page: apg, type: a.type, color, isOcr1, isOcr2, x1, y1, x2, y2 });
+        const curve = a.type === 'a' || a.type === 'u' ? clampCurve(a.c) : 0;
+        if (curve) hasCurvedAnns = true;
+        cleanAnns.push({ page: apg, type: a.type, color, isOcr1, isOcr2, x1, y1, x2, y2, c: curve });
       }
     }
 
@@ -7763,7 +8103,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
 
     const hasOcrState = ocrLineIdx >= 0 || ocrSel !== null;
-    const useV4 = hasCrossNonArrow;
+    const useV4 = hasCrossNonArrow || hasCurvedAnns;
     const useV3 = !useV4 && (hasOcrAnns || hasCrossAnns || hasOcrState);
     const hasExtendedHeader = useV3 || useV4;
 
@@ -7833,6 +8173,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         w.write(a.x1, 10);
         w.write(a.y1, 10);
         if (a.type === 't') {
+          if (a.chars) w.write(3, 2);
           w.write(a.enc.codec, 2);
           const len = a.enc.vals.length;
           if (len <= 64) {
@@ -7851,9 +8192,25 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             w.write(0, 1);
             w.write(a.y2, 10);
           }
+          if (useV4) {
+            if (a.c) {
+              w.write(1, 1);
+              w.write(a.c + 250, 9);
+            } else {
+              w.write(0, 1);
+            }
+          }
         } else {
           w.write(a.x2, 10);
           w.write(a.y2, 10);
+          if (useV4 && a.type === 'a') {
+            if (a.c) {
+              w.write(1, 1);
+              w.write(a.c + 250, 9);
+            } else {
+              w.write(0, 1);
+            }
+          }
         }
       }
     }
@@ -7861,11 +8218,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     return useV4 ? `...${b64}` : useV3 ? `..${b64}` : b64;
   }
 
-  function decodeDocPermalink(token) {
-    if (!token || typeof token !== 'string') return null;
-    const isV4 = token.startsWith('...');
-    const isV3 = !isV4 && token.startsWith('..');
-    const isV2 = !isV4 && !isV3 && token.charCodeAt(0) === 46;
+  function decodeDocPermalinkWithMode(token, isV4, isV3, isV2, readV4Curves) {
     const r = createBitReader(
       isV4 ? token.slice(3) : isV3 ? token.slice(2) : isV2 ? token.slice(1) : token
     );
@@ -7917,7 +8270,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const x1 = clampNormCoord(r.read(10));
         const y1 = clampNormCoord(r.read(10));
         if (type === 't') {
-          const codec = r.read(2);
+          const rawCodec = r.read(2);
+          const isCharCard = rawCodec === 3;
+          const codec = isCharCard ? r.read(2) : rawCodec;
           if (codec > 2) return null;
           const len = r.read(1) === 0 ? r.read(6) + 1 : r.read(9) + 65;
           if (len > 576) return null;
@@ -7927,6 +8282,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           const text = decodeCompactTextSymbols(codec, vals);
           if (text) {
             const ann = { page: apg, type: 't', x1, y1, color, text };
+            if (isCharCard) ann.chars = true;
             if (isCross) {
               ann.target = isOcr1 ? 'ocr' : 'scan';
               ann.target2 = isOcr2 ? 'ocr' : 'scan';
@@ -7938,8 +8294,15 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         } else if (type === 'u') {
           const x2 = clampNormCoord(r.read(10));
           const y2 = r.read(1) === 1 ? y1 : clampNormCoord(r.read(10));
+          let curve = 0;
+          if (isV4 && readV4Curves && r.read(1) === 1) {
+            const rawC = r.read(9);
+            if (rawC > 500) return null;
+            curve = rawC - 250;
+          }
           if (isCross || Math.hypot(x2 - x1, y2 - y1) >= 5) {
             const ann = { page: apg, type: 'u', x1, y1, x2, y2, color };
+            if (curve) ann.c = curve;
             if (isCross) {
               ann.target = isOcr1 ? 'ocr' : 'scan';
               ann.target2 = isOcr2 ? 'ocr' : 'scan';
@@ -7951,8 +8314,15 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         } else {
           const x2 = clampNormCoord(r.read(10));
           const y2 = clampNormCoord(r.read(10));
+          let curve = 0;
+          if (isV4 && readV4Curves && type === 'a' && r.read(1) === 1) {
+            const rawC = r.read(9);
+            if (rawC > 500) return null;
+            curve = rawC - 250;
+          }
           if (isCross || Math.hypot(x2 - x1, y2 - y1) >= 5) {
             const ann = { page: apg, type, x1, y1, x2, y2, color };
+            if (curve) ann.c = curve;
             if (isCross) {
               ann.target = isOcr1 ? 'ocr' : 'scan';
               ann.target2 = isOcr2 ? 'ocr' : 'scan';
@@ -7977,6 +8347,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     if (ocrLineIdx >= 0) out.ocrLineIdx = ocrLineIdx;
     if (ocrSel) out.ocrSel = ocrSel;
     return out;
+  }
+
+  function decodeDocPermalink(token) {
+    if (!token || typeof token !== 'string') return null;
+    const isV4 = token.startsWith('...');
+    const isV3 = !isV4 && token.startsWith('..');
+    const isV2 = !isV4 && !isV3 && token.charCodeAt(0) === 46;
+    const res = decodeDocPermalinkWithMode(token, isV4, isV3, isV2, isV4);
+    if (res || !isV4) return res;
+    return decodeDocPermalinkWithMode(token, true, false, false, false);
   }
 
   // -------------------------------------------------------------------------
@@ -8474,6 +8854,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   const STORAGE_KEY_OCR_PANE = 'gpura_ocr_pane_v1';
   const STORAGE_KEY_OCR_SPLIT = 'gpura_ocr_split_v1';
   const STORAGE_KEY_BOOK_VIEWS = 'gpura_book_views_v1';
+  const STORAGE_KEY_MOZHI_ANNOT = 'gpura_mozhi_annot_v1';
+  const STORAGE_KEY_MOZHI_SEARCH = 'gpura_mozhi_search_v1';
+  const MOZHI2_BUNDLE_URL = 'https://cibu.github.io/varamozhi/api/mozhi_v2_bundle.mjs';
+  const IDB_KEY_MOZHI2_SRC = 'mozhi2_bundle_src_v1';
   const BOOK_VIEWS_MAX = 80;
   const TRY_RETIRE_THRESHOLD = 5;
 
@@ -8794,6 +9178,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   const elGlobalErrorBanner = document.getElementById('global-error-banner');
   const elQueryInput = document.getElementById('query-input');
   const elBtnClear = document.getElementById('btn-clear-query');
+  const elBtnSearchMozhi = document.getElementById('btn-search-mozhi');
   const elExamplesRow = document.getElementById('examples-row');
   const elChipsWrap = document.getElementById('chips-wrap');
   const elResultsSortWrap = document.getElementById('results-sort-wrap');
@@ -9383,6 +9768,133 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         resolve();
       }
     });
+  }
+
+  // Lazy ES-module loader for the canonical Mozhi 2 engine hosted by cibu/varamozhi
+  // (zero engine duplication; caches source in IndexedDB for offline fallback).
+  let mozhi2ModulePromise = null;
+  let mozhi2CachedThisSession = false;
+
+  async function importSourceBlob(srcText) {
+    const blob = new Blob([srcText], { type: 'text/javascript' });
+    const blobUrl = URL.createObjectURL(blob);
+    try {
+      return await import(blobUrl);
+    } finally {
+      URL.revokeObjectURL(blobUrl);
+    }
+  }
+
+  function loadMozhi2Module() {
+    if (mozhi2ModulePromise) return mozhi2ModulePromise;
+    mozhi2ModulePromise = (async () => {
+      try {
+        const mod = await import(MOZHI2_BUNDLE_URL);
+        if (mod && typeof mod.attachMozhiInput === 'function') {
+          if (!mozhi2CachedThisSession && typeof fetch === 'function') {
+            mozhi2CachedThisSession = true;
+            fetch(MOZHI2_BUNDLE_URL, { mode: 'cors', credentials: 'omit' })
+              .then((r) => (r.ok ? r.text() : ''))
+              .then((txt) => {
+                if (txt && txt.includes('attachMozhiInput')) {
+                  return idbPut(IDB_STORE_CATALOG, IDB_KEY_MOZHI2_SRC, { src: txt, ts: Date.now() });
+                }
+              })
+              .catch(() => {});
+          }
+          return mod;
+        }
+      } catch (_) {}
+
+      const cached = await idbGet(IDB_STORE_CATALOG, IDB_KEY_MOZHI2_SRC);
+      if (cached && typeof cached.src === 'string' && cached.src.includes('attachMozhiInput')) {
+        const mod = await importSourceBlob(cached.src);
+        if (mod && typeof mod.attachMozhiInput === 'function') return mod;
+      }
+      mozhi2ModulePromise = null;
+      throw new Error('Could not load Mozhi 2 typing module (internet needed on first load)');
+    })();
+    return mozhi2ModulePromise;
+  }
+
+  function bindMozhiToggle({ input, btn, storageKey, onToggle, onError, eagerIfEnabled }) {
+    if (!input || !btn) {
+      return {
+        isEnabled: () => false,
+        ensureLoaded: () => Promise.resolve(false),
+        reset: () => {},
+        detach: () => {},
+      };
+    }
+    let enabled = safeReadStorage(storageKey) === '1';
+    let loading = false;
+    let attachedCtrl = null;
+    let disposed = false;
+
+    const syncBtn = () => {
+      btn.classList.toggle('is-active', enabled);
+      btn.classList.toggle('is-loading', loading);
+      btn.setAttribute('aria-pressed', String(enabled));
+    };
+
+    const ensureLoaded = async () => {
+      if (disposed) return false;
+      if (attachedCtrl) return true;
+      loading = true;
+      syncBtn();
+      try {
+        const mod = await loadMozhi2Module();
+        if (disposed) return false;
+        if (!attachedCtrl) {
+          attachedCtrl = mod.attachMozhiInput(input, {
+            isEnabled: () => enabled,
+            dispatchInputEvent: true,
+          });
+        }
+        loading = false;
+        syncBtn();
+        return true;
+      } catch (err) {
+        loading = false;
+        enabled = false;
+        safeWriteStorage(storageKey, '0');
+        syncBtn();
+        if (onToggle) onToggle(false);
+        if (onError) onError(err);
+        return false;
+      }
+    };
+
+    const onBtnClick = async () => {
+      enabled = !enabled;
+      safeWriteStorage(storageKey, enabled ? '1' : '0');
+      if (!enabled && attachedCtrl) attachedCtrl.reset();
+      syncBtn();
+      if (onToggle) onToggle(enabled);
+      if (enabled) await ensureLoaded();
+      if (!disposed) input.focus();
+    };
+
+    btn.addEventListener('click', onBtnClick);
+    syncBtn();
+    if (onToggle) onToggle(enabled);
+    if (enabled && eagerIfEnabled) ensureLoaded();
+
+    return {
+      isEnabled: () => enabled,
+      ensureLoaded,
+      reset: () => {
+        if (attachedCtrl) attachedCtrl.reset();
+      },
+      detach: () => {
+        disposed = true;
+        btn.removeEventListener('click', onBtnClick);
+        if (attachedCtrl) {
+          attachedCtrl.detach();
+          attachedCtrl = null;
+        }
+      },
+    };
   }
 
   function inferLanguageFromTitle(title) {
@@ -13790,7 +14302,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     let suppressScrollSyncUntil = 0;
     let programmaticScroll = null; // { target: 'scan'|'ocr', destTop: number, expiresAt: number }
     const markIgnoredScroll = (pane, destTop) => {
-      ignoreNextScroll[pane] = { top: Math.round(destTop), expiresAt: Date.now() + 90 };
+      ignoreNextScroll[pane] = { top: Math.round(destTop), expiresAt: Date.now() + 450 };
     };
     const markProgrammaticScroll = (target, destTop, maxMs = 1200) => {
       programmaticScroll = { target, destTop: Math.round(destTop), expiresAt: Date.now() + maxMs };
@@ -13892,6 +14404,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3.5h10M8 3.5v9M5.8 12.5h4.4"/></svg>
                     Text
                   </button>
+                  <button type="button" class="doc-tool-btn" data-annot-tool="c" aria-pressed="false" title="Toggle Unicode Chars card tool on/off (click scan, divider, or OCR to type text and show characters, codepoints, and short names)">
+                    <span class="doc-tool-mono" aria-hidden="true">U+</span>
+                    Chars
+                  </button>
                 </div>
                 <div class="doc-annot-colors" role="group" aria-label="Annotation color">
                   <button type="button" class="doc-color-btn is-active" data-annot-color="r" style="--swatch:#d63333" title="Crimson" aria-label="Crimson"></button>
@@ -13928,7 +14444,18 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                     </div>
                     <svg id="doc-annot-svg" class="doc-annot-svg" viewBox="0 0 1000 1414" aria-label="Page annotations"></svg>
                     <div class="doc-text-editor is-hidden" id="doc-text-editor" role="dialog" aria-label="Add text annotation">
+                      <div class="doc-text-editor-head">
+                        <div class="doc-text-mode-tabs" role="tablist" aria-label="Text annotation style">
+                          <button type="button" class="doc-text-mode-btn is-active" data-text-mode="note" role="tab" aria-selected="true">Note</button>
+                          <button type="button" class="doc-text-mode-btn" data-text-mode="chars" role="tab" aria-selected="false">U+ Chars</button>
+                        </div>
+                        <div class="doc-text-head-right">
+                          <span class="doc-text-char-count is-hidden" id="doc-text-char-count"></span>
+                          <button type="button" class="doc-text-mozhi-btn" id="doc-text-mozhi-btn" aria-pressed="false" title="Mozhi 2 Malayalam typing (type Manglish, e.g. ente → എൻ്റെ, \word for English)">മ Mozhi</button>
+                        </div>
+                      </div>
                       <textarea class="doc-text-input" id="doc-text-input" rows="2" maxlength="160" placeholder="Add note (English or മലയാളം)…"></textarea>
+                      <div class="doc-text-char-preview is-hidden" id="doc-text-char-preview" aria-live="polite"></div>
                       <div class="doc-text-editor-foot">
                         <span class="doc-text-editor-tip">Enter to save · Esc to cancel</span>
                         <span class="doc-text-editor-btns">
@@ -14005,6 +14532,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const annotClearBtn = container.querySelector('#doc-annot-clear');
     const textEditorEl = container.querySelector('#doc-text-editor');
     const textInputEl = container.querySelector('#doc-text-input');
+    const textCharCountEl = container.querySelector('#doc-text-char-count');
+    const textCharPreviewEl = container.querySelector('#doc-text-char-preview');
+    const textMozhiBtn = container.querySelector('#doc-text-mozhi-btn');
+    const textModeBtns = container.querySelectorAll('[data-text-mode]');
     const textSaveBtn = container.querySelector('#doc-text-save');
     const textCancelBtn = container.querySelector('#doc-text-cancel');
     const pageLoaderEl = container.querySelector('#doc-page-loader');
@@ -14287,6 +14818,117 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       return { target, nx: pt.nx, ny: pt.ny };
     };
 
+    const CHAR_CARD_MAX = 32;
+
+    const buildCharCardHeaderPath = (x, y, w, h, r) => {
+      const rad = Math.min(r, w / 2, h);
+      return `M ${x.toFixed(1)} ${(y + rad).toFixed(1)} A ${rad.toFixed(2)} ${rad.toFixed(2)} 0 0 1 ${(x + rad).toFixed(1)} ${y.toFixed(1)} H ${(x + w - rad).toFixed(1)} A ${rad.toFixed(2)} ${rad.toFixed(2)} 0 0 1 ${(x + w).toFixed(1)} ${(y + rad).toFixed(1)} V ${(y + h).toFixed(1)} H ${x.toFixed(1)} Z`;
+    };
+
+    const computeLineCurveGeom = (sx1, sy1, sx2, sy2, curveVal) => {
+      const dx = sx2 - sx1;
+      const dy = sy2 - sy1;
+      const dist = Math.hypot(dx, dy);
+      const midX = (sx1 + sx2) / 2;
+      const midY = (sy1 + sy2) / 2;
+      const c = Number(curveVal) || 0;
+      if (!c || dist < 1e-3) {
+        return {
+          dist,
+          curved: false,
+          cx: midX,
+          cy: midY,
+          mx: midX,
+          my: midY,
+          endAng: Math.atan2(dy, dx),
+        };
+      }
+      const nx = -dy / dist;
+      const ny = dx / dist;
+      const sagitta = (c / 250) * dist;
+      const mx = midX + nx * sagitta;
+      const my = midY + ny * sagitta;
+      const cx = midX + 2 * nx * sagitta;
+      const cy = midY + 2 * ny * sagitta;
+      return {
+        dist,
+        curved: true,
+        cx,
+        cy,
+        mx,
+        my,
+        endAng: Math.atan2(sy2 - cy, sx2 - cx),
+      };
+    };
+
+    const renderCharCardSvg = (m, idx, sx1, sy1, uPerPx, cls, dataAttr, pal) => {
+      const rawText = String(m.text || '');
+      const allItems = P.describeUnicodeChars(rawText);
+      const items = allItems.slice(0, CHAR_CARD_MAX);
+      const totalChars = allItems.length;
+      const overflowCount = Math.max(0, totalChars - items.length);
+      const samplePts = Array.from(rawText.replace(/\s+/g, ' ').trim());
+      const sampleStr = samplePts.length > 14 ? `${samplePts.slice(0, 14).join('')}…` : samplePts.join('');
+
+      const s = uPerPx;
+      const rx = 8 * s;
+      const headH = 30 * s;
+      const padTop = 4 * s;
+      const padBot = 6 * s;
+      const rowH = 25 * s;
+      const moreH = overflowCount > 0 ? 18 * s : 0;
+      const cardH = headH + padTop + Math.max(1, items.length) * rowH + moreH + padBot;
+      const maxNameLen = items.reduce((mx, c) => Math.max(mx, String(c.name || '').length), 8);
+      const estW = Math.max(220, 120 + maxNameLen * 7.2) * s;
+      const copyW = 40 * s;
+
+      const rowsSvg = items
+        .map((c, i) => {
+          const ry = sy1 + headH + padTop + i * rowH;
+          const ty = ry + 16.5 * s;
+          const stripe =
+            c.isFormat || i % 2 === 1
+              ? `<rect class="annot-char-card-stripe${c.isFormat ? ' is-format' : ''}" x="${(sx1 + 6 * s).toFixed(1)}" y="${ry.toFixed(1)}" width="${(estW - 12 * s).toFixed(1)}" height="${rowH.toFixed(1)}" rx="${(4 * s).toFixed(2)}" />`
+              : '';
+          let col1 = '';
+          if (c.isFormat) {
+            const bw = Math.max(26, c.badge.length * 6.4 + 8) * s;
+            const bh = 15 * s;
+            col1 = `<rect class="annot-char-badge-bg" x="${(sx1 + 24 * s - bw / 2).toFixed(1)}" y="${(ry + (rowH - bh) / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(3 * s).toFixed(2)}" stroke-width="${(1 * s).toFixed(2)}" /><text class="annot-char-badge-lbl" x="${(sx1 + 24 * s).toFixed(1)}" y="${(ry + 16 * s).toFixed(1)}" text-anchor="middle" style="font-size:${(9.5 * s).toFixed(2)}px">${escapeHtml(c.badge)}</text>`;
+          } else {
+            col1 = `<text class="annot-char-card-glyph${c.isCombining ? ' is-combining' : ''}" x="${(sx1 + 24 * s).toFixed(1)}" y="${(ry + 17.5 * s).toFixed(1)}" text-anchor="middle" style="font-size:${(16.5 * s).toFixed(2)}px">${escapeHtml(c.display)}</text>`;
+          }
+          const col2 = `<text class="annot-char-card-hex" x="${(sx1 + 48 * s).toFixed(1)}" y="${ty.toFixed(1)}" style="font-size:${(11 * s).toFixed(2)}px">U+${c.hex}</text>`;
+          const col3 = `<text class="annot-char-card-name" x="${(sx1 + 106 * s).toFixed(1)}" y="${ty.toFixed(1)}" style="font-size:${(11 * s).toFixed(2)}px">${escapeHtml(c.name)}</text>`;
+          return stripe + col1 + col2 + col3;
+        })
+        .join('');
+
+      const overflowSvg =
+        overflowCount > 0
+          ? `<text class="annot-char-card-count" x="${(sx1 + 10 * s).toFixed(1)}" y="${(sy1 + headH + padTop + items.length * rowH + 13 * s).toFixed(1)}" style="font-size:${(10.5 * s).toFixed(2)}px">+${overflowCount} more</text>`
+          : '';
+
+      return `
+        <g class="${cls} annot-text-mark annot-char-card" ${dataAttr} data-card-x="${sx1.toFixed(2)}" data-card-y="${sy1.toFixed(2)}" data-card-head="${headH.toFixed(2)}" data-card-rx="${rx.toFixed(2)}">
+          <rect class="annot-halo annot-text-bg annot-char-card-bg" x="${sx1.toFixed(1)}" y="${sy1.toFixed(1)}" width="${estW.toFixed(1)}" height="${cardH.toFixed(1)}" rx="${rx.toFixed(2)}" stroke-width="${(1.25 * s).toFixed(2)}" />
+          <path class="annot-char-card-head" d="${buildCharCardHeaderPath(sx1, sy1, estW, headH, rx)}" />
+          <line class="annot-char-card-accent annot-ink-stroke" x1="${(sx1 + 8 * s).toFixed(1)}" y1="${(sy1 + 1.5 * s).toFixed(1)}" x2="${(sx1 + estW - 8 * s).toFixed(1)}" y2="${(sy1 + 1.5 * s).toFixed(1)}" stroke="${pal.stroke}" stroke-width="${(2 * s).toFixed(2)}" stroke-opacity="0.88" stroke-linecap="round" />
+          <line class="annot-char-card-div" x1="${sx1.toFixed(1)}" y1="${(sy1 + headH).toFixed(1)}" x2="${(sx1 + estW).toFixed(1)}" y2="${(sy1 + headH).toFixed(1)}" stroke-width="${(1 * s).toFixed(2)}" />
+          <text class="annot-char-card-sample" x="${(sx1 + 10 * s).toFixed(1)}" y="${(sy1 + 20 * s).toFixed(1)}" style="font-size:${(13 * s).toFixed(2)}px">${escapeHtml(sampleStr)}</text>
+          <text class="annot-char-card-count" x="${(sx1 + 52 * s).toFixed(1)}" y="${(sy1 + 20 * s).toFixed(1)}" style="font-size:${(11 * s).toFixed(2)}px">${totalChars} ${totalChars === 1 ? 'char' : 'chars'}</text>
+          <g class="annot-char-copy" data-annot-idx="${idx}" transform="translate(${(sx1 + estW - copyW - 8 * s).toFixed(1)}, ${(sy1 + 5 * s).toFixed(1)})">
+            <title>Copy character breakdown</title>
+            <rect class="annot-char-copy-bg" x="0" y="0" width="${copyW.toFixed(1)}" height="${(20 * s).toFixed(1)}" rx="${(4 * s).toFixed(2)}" stroke-width="${(1 * s).toFixed(2)}" />
+            <text class="annot-char-copy-lbl" x="${(copyW / 2).toFixed(1)}" y="${(14 * s).toFixed(1)}" text-anchor="middle" style="font-size:${(11 * s).toFixed(2)}px">Copy</text>
+          </g>
+          ${rowsSvg}
+          ${overflowSvg}
+          <rect class="annot-char-card-border annot-halo" x="${sx1.toFixed(1)}" y="${sy1.toFixed(1)}" width="${estW.toFixed(1)}" height="${cardH.toFixed(1)}" rx="${rx.toFixed(2)}" fill="none" stroke="var(--line-strong)" stroke-width="${(1.25 * s).toFixed(2)}" pointer-events="none" />
+        </g>
+      `;
+    };
+
     const renderGeometrySvg = (m, idx, isDraft, sx1, sy1, sx2, sy2, uPerPx, extraCls = '') => {
       const colKey = m.color || 'r';
       const pal = ANNOT_PALETTE[colKey] || ANNOT_PALETTE.r;
@@ -14300,6 +14942,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const hitW = (15 * uPerPx).toFixed(2);
       const renderHandle = (hx, hy, name) =>
         `<circle class="annot-handle" data-annot-idx="${idx}" data-handle="${name}" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${handleR}" fill="#faf7f2" stroke="#1f7a8c" stroke-width="${handleSw}" />`;
+      const midR = 5.6 * uPerPx;
+      const midHitR = (10 * uPerPx).toFixed(2);
+      const renderMidHandle = (hx, hy, isCurved) => {
+        const dPts = `M ${hx.toFixed(1)} ${(hy - midR).toFixed(1)} L ${(hx + midR).toFixed(1)} ${hy.toFixed(1)} L ${hx.toFixed(1)} ${(hy + midR).toFixed(1)} L ${(hx - midR).toFixed(1)} ${hy.toFixed(1)} Z`;
+        const fill = isCurved ? '#f59e0b' : '#fffbeb';
+        return `<g class="annot-handle annot-handle-mid" data-annot-idx="${idx}" data-handle="mid"><title>Drag to curve · double-click to straighten</title><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${midHitR}" fill="transparent" /><path class="annot-mid-diamond" d="${dPts}" fill="${fill}" stroke="#d97706" stroke-width="${handleSw}" stroke-linejoin="round" /></g>`;
+      };
 
       if (m.type === 'b') {
         const rx = Math.min(sx1, sx2);
@@ -14330,11 +14979,23 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (m.type === 'u') {
         const haloW = (5.6 * uPerPx).toFixed(2);
         const mainW = (2.8 * uPerPx).toFixed(2);
+        const cg = computeLineCurveGeom(sx1, sy1, sx2, sy2, m.c);
         const handles = isSel
-          ? renderHandle(sx1, sy1, 'p1') + renderHandle(sx2, sy2, 'p2')
+          ? renderHandle(sx1, sy1, 'p1') + renderMidHandle(cg.mx, cg.my, cg.curved) + renderHandle(sx2, sy2, 'p2')
           : '';
+        if (cg.curved) {
+          const d = `M ${sx1.toFixed(1)} ${sy1.toFixed(1)} Q ${cg.cx.toFixed(1)} ${cg.cy.toFixed(1)} ${sx2.toFixed(1)} ${sy2.toFixed(1)}`;
+          return `
+            <g class="${cls} annot-underline-mark" ${dataAttr}>
+              <path d="${d}" fill="none" stroke="transparent" stroke-width="${hitW}" stroke-linecap="round" />
+              <path class="annot-halo" d="${d}" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="${haloW}" stroke-linecap="round" />
+              <path class="annot-ink-stroke" d="${d}" fill="none" stroke="${pal.stroke}" stroke-width="${mainW}" stroke-linecap="round" />
+              ${handles}
+            </g>
+          `;
+        }
         return `
-          <g class="${cls}" ${dataAttr}>
+          <g class="${cls} annot-underline-mark" ${dataAttr}>
             <line x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="transparent" stroke-width="${hitW}" stroke-linecap="round" />
             <line class="annot-halo" x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="rgba(255,255,255,0.78)" stroke-width="${haloW}" stroke-linecap="round" />
             <line class="annot-ink-stroke" x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="${pal.stroke}" stroke-width="${mainW}" stroke-linecap="round" />
@@ -14344,6 +15005,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
 
       if (m.type === 't') {
+        if (m.chars) {
+          return renderCharCardSvg(m, idx, sx1, sy1, uPerPx, cls, dataAttr, pal);
+        }
         const lines = String(m.text || '')
           .split('\n')
           .filter((ln, li, arr) => ln.length > 0 || (li > 0 && li < arr.length - 1));
@@ -14365,15 +15029,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         `;
       }
 
-      // Arrow ('a'): shaft + crisp constant-screen-size triangular arrowhead polygon
-      const dx = sx2 - sx1;
-      const dy = sy2 - sy1;
-      const dist = Math.hypot(dx, dy);
-      const ang = Math.atan2(dy, dx);
+      // Arrow ('a'): straight or quadratic Bezier shaft + crisp constant-screen-size triangular arrowhead
+      const cg = computeLineCurveGeom(sx1, sy1, sx2, sy2, m.c);
+      const dist = cg.dist;
+      const ang = cg.endAng;
       const headLen = Math.min(16 * uPerPx, Math.max(7 * uPerPx, dist * 0.6));
       const headW = headLen * 0.44;
-      const shaftEndX = sx2 - Math.cos(ang) * headLen * 0.72;
-      const shaftEndY = sy2 - Math.sin(ang) * headLen * 0.72;
       const lx = sx2 - Math.cos(ang) * headLen - Math.sin(ang) * headW;
       const ly = sy2 - Math.sin(ang) * headLen + Math.cos(ang) * headW;
       const rx = sx2 - Math.cos(ang) * headLen + Math.sin(ang) * headW;
@@ -14383,10 +15044,34 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const headHaloW = (2.4 * uPerPx).toFixed(2);
       const mainW = (2.6 * uPerPx).toFixed(2);
       const arrowHandles = isSel
-        ? renderHandle(sx1, sy1, 'p1') + renderHandle(sx2, sy2, 'p2')
+        ? renderHandle(sx1, sy1, 'p1') + renderMidHandle(cg.mx, cg.my, cg.curved) + renderHandle(sx2, sy2, 'p2')
         : '';
+      if (cg.curved) {
+        // Trim curved shaft back along exact Bezier tangent via de Casteljau subdivision
+        const endTangLen = 2 * Math.hypot(sx2 - cg.cx, sy2 - cg.cy);
+        const dt = Math.min(0.35, (headLen * 0.72) / Math.max(1e-3, endTangLen));
+        const t = Math.max(0.05, 1 - dt);
+        const subCx = (1 - t) * sx1 + t * cg.cx;
+        const subCy = (1 - t) * sy1 + t * cg.cy;
+        const shaftEndX = (1 - t) * (1 - t) * sx1 + 2 * (1 - t) * t * cg.cx + t * t * sx2;
+        const shaftEndY = (1 - t) * (1 - t) * sy1 + 2 * (1 - t) * t * cg.cy + t * t * sy2;
+        const hitD = `M ${sx1.toFixed(1)} ${sy1.toFixed(1)} Q ${cg.cx.toFixed(1)} ${cg.cy.toFixed(1)} ${sx2.toFixed(1)} ${sy2.toFixed(1)}`;
+        const shaftD = `M ${sx1.toFixed(1)} ${sy1.toFixed(1)} Q ${subCx.toFixed(1)} ${subCy.toFixed(1)} ${shaftEndX.toFixed(1)} ${shaftEndY.toFixed(1)}`;
+        return `
+          <g class="${cls} annot-arrow-mark" ${dataAttr}>
+            <path d="${hitD}" fill="none" stroke="transparent" stroke-width="${hitW}" stroke-linecap="round" />
+            <path class="annot-halo" d="${shaftD}" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="${haloW}" stroke-linecap="round" />
+            <polygon class="annot-halo" points="${pts}" fill="rgba(255,255,255,0.78)" stroke="rgba(255,255,255,0.78)" stroke-width="${headHaloW}" stroke-linejoin="round" />
+            <path class="annot-ink-stroke" d="${shaftD}" fill="none" stroke="${pal.stroke}" stroke-width="${mainW}" stroke-linecap="round" />
+            <polygon class="annot-ink-fill" points="${pts}" fill="${pal.stroke}" />
+            ${arrowHandles}
+          </g>
+        `;
+      }
+      const shaftEndX = sx2 - Math.cos(ang) * headLen * 0.72;
+      const shaftEndY = sy2 - Math.sin(ang) * headLen * 0.72;
       return `
-        <g class="${cls}" ${dataAttr}>
+        <g class="${cls} annot-arrow-mark" ${dataAttr}>
           <line x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="transparent" stroke-width="${hitW}" stroke-linecap="round" />
           <line class="annot-halo" x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${shaftEndX.toFixed(1)}" y2="${shaftEndY.toFixed(1)}" stroke="rgba(255,255,255,0.78)" stroke-width="${haloW}" stroke-linecap="round" />
           <polygon class="annot-halo" points="${pts}" fill="rgba(255,255,255,0.78)" stroke="rgba(255,255,255,0.78)" stroke-width="${headHaloW}" stroke-linejoin="round" />
@@ -14424,6 +15109,58 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             bgEl.setAttribute('height', (bb.height + padY * 2).toFixed(1));
           }
         } catch (_) {}
+      });
+      svgEl.querySelectorAll('.annot-char-card').forEach((g) => {
+        const x0 = parseFloat(g.dataset.cardX || '0');
+        const y0 = parseFloat(g.dataset.cardY || '0');
+        const headH = parseFloat(g.dataset.cardHead || String(30 * uPerPx));
+        const rx = parseFloat(g.dataset.cardRx || String(8 * uPerPx));
+        const s = uPerPx;
+        const sampleEl = g.querySelector('.annot-char-card-sample');
+        const countEl = g.querySelector('.annot-char-card-count');
+        let headLeftRight = x0 + 96 * s;
+        try {
+          if (sampleEl) {
+            const sbb = sampleEl.getBBox();
+            const countX = Math.max(x0 + 28 * s, sbb.x + sbb.width + 7 * s);
+            if (countEl) {
+              countEl.setAttribute('x', countX.toFixed(1));
+              const cbb = countEl.getBBox();
+              headLeftRight = cbb.x + cbb.width;
+            } else {
+              headLeftRight = sbb.x + sbb.width;
+            }
+          }
+        } catch (_) {}
+        let maxRight = x0 + 180 * s;
+        g.querySelectorAll('.annot-char-card-name').forEach((el) => {
+          try {
+            const bb = el.getBBox();
+            if (bb.width > 0) maxRight = Math.max(maxRight, bb.x + bb.width);
+          } catch (_) {}
+        });
+        const copyW = 40 * s;
+        const cardW = Math.max(216 * s, maxRight - x0 + 14 * s, headLeftRight - x0 + copyW + 20 * s);
+        const bgEl = g.querySelector('.annot-char-card-bg');
+        const borderEl = g.querySelector('.annot-char-card-border');
+        const headEl = g.querySelector('.annot-char-card-head');
+        const accentEl = g.querySelector('.annot-char-card-accent');
+        const divEl = g.querySelector('.annot-char-card-div');
+        const copyG = g.querySelector('.annot-char-copy');
+        if (bgEl) bgEl.setAttribute('width', cardW.toFixed(1));
+        if (borderEl) borderEl.setAttribute('width', cardW.toFixed(1));
+        if (headEl) headEl.setAttribute('d', buildCharCardHeaderPath(x0, y0, cardW, headH, rx));
+        if (accentEl) accentEl.setAttribute('x2', (x0 + cardW - 8 * s).toFixed(1));
+        if (divEl) divEl.setAttribute('x2', (x0 + cardW).toFixed(1));
+        g.querySelectorAll('.annot-char-card-stripe').forEach((st) => {
+          st.setAttribute('width', Math.max(20 * s, cardW - 12 * s).toFixed(1));
+        });
+        if (copyG) {
+          copyG.setAttribute(
+            'transform',
+            `translate(${(x0 + cardW - copyW - 8 * s).toFixed(1)}, ${(y0 + 5 * s).toFixed(1)})`
+          );
+        }
       });
     };
 
@@ -14593,10 +15330,20 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       annotClearBtn.disabled = pageCount === 0;
 
       if (selectedAnnotIdx >= 0) {
-        annotHintEl.textContent =
-          annotations[selectedAnnotIdx] && annotations[selectedAnnotIdx].type === 't'
+        const selMark = annotations[selectedAnnotIdx];
+        if (selMark && selMark.type === 't') {
+          annotHintEl.textContent = selMark.chars
             ? 'Drag to move · double-click to edit · Delete to remove'
-            : 'Drag to move · drag handles to resize · Delete to remove';
+            : 'Drag to move · double-click to edit · Delete to remove';
+        } else if (selMark && (selMark.type === 'a' || selMark.type === 'u')) {
+          annotHintEl.textContent = 'Drag to move · drag middle diamond to curve (double-click to straighten) · Delete to remove';
+        } else {
+          annotHintEl.textContent = 'Drag to move · drag handles to resize · Delete to remove';
+        }
+      } else if (activeTool === 'c') {
+        annotHintEl.textContent = ocrPaneOpen
+          ? 'Click scan, divider, or OCR to add Unicode char card'
+          : 'Click on page to add Unicode char card';
       } else if (activeTool === 't') {
         annotHintEl.textContent = ocrPaneOpen
           ? 'Click scan, divider, or OCR to add note'
@@ -14628,15 +15375,109 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     };
 
+    let textEditorMode = 'note'; // 'note' | 'chars'
+
+    const updateTextCharPreview = () => {
+      if (!textCharPreviewEl || !textCharCountEl || !textInputEl) return;
+      const isChars = textEditorMode === 'chars';
+      textCharPreviewEl.classList.toggle('is-hidden', !isChars);
+      textCharCountEl.classList.toggle('is-hidden', !isChars);
+      if (!isChars) {
+        textCharPreviewEl.innerHTML = '';
+        textCharCountEl.textContent = '';
+        return;
+      }
+      const val = textInputEl.value.replace(/\r\n/g, '\n').trim();
+      const allItems = P.describeUnicodeChars(val);
+      const total = allItems.length;
+      textCharCountEl.textContent =
+        total > 0 ? `${total} ${total === 1 ? 'char' : 'chars'}` : '';
+      if (!total) {
+        textCharPreviewEl.innerHTML =
+          '<div class="doc-text-char-empty">Type or paste text to preview characters, codepoints, and short names</div>';
+        return;
+      }
+      const shown = allItems.slice(0, CHAR_CARD_MAX);
+      const rowsHtml = shown
+        .map((c) => {
+          const glyphCell = c.isFormat
+            ? `<span class="ocr-char-badge">${escapeHtml(c.badge)}</span>`
+            : `<span class="ocr-char-glyph${c.isCombining ? ' is-combining' : ''}">${escapeHtml(c.display)}</span>`;
+          return `
+            <div class="ocr-char-row${c.isFormat ? ' is-format' : ''}">
+              ${glyphCell}
+              <span class="ocr-char-hex">U+${c.hex}</span>
+              <span class="ocr-char-name">${escapeHtml(c.name)}</span>
+            </div>
+          `;
+        })
+        .join('');
+      const moreHtml =
+        total > shown.length
+          ? `<div class="doc-text-char-more">+${total - shown.length} more</div>`
+          : '';
+      textCharPreviewEl.innerHTML = rowsHtml + moreHtml;
+    };
+
+    let annotMozhi = null;
+    const syncTextEditorPlaceholder = (forcedMozhiOn) => {
+      if (!textInputEl) return;
+      const isChars = textEditorMode === 'chars';
+      const mozhiOn =
+        typeof forcedMozhiOn === 'boolean'
+          ? forcedMozhiOn
+          : Boolean(annotMozhi && annotMozhi.isEnabled());
+      if (mozhiOn) {
+        textInputEl.placeholder = isChars
+          ? 'Type Manglish (e.g. ente → എൻ്റെ, \\word for English)…'
+          : 'Type Manglish for മലയാളം (\\word for English)…';
+      } else {
+        textInputEl.placeholder = isChars
+          ? 'Type characters (e.g. ൻെറ or ന്റെ)…'
+          : 'Add note (English or മലയാളം)…';
+      }
+      textInputEl.rows = isChars ? 1 : 2;
+    };
+
+    annotMozhi = bindMozhiToggle({
+      input: textInputEl,
+      btn: textMozhiBtn,
+      storageKey: STORAGE_KEY_MOZHI_ANNOT,
+      eagerIfEnabled: false,
+      onToggle: (on) => syncTextEditorPlaceholder(on),
+      onError: (err) => {
+        showViewerToast((err && err.message) || 'Could not load Mozhi 2 typing');
+      },
+    });
+
+    const setTextEditorMode = (nextMode) => {
+      textEditorMode = nextMode === 'chars' ? 'chars' : 'note';
+      const isChars = textEditorMode === 'chars';
+      if (textEditorEl) textEditorEl.classList.toggle('is-chars-mode', isChars);
+      textModeBtns.forEach((b) => {
+        const act = b.dataset.textMode === textEditorMode;
+        b.classList.toggle('is-active', act);
+        b.setAttribute('aria-selected', String(act));
+      });
+      syncTextEditorPlaceholder();
+      updateTextCharPreview();
+    };
+
     const closeTextEditor = () => {
       textEditContext = null;
+      annotMozhi.reset();
       if (textEditorEl) textEditorEl.classList.add('is-hidden');
       if (textInputEl) textInputEl.value = '';
+      if (textCharPreviewEl) textCharPreviewEl.innerHTML = '';
+      if (textCharCountEl) textCharCountEl.textContent = '';
     };
 
     const openTextEditor = (optsEd) => {
       if (!textEditorEl || !textInputEl) return;
       textEditContext = optsEd;
+      annotMozhi.reset();
+      if (annotMozhi.isEnabled()) annotMozhi.ensureLoaded();
+      const isChars = Boolean(optsEd.chars);
       const ocrReady = isOcrAnnotReady();
       if (ocrReady && stageRowEl) {
         if (textEditorEl.parentNode !== stageRowEl) stageRowEl.appendChild(textEditorEl);
@@ -14646,8 +15487,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const py = Math.max(8, Math.min(rowRect.height - 8, pt.y - rowRect.top));
         textEditorEl.style.left = `${Math.round(px)}px`;
         textEditorEl.style.top = `${Math.round(py)}px`;
-        textEditorEl.classList.toggle('align-right', px > rowRect.width - 240);
-        textEditorEl.classList.toggle('align-top', py > rowRect.height - 130);
+        textEditorEl.classList.toggle('align-right', px > rowRect.width - (isChars ? 365 : 290));
+        textEditorEl.classList.toggle('align-top', py > rowRect.height - (isChars ? 255 : 145));
       } else {
         const hostSurface = optsEd.target === 'ocr' && ocrSurfaceEl ? ocrSurfaceEl : surfaceEl;
         if (hostSurface && textEditorEl.parentNode !== hostSurface) {
@@ -14655,12 +15496,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         }
         textEditorEl.style.left = `${(optsEd.x1 / 10).toFixed(2)}%`;
         textEditorEl.style.top = `${(optsEd.y1 / 10).toFixed(2)}%`;
-        textEditorEl.classList.toggle('align-right', optsEd.x1 > 620);
-        textEditorEl.classList.toggle('align-top', optsEd.y1 > 760);
+        textEditorEl.classList.toggle('align-right', optsEd.x1 > (isChars ? 520 : 580));
+        textEditorEl.classList.toggle('align-top', optsEd.y1 > (isChars ? 640 : 760));
       }
       const pal = ANNOT_PALETTE[optsEd.color] || ANNOT_PALETTE.r;
       textEditorEl.style.borderColor = pal.stroke;
       textInputEl.value = optsEd.initialText || '';
+      setTextEditorMode(isChars ? 'chars' : 'note');
       textSaveBtn.textContent = optsEd.mode === 'edit' ? 'Update' : 'Add';
       textEditorEl.classList.remove('is-hidden');
       requestAnimationFrame(() => {
@@ -14673,6 +15515,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (!textEditContext || !textInputEl) return;
       const val = textInputEl.value.replace(/\r\n/g, '\n').trim().slice(0, 160);
       const ctx = textEditContext;
+      const useChars = textEditorMode === 'chars';
       closeTextEditor();
       if (!val) {
         if (ctx.mode === 'edit' && ctx.editIdx >= 0 && annotations[ctx.editIdx]) {
@@ -14686,6 +15529,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (ctx.mode === 'edit' && ctx.editIdx >= 0 && annotations[ctx.editIdx]) {
         annotations[ctx.editIdx].text = val;
         annotations[ctx.editIdx].color = activeColor;
+        if (useChars) annotations[ctx.editIdx].chars = true;
+        else delete annotations[ctx.editIdx].chars;
         selectedAnnotIdx = ctx.editIdx;
       } else {
         const nextMark = {
@@ -14696,6 +15541,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           color: ctx.color || activeColor,
           text: val,
         };
+        if (useChars) nextMark.chars = true;
         if (ctx.target === 'ocr') nextMark.target = 'ocr';
         annotations.push(nextMark);
         selectedAnnotIdx = -1;
@@ -14704,9 +15550,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       syncBrowserPermalinkIfAnnotated();
     };
 
+    textModeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTextEditorMode(btn.dataset.textMode);
+        if (textInputEl) textInputEl.focus();
+      });
+    });
     if (textSaveBtn) textSaveBtn.addEventListener('click', commitTextEditor);
     if (textCancelBtn) textCancelBtn.addEventListener('click', closeTextEditor);
     if (textInputEl) {
+      textInputEl.addEventListener('input', updateTextCharPreview);
       textInputEl.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           e.preventDefault();
@@ -14730,8 +15583,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-pressed', String(active));
       });
-      const isDraw = tool !== 'pan' && tool !== 't';
-      const isText = tool === 't';
+      const isText = tool === 't' || tool === 'c';
+      const isDraw = tool !== 'pan' && !isText;
       annotSvg.classList.toggle('is-drawing', isDraw);
       annotSvg.classList.toggle('is-text-mode', isText);
       if (ocrAnnotSvg) {
@@ -14816,9 +15669,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     annotDelBtn.addEventListener('click', deleteSelectedAnnotation);
     annotClearBtn.addEventListener('click', clearPageAnnotations);
 
-    // Unified mark selection, drag-to-move, handle-resize, and text double-click editing
-    // Works across ALL 3 SVG layers (Scan, OCR, Bridge) and in ALL tool modes (no need to switch to Pan).
+    // Unified mark selection, drag-to-move, handle-resize/curve, Copy, and text double-click editing
+    // Works across ALL 3 SVG layers (Scan, OCR, Bridge) and in ALL tool modes.
     let lastTextTap = null;
+    let lastMidTap = null;
 
     const openTextEditForIdx = (idx) => {
       const mark = annotations[idx];
@@ -14836,19 +15690,70 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         y1: mark.y1,
         color: mark.color || activeColor,
         initialText: mark.text || '',
+        chars: Boolean(mark.chars),
       });
       return true;
     };
 
+    const tryResetCurveHandle = (e) => {
+      const midEl = e.target.closest('.annot-handle[data-handle="mid"]');
+      if (!midEl || midEl.dataset.annotIdx === undefined) return false;
+      const idx = Number(midEl.dataset.annotIdx);
+      const mark = annotations[idx];
+      if (!mark || (mark.type !== 'a' && mark.type !== 'u')) return false;
+      e.preventDefault();
+      e.stopPropagation();
+      lastMidTap = null;
+      if (mark.c) {
+        delete mark.c;
+        renderAnnotations();
+        syncBrowserPermalinkIfAnnotated();
+      }
+      return true;
+    };
+
     const tryStartMarkInteraction = (captureEl, captureKey, e) => {
+      const copyBtnG = e.target.closest('.annot-char-copy');
+      if (copyBtnG && copyBtnG.dataset.annotIdx !== undefined) {
+        e.preventDefault();
+        e.stopPropagation();
+        lastTextTap = null;
+        lastMidTap = null;
+        const idx = Number(copyBtnG.dataset.annotIdx);
+        const mark = annotations[idx];
+        if (mark && mark.text) {
+          const items = P.describeUnicodeChars(mark.text);
+          const payload = items
+            .map((c) => `${c.display || c.badge} [U+${c.hex}] ${c.name}`)
+            .join('\n');
+          if (payload) {
+            copyTextToClipboard(payload);
+            showViewerToast('Copied Unicode character list');
+          }
+        }
+        return true;
+      }
       const handleEl = e.target.closest('.annot-handle');
       if (handleEl && handleEl.dataset.annotIdx !== undefined) {
         e.preventDefault();
         e.stopPropagation();
         lastTextTap = null;
         const idx = Number(handleEl.dataset.annotIdx);
+        const handleName = handleEl.dataset.handle;
         const mark = annotations[idx];
         if (!mark) return true;
+        const now = Date.now();
+        if (handleName === 'mid' && lastMidTap && lastMidTap.idx === idx && now - lastMidTap.time < 420) {
+          lastMidTap = null;
+          markDragState = null;
+          if (mark.c) {
+            delete mark.c;
+            renderAnnotations();
+            syncBrowserPermalinkIfAnnotated();
+          }
+          return true;
+        }
+        lastMidTap = handleName === 'mid' ? { idx, time: now } : null;
         const selChanged = selectedAnnotIdx !== idx;
         selectedAnnotIdx = idx;
         const origT1 = getMarkTarget1(mark);
@@ -14858,7 +15763,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         markDragState = {
           mode: 'handle',
           captureKey,
-          handle: handleEl.dataset.handle,
+          handle: handleName,
           idx,
           pointerId: e.pointerId,
           startClientX: e.clientX,
@@ -14881,6 +15786,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (markG && markG.dataset.annotIdx !== undefined) {
         e.preventDefault();
         e.stopPropagation();
+        lastMidTap = null;
         const idx = Number(markG.dataset.annotIdx);
         const mark = annotations[idx];
         if (!mark) return true;
@@ -14930,6 +15836,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (Math.hypot(dxPx, dyPx) >= 2) {
         markDragState.moved = true;
         lastTextTap = null;
+        lastMidTap = null;
       }
       const mark = annotations[markDragState.idx];
       if (!mark || !markDragState.moved) return true;
@@ -15017,6 +15924,23 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           mark.x2 = pt.nx;
           mark.y2 = snapFlat && pt.target === otherT ? mark.y1 : pt.ny;
           normalizeSpanTargets(mark, otherT, pt.target);
+        } else if (h === 'mid' && (mark.type === 'a' || mark.type === 'u')) {
+          const p1 = targetNormToClient(mark.x1, mark.y1, getMarkTarget1(mark));
+          const p2 = targetNormToClient(mark.x2, mark.y2, getMarkTarget2(mark));
+          const dx = p2.x - p1.x;
+          const dy = p2.y - p1.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist >= 2) {
+            const midX = (p1.x + p2.x) / 2;
+            const midY = (p1.y + p2.y) / 2;
+            const nx = -dy / dist;
+            const ny = dx / dist;
+            const sagitta = (e.clientX - midX) * nx + (e.clientY - midY) * ny;
+            let curve = Math.max(-250, Math.min(250, Math.round((sagitta / dist) * 250)));
+            if (Math.abs(sagitta) < 5 || Math.abs(curve) <= 4) curve = 0;
+            if (curve) mark.c = curve;
+            else delete mark.c;
+          }
         }
         renderAnnotations();
         return true;
@@ -15049,7 +15973,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       selectedAnnotIdx = -1;
       const pt = resolvePanePoint(e.clientX, e.clientY, fallbackTarget);
       const ocrReady = isOcrAnnotReady();
-      if (activeTool === 't') {
+      if (activeTool === 't' || activeTool === 'c') {
         const x1 = ocrReady
           ? pt.target === 'scan'
             ? Math.min(1000, Math.max(10, pt.nx))
@@ -15064,6 +15988,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           y1,
           color: activeColor,
           initialText: '',
+          chars: activeTool === 'c',
         });
         return;
       }
@@ -15137,6 +16062,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         startNewMarkAtPoint(svgEl, targetName, e, targetName);
       });
       svgEl.addEventListener('dblclick', (e) => {
+        if (tryResetCurveHandle(e)) return;
         tryOpenTextMarkEdit(e);
       });
       svgEl.addEventListener('pointermove', (e) => {
@@ -15161,6 +16087,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         tryStartMarkInteraction(bridgeAnnotSvg, 'bridge', e);
       });
       bridgeAnnotSvg.addEventListener('dblclick', (e) => {
+        if (tryResetCurveHandle(e)) return;
         tryOpenTextMarkEdit(e);
       });
       bridgeAnnotSvg.addEventListener('pointermove', (e) => {
@@ -16750,8 +17677,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           );
           nextScrollTop = Math.max(0, Math.min(curMax, nextScrollTop));
           if (padsChanged || Math.abs(ocrScrollEl.scrollTop - nextScrollTop) >= 2) {
+            if (programmaticScroll && programmaticScroll.target === 'ocr') programmaticScroll = null;
             if (padsChanged) setOcrAlignPads(nextPadTop, nextPadBottom);
-            ocrScrollEl.scrollTop = nextScrollTop;
+            ocrScrollEl.scrollTo({ top: nextScrollTop, behavior: 'auto' });
             markIgnoredScroll('ocr', ocrScrollEl.scrollTop);
             scheduleBridgeRender();
           }
@@ -16766,7 +17694,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             Math.min(dstMax, Math.round((stageEl.scrollTop / srcMax) * dstMax))
           );
           if (Math.abs(ocrScrollEl.scrollTop - nextTop) >= 2) {
-            ocrScrollEl.scrollTop = nextTop;
+            if (programmaticScroll && programmaticScroll.target === 'ocr') programmaticScroll = null;
+            ocrScrollEl.scrollTo({ top: nextTop, behavior: 'auto' });
             markIgnoredScroll('ocr', ocrScrollEl.scrollTop);
             scheduleBridgeRender();
           }
@@ -16788,7 +17717,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           Math.min(maxStageScroll, Math.round(stageEl.scrollTop + (scanClientY - ocrClientY)))
         );
         if (Math.abs(stageEl.scrollTop - nextStageTop) >= 2) {
-          stageEl.scrollTop = nextStageTop;
+          if (programmaticScroll && programmaticScroll.target === 'scan') programmaticScroll = null;
+          stageEl.scrollTo({ top: nextStageTop, behavior: 'auto' });
           markIgnoredScroll('scan', stageEl.scrollTop);
           scheduleBridgeRender();
         }
@@ -16803,7 +17733,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           Math.min(dstMax, Math.round((ocrScrollEl.scrollTop / srcMax) * dstMax))
         );
         if (Math.abs(stageEl.scrollTop - nextTop) >= 2) {
-          stageEl.scrollTop = nextTop;
+          if (programmaticScroll && programmaticScroll.target === 'scan') programmaticScroll = null;
+          stageEl.scrollTo({ top: nextTop, behavior: 'auto' });
           markIgnoredScroll('scan', stageEl.scrollTop);
           scheduleBridgeRender();
         }
@@ -17465,6 +18396,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           setActiveTool('pan');
           return true;
         }
+        if (selectedAnnotIdx >= 0) {
+          selectedAnnotIdx = -1;
+          renderAnnotations();
+          return true;
+        }
         return false;
       },
       cleanup: () => {
@@ -17472,6 +18408,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         destroyed = true;
         hideCharPopover();
         closeTextEditor();
+        annotMozhi.detach();
         window.removeEventListener('pagehide', persistBookView);
         document.removeEventListener('selectionchange', onSelectionChange);
         if (modalScrollEl) modalScrollEl.removeEventListener('scroll', onModalScroll);
@@ -18797,7 +19734,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             </div>
             <div class="guide-card">
               <h4 class="guide-card-title">Precision Annotations (Constant Width)</h4>
-              <p class="guide-card-desc">Toggle <strong>Box</strong>, <strong>Underline</strong> (auto-horizontal; hold <kbd>Shift</kbd> for angled), <strong>Arrow</strong>, or <strong>Text</strong> on to draw across the scan, OCR text, or spanning between them, and click again (or press <kbd>Esc</kbd>) to turn it off. Click any existing mark in any mode to drag, resize handles, double-click text to edit, recolor, or delete.</p>
+              <p class="guide-card-desc">Toggle <strong>Box</strong>, <strong>Underline</strong> (auto-horizontal; hold <kbd>Shift</kbd> for angled), <strong>Arrow</strong>, <strong>Text</strong>, or <strong>U+ Chars</strong> (Unicode codepoint &amp; short-name card) on to annotate the scan, OCR text, or across both, and click again (or press <kbd>Esc</kbd>) to turn off. Click any mark in any mode to move, resize, pull the middle diamond on arrows or lines to curve (double-click to straighten), edit, recolor, or delete.</p>
             </div>
             <div class="guide-card">
               <h4 class="guide-card-title">Ultra-Short Permalinks</h4>
@@ -19354,7 +20291,25 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         setTimeout(() => syncQueryFromInput(false), 40);
       }
     });
-    elQueryInput.addEventListener('focus', () => syncQueryFromInput(false));
+    const defaultSearchPlaceholder = elQueryInput.placeholder;
+    const searchMozhi = bindMozhiToggle({
+      input: elQueryInput,
+      btn: elBtnSearchMozhi,
+      storageKey: STORAGE_KEY_MOZHI_SEARCH,
+      eagerIfEnabled: false,
+      onToggle: (on) => {
+        elQueryInput.placeholder = on
+          ? 'Mozhi 2 Malayalam typing ON (e.g. malayaaLam → മലയാളം, \\word for English)…'
+          : defaultSearchPlaceholder;
+      },
+      onError: (err) => {
+        showToast((err && err.message) || 'Could not load Mozhi 2 typing');
+      },
+    });
+    elQueryInput.addEventListener('focus', () => {
+      if (searchMozhi.isEnabled()) searchMozhi.ensureLoaded();
+      syncQueryFromInput(false);
+    });
     elQueryInput.addEventListener('blur', scheduleQuerySync);
     window.addEventListener('pageshow', () => {
       syncQueryFromInput(false);
@@ -19372,6 +20327,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     startQuerySyncPoll();
 
     elBtnClear.addEventListener('click', () => {
+      searchMozhi.reset();
       elQueryInput.value = '';
       runRealtimeParse('');
       elQueryInput.focus();
