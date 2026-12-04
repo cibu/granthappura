@@ -3902,7 +3902,7 @@ html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
 
 .doc-annot-svg.is-text-mode {
   pointer-events: all;
-  cursor: text;
+  cursor: default;
 }
 
 .doc-text-close-btn {
@@ -4077,7 +4077,12 @@ html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
 }
 
 .doc-stage-row.is-annot-text {
-  cursor: text;
+  cursor: default;
+}
+
+.doc-stage-row.is-annot-text .doc-ocr-body {
+  cursor: default;
+  user-select: none;
 }
 
 .doc-stage-row.is-resizing {
