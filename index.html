@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#faf7f2" />
-  <title>Granthappura · ഗ്രന്ഥപ്പുര Archive Search</title>
+  <title>Granthappura Viewer · ഗ്രന്ഥപ്പുര</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -537,7 +537,7 @@ a:hover {
   background: var(--paper);
 }
 
-/* Sample Queries: single line with smooth horizontal scroll */
+/* Sample Queries: single line with smooth horizontal scroll & right-edge fade */
 .examples-row {
   display: flex;
   align-items: center;
@@ -548,6 +548,9 @@ a:hover {
   scrollbar-width: none;
   width: 100%;
   min-height: 30px;
+  padding-right: 16px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 18px), transparent 100%);
   font-family: var(--font-body);
 }
 
@@ -740,7 +743,6 @@ a:hover {
 .chart-card {
   background: var(--white);
   border: 1px solid var(--line);
-  border-top: 2px solid var(--teal);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
   padding: 8px 12px 8px;
@@ -920,7 +922,11 @@ a:hover {
 }
 
 .timeline-svg .tl-fg {
-  transition: opacity 0.14s ease;
+  transition: opacity 0.14s ease, filter 0.12s ease;
+}
+
+.timeline-svg .tl-fg:hover {
+  filter: brightness(1.12);
 }
 
 .timeline-svg.is-brushed .tl-fg {
@@ -977,6 +983,8 @@ a:hover {
 
 .btn-timeline-reset {
   appearance: none;
+  display: none;
+  align-items: center;
   border: 1px solid var(--teal-border);
   background: var(--teal-l);
   color: var(--teal-d);
@@ -988,16 +996,11 @@ a:hover {
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 
 .btn-timeline-reset.is-visible {
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
+  display: inline-flex;
 }
 
 .btn-timeline-reset:hover {
@@ -1014,6 +1017,32 @@ a:hover {
   font-variant-numeric: tabular-nums;
   color: var(--soft);
   padding: 0 2px;
+}
+
+.timeline-axis.is-positioned {
+  position: relative;
+  display: block;
+  height: 16px;
+  padding: 0;
+}
+
+.timeline-axis.is-positioned .tl-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  line-height: 16px;
+}
+
+.timeline-axis.is-positioned .tl-tick.is-first {
+  left: 0;
+  transform: none;
+}
+
+.timeline-axis.is-positioned .tl-tick.is-last {
+  right: 0;
+  left: auto;
+  transform: none;
 }
 
 .timeline-axis.is-zoomed-grid {
@@ -1044,8 +1073,8 @@ a:hover {
 }
 
 .donut-svg-wrap {
-  width: 118px;
-  height: 118px;
+  width: 112px;
+  height: 112px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -1053,8 +1082,8 @@ a:hover {
 }
 
 .donut-svg {
-  width: 102px;
-  height: 102px;
+  width: 112px;
+  height: 112px;
   overflow: visible;
   display: block;
 }
@@ -1088,14 +1117,14 @@ a:hover {
 
 .donut-center-val {
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   fill: var(--ink);
 }
 
 .donut-center-sub {
   font-family: var(--font-body);
-  font-size: 9.5px;
+  font-size: 10.5px;
   fill: var(--soft);
 }
 
@@ -1214,11 +1243,11 @@ a:hover {
 .mosaic-ribbon {
   display: flex;
   width: 100%;
-  height: 15px;
+  height: 9px;
   gap: 2px;
-  padding: 2px;
-  background: var(--tint);
-  border: 1px solid var(--line);
+  padding: 0;
+  background: transparent;
+  border: none;
   border-radius: var(--radius);
   flex-shrink: 0;
 }
@@ -1262,8 +1291,8 @@ a:hover {
 .mosaic-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 6px;
-  max-height: 96px;
+  gap: 2px 6px;
+  max-height: 104px;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-right: 3px;
@@ -1284,14 +1313,14 @@ a:hover {
 .mosaic-tile {
   appearance: none;
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: 7px minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 5px;
-  padding: 4px 6px 5px 8px;
-  border: 1px solid var(--line);
+  gap: 6px;
+  padding: 2.5px 5px;
+  border: 1px solid transparent;
   border-radius: var(--radius);
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
   font-family: var(--font-body);
   cursor: pointer;
@@ -1300,27 +1329,21 @@ a:hover {
   transition: background-color 0.1s ease, border-color 0.1s ease;
 }
 
-.mosaic-tile-accent {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
+.mosaic-tile-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
-.mosaic-tile-bar {
-  position: absolute;
-  left: 3px;
-  bottom: 0;
-  height: 2px;
-  opacity: 0.55;
-  pointer-events: none;
+.mosaic-tile.is-excluded .mosaic-tile-dot {
+  opacity: 0.45;
 }
 
 .mosaic-tile:hover,
 .mosaic-tile.is-hovered {
   background: var(--tint);
-  border-color: var(--line-strong);
+  border-color: transparent;
 }
 
 .mosaic-tile.is-selected {
@@ -1410,7 +1433,7 @@ a:hover {
 }
 
 .hbar-row.has-span {
-  grid-template-columns: minmax(108px, 1.28fr) 0.62fr 54px 28px;
+  grid-template-columns: minmax(104px, 1.25fr) 0.62fr 54px minmax(28px, auto);
   gap: 5px;
 }
 
@@ -1470,10 +1493,10 @@ a:hover {
 .hbar-track {
   display: block;
   width: 100%;
-  height: 8px;
+  height: 6px;
   border-radius: 2px;
   background: var(--tint);
-  border: 1px solid var(--line);
+  border: none;
   overflow: hidden;
 }
 
@@ -1721,21 +1744,17 @@ a:hover {
 }
 
 .results-table thead th {
-  background: var(--ink);
-  color: var(--white);
+  background: var(--tint);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 700;
   padding: 9px 13px;
   border-bottom: 2px solid var(--ink);
-  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: none;
   user-select: none;
   white-space: nowrap;
   vertical-align: middle;
-}
-
-.results-table thead th:last-child {
-  border-right: 0;
 }
 
 .results-table thead th.sortable {
@@ -1744,11 +1763,11 @@ a:hover {
 }
 
 .results-table thead th.sortable:hover {
-  background: #253854;
+  background: color-mix(in srgb, var(--line) 42%, var(--tint));
 }
 
 .results-table thead th.is-sorted {
-  background: #243957;
+  background: color-mix(in srgb, var(--teal-l) 58%, var(--tint));
 }
 
 .sort-ind {
@@ -1766,22 +1785,22 @@ a:hover {
 }
 
 .results-table thead th.is-sorted .sort-ind {
-  color: var(--saff);
+  color: var(--teal-d);
 }
 
 [data-theme="dark"] .results-table thead th {
-  background: #0b1220;
-  color: #e6edf7;
-  border-bottom-color: var(--line);
-  border-right-color: var(--line);
+  background: var(--tint);
+  color: var(--ink);
+  border-bottom: 2px solid var(--line-strong);
+  border-right: none;
 }
 
 [data-theme="dark"] .results-table thead th.sortable:hover {
-  background: #142138;
+  background: color-mix(in srgb, var(--line-strong) 45%, var(--tint));
 }
 
 [data-theme="dark"] .results-table thead th.is-sorted {
-  background: #1b2c4a;
+  background: color-mix(in srgb, var(--teal-l) 65%, var(--tint));
 }
 
 .results-table td {
@@ -2012,10 +2031,10 @@ mark.match-hl {
 .badge-lang {
   display: inline-block;
   font-family: var(--font-body);
-  font-size: 11.5px;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--tint) 68%, transparent);
+  font-size: 12px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
   border: none;
   color: var(--soft);
 }
@@ -2360,9 +2379,14 @@ mark.match-hl {
   box-shadow: 0 3px 0 -1px var(--white), 0 4px 0 -1px var(--line-strong), var(--shadow-sm);
 }
 
+.book-card.is-series-card:hover {
+  box-shadow: 0 3px 0 -1px var(--white), 0 4px 0 -1px var(--teal-border), var(--shadow);
+}
+
 .cover-box {
   aspect-ratio: 3 / 4;
   background: var(--tint);
+  padding: 7px;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -2373,34 +2397,42 @@ mark.match-hl {
 .cover-box img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(14, 21, 34, 0.14);
   display: block;
 }
 
 .cover-fallback {
-  padding: 16px;
+  width: 100%;
+  height: 100%;
+  padding: 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--paper) 65%, var(--white));
   text-align: center;
   font-family: var(--font-title);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--soft);
   line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 5;
-  -webkit-box-orient: vertical;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
+  word-break: break-word;
 }
 
 .cover-year-pill {
   position: absolute;
   top: 7px;
   left: 7px;
-  background: rgba(27, 42, 65, 0.88);
+  background: rgba(22, 33, 58, 0.78);
   color: #faf7f2;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  padding: 1px 6px;
+  padding: 1px 5px;
   border-radius: 2px;
 }
 
@@ -2408,15 +2440,15 @@ mark.match-hl {
   position: absolute;
   bottom: 7px;
   right: 7px;
-  background: var(--saff);
+  background: color-mix(in srgb, var(--saff) 90%, var(--white));
   color: #16213a;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  padding: 1px 7px;
+  padding: 1px 6px;
   border-radius: 2px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
 }
 
 .card-body {
@@ -2452,8 +2484,16 @@ mark.match-hl {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   font-size: 11.5px;
   color: var(--mute);
+}
+
+.card-foot > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .load-more-row {
@@ -2971,10 +3011,10 @@ mark.match-hl {
   display: inline-block;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11.5px;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--tint) 68%, transparent);
+  font-size: 12px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
   border: none;
   color: var(--soft);
 }
@@ -3734,8 +3774,9 @@ mark.match-hl {
   --char-accent: #d63333;
   position: absolute;
   pointer-events: auto;
-  min-width: 244px;
-  max-width: min(344px, calc(100% - 16px));
+  width: max-content;
+  min-width: 136px;
+  max-width: min(360px, calc(100% - 16px));
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-md);
@@ -3764,13 +3805,14 @@ mark.match-hl {
 
 .doc-char-win.is-editing {
   z-index: 22;
-  min-width: 268px;
+  min-width: 224px;
   border: 1.5px solid var(--char-accent);
   box-shadow: var(--shadow-md);
 }
 
 .doc-char-win.is-note-mode {
-  min-width: 248px;
+  width: 248px;
+  min-width: 236px;
 }
 
 .doc-char-win.is-note-mode .doc-char-win-count,
@@ -3840,6 +3882,7 @@ mark.match-hl {
   font-size: 13px;
   font-weight: 700;
   color: var(--ink);
+  max-width: 96px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3872,6 +3915,9 @@ mark.match-hl {
 }
 
 .doc-char-win-input-wrap {
+  width: 0;
+  min-width: 100%;
+  box-sizing: border-box;
   padding: 6px 7px 4px;
   background: var(--white);
 }
@@ -3889,7 +3935,7 @@ mark.match-hl {
   min-height: 46px;
   max-height: 220px;
   overflow-y: auto;
-  padding: 3px 6px 4px;
+  padding: 3px 10px 4px 6px;
   background: var(--white);
   cursor: pointer;
   scrollbar-width: thin;
@@ -3987,6 +4033,9 @@ mark.match-hl {
 }
 
 .doc-text-char-empty {
+  width: 0;
+  min-width: 100%;
+  box-sizing: border-box;
   padding: 6px 8px;
   font-size: 11.5px;
   color: var(--mute);
@@ -4294,7 +4343,8 @@ mark.match-hl {
 .ocr-char-popover {
   position: fixed;
   z-index: 1200;
-  min-width: 240px;
+  width: max-content;
+  min-width: 152px;
   max-width: min(360px, calc(100vw - 24px));
   max-height: min(320px, calc(100vh - 32px));
   display: flex;
@@ -4391,14 +4441,14 @@ mark.match-hl {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 4px 6px 6px;
+  padding: 4px 10px 6px 6px;
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
 }
 
 .ocr-char-row {
   display: grid;
-  grid-template-columns: 36px 56px 1fr;
+  grid-template-columns: 30px 46px minmax(0, 1fr);
   align-items: center;
   gap: 6px;
   padding: 2px 4px;
@@ -4455,7 +4505,9 @@ mark.match-hl {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--ink);
-  overflow-wrap: anywhere;
+  min-width: 0;
+  padding-right: 4px;
+  overflow-wrap: break-word;
 }
 
 .ocr-region {
@@ -5603,12 +5655,12 @@ mark.match-hl {
   }
 
   .site-title {
-    font-size: 20px;
-    gap: 6px;
+    font-size: 18px;
+    gap: 5px;
   }
 
   .brand-ml {
-    font-size: 16.5px;
+    font-size: 15.5px;
   }
 
   .header-actions .btn-label,
@@ -5639,12 +5691,6 @@ mark.match-hl {
     gap: 6px;
   }
 
-  .examples-row {
-    padding-right: 14px;
-    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 18px), transparent 100%);
-    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 18px), transparent 100%);
-  }
-
   .charts-grid {
     grid-template-columns: 1fr;
     gap: 8px;
@@ -5660,63 +5706,64 @@ mark.match-hl {
 
   .charts-grid .chart-card {
     display: none;
-    height: auto;
+    height: 196px;
   }
 
   .charts-grid[data-mobile-tab="0"] .chart-card[data-mobile-panel="0"],
   .charts-grid[data-mobile-tab="1"] .chart-card[data-mobile-panel="1"],
   .charts-grid[data-mobile-tab="2"] .chart-card[data-mobile-panel="2"] {
     display: flex;
+    height: 196px;
   }
 
-  .charts-grid[data-mobile-tab="0"] .chart-card[data-mobile-panel="0"] {
-    height: 158px;
+  .charts-grid .timeline-svg {
+    height: 112px;
   }
 
   .mosaic-grid {
-    max-height: 156px;
+    max-height: 126px;
   }
 
   .donut-legend,
   .bar-chart-wrap {
-    max-height: 156px;
-  }
-
-  .mosaic-tile-bar {
-    display: none;
+    max-height: 140px;
   }
 
   .mosaic-tile {
-    min-height: 32px;
-    padding: 4px 7px;
+    min-height: 30px;
+    padding: 3px 6px;
   }
 
   .results-controls {
     gap: 6px;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    width: 100%;
   }
 
   .results-sort-wrap {
     display: inline-flex;
+    flex: 1 1 132px;
+    min-width: 0;
   }
 
   .ctrl-sort-compact {
-    height: 30px;
+    height: 32px;
     font-size: 12px;
-    padding: 0 5px;
-    width: 126px;
+    padding: 0 6px;
+    width: 100%;
+    min-width: 122px;
   }
 
   .results-controls .toolbar-toggle {
-    padding: 0 6px;
+    padding: 0 8px;
     font-size: 12px;
     gap: 4px;
     white-space: nowrap;
   }
 
   .results-controls .view-btn {
-    padding: 0 7px;
-    font-size: 11.5px;
+    padding: 0 8px;
+    font-size: 12px;
     gap: 3px;
   }
 
@@ -5776,14 +5823,15 @@ mark.match-hl {
     width: auto;
     order: 1;
     font-size: 13px;
-    padding: 1px 6px;
-    border-radius: var(--radius);
-    background: var(--tint);
-    border: 1px solid var(--line);
-    color: var(--teal-d);
+    font-weight: 700;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    color: var(--ink);
   }
   .results-table tbody tr.series-child-row td.col-year {
-    padding-left: 6px;
+    padding-left: 0;
   }
   .results-table tbody tr.series-child-row td.col-year::before,
   .results-table tbody tr.series-run-row td::before {
@@ -7043,6 +7091,15 @@ mark.match-hl {
     min-height: 36px;
     padding: 0 10px;
   }
+
+  .charts-slot-toggle,
+  .example-pill,
+  .ctrl-sort-compact,
+  .results-controls .toolbar-toggle,
+  .results-controls .view-btn {
+    min-height: 36px;
+    height: auto;
+  }
 }
 
 /* Reduced motion preference: disable infinite animations and transform transitions */
@@ -7090,7 +7147,7 @@ mark.match-hl {
       <div class="header-top-row">
         <div class="header-brand">
           <h1 class="site-title">
-            Granthappura <span class="brand-ml">ഗ്രന്ഥപ്പുര</span>
+            Granthappura Viewer <span class="brand-ml">ഗ്രന്ഥപ്പുര</span>
           </h1>
           <span id="catalog-meta-line" class="catalog-meta-inline">Loading archive…</span>
         </div>
@@ -7222,7 +7279,7 @@ mark.match-hl {
             </div>
           </div>
           <div class="timeline-stage">
-            <svg id="timeline-svg" class="timeline-svg" viewBox="0 0 760 92" preserveAspectRatio="none" role="img" aria-label="Items by publication year"></svg>
+            <svg id="timeline-svg" class="timeline-svg" viewBox="0 0 520 76" role="img" aria-label="Items by publication year"></svg>
             <div class="timeline-milestones" id="timeline-milestones" aria-label="Historical print milestones"></div>
             <div class="timeline-axis" id="timeline-axis" aria-hidden="true">
               <span>1770</span><span>1820</span><span>1870</span><span>1920</span><span>1970</span><span>2025</span>
@@ -7333,7 +7390,7 @@ mark.match-hl {
 
     <footer class="footer">
       <span>
-        Archive data from <a href="https://gpura.org" target="_blank" rel="noopener noreferrer">Granthappura (gpura.org)</a> · Indic Digital Archive Foundation
+        Unofficial viewer · Archive data from <a href="https://gpura.org" target="_blank" rel="noopener noreferrer">Granthappura (gpura.org)</a> · Indic Digital Archive Foundation
       </span>
       <span class="footer-right">
         <span id="footer-sync-note">Kerala Digital Archive</span>
@@ -7362,9 +7419,9 @@ mark.match-hl {
         </div>
         <div class="modal-bar-right">
           <div class="modal-nav" id="modal-nav">
-            <button type="button" id="modal-prev" class="modal-nav-btn" title="Previous record (←)" aria-label="Previous record">‹</button>
+            <button type="button" id="modal-prev" class="modal-nav-btn" title="Previous record (Shift+←)" aria-label="Previous record">‹</button>
             <span class="modal-pos" id="modal-pos"></span>
-            <button type="button" id="modal-next" class="modal-nav-btn" title="Next record (→)" aria-label="Next record">›</button>
+            <button type="button" id="modal-next" class="modal-nav-btn" title="Next record (Shift+→)" aria-label="Next record">›</button>
           </div>
           <button type="button" id="modal-close" class="modal-close" aria-label="Close details">×</button>
         </div>
@@ -7380,7 +7437,7 @@ mark.match-hl {
     <div class="item-modal guide-modal">
       <div class="panel-stripe stripe-saff" aria-hidden="true"></div>
       <div class="modal-bar guide-modal-bar">
-        <span class="modal-eyebrow" id="guide-modal-heading">User Guide · ഗ്രന്ഥപ്പുര</span>
+        <span class="modal-eyebrow" id="guide-modal-heading">User Guide · Granthappura Viewer</span>
         <div class="modal-bar-right">
           <span class="guide-kbd-hint">Press <kbd>?</kbd> anytime</span>
           <button type="button" id="guide-close" class="modal-close" aria-label="Close user guide">×</button>
@@ -10350,12 +10407,96 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     return typeof s === 'string' ? s.length : 0;
   }
 
+  /**
+   * Computes a prioritized, deduplicated list of 0-based page indices to
+   * prefetch asynchronously in the background while the user reads `activeIdx`.
+   *
+   * Strategy:
+   * - Honors `saveData` (returns empty plan) and throttles on slow connections.
+   * - Prioritizes next/previous OCR search hit pages when document search is active.
+   * - Follows browsing momentum (`direction`: +1 forward -> [+1, +2, -1, +3, +4, -2];
+   *   -1 backward -> [-1, -2, +1, -3, -4, +2]).
+   * - Adds nearest OCR-bearing neighbors for partial-OCR books if budget remains.
+   *
+   * Example:
+   *   computePrefetchPlan({ activeIdx: 5, totalPages: 50, direction: 1 })
+   *   -> { indices: [6, 7, 4, 8, 9, 3], maxConcurrency: 2 }
+   */
+  function computePrefetchPlan(opts) {
+    const o = opts || {};
+    const total = Number(o.totalPages) || 0;
+    const active = Number(o.activeIdx);
+    if (total <= 1 || !Number.isFinite(active) || active < 0 || active >= total) {
+      return { indices: [], maxConcurrency: 0 };
+    }
+    if (o.saveData) {
+      return { indices: [], maxConcurrency: 0 };
+    }
+    const eff = String(o.effectiveType || '').toLowerCase();
+    const isSlow = eff === 'slow-2g' || eff === '2g';
+    const isMedium = eff === '3g';
+    const maxPages = Number.isFinite(o.maxPages)
+      ? Math.max(0, Math.floor(o.maxPages))
+      : isSlow
+        ? 1
+        : isMedium
+          ? 3
+          : 6;
+    const maxConcurrency = isSlow ? 1 : 2;
+    const dir = o.direction === -1 ? -1 : 1;
+
+    const out = [];
+    const seen = new Set([active]);
+    const pushIdx = (idx) => {
+      if (out.length >= maxPages) return;
+      if (!Number.isFinite(idx)) return;
+      const n = Math.floor(idx);
+      if (n < 0 || n >= total || seen.has(n)) return;
+      seen.add(n);
+      out.push(n);
+    };
+
+    // 1. Next and previous OCR search match pages when a search filter is active
+    const searchHits = Array.isArray(o.searchMatchIndices) ? o.searchMatchIndices : [];
+    if (searchHits.length > 0) {
+      let nextHit = -1;
+      let prevHit = -1;
+      for (let i = 0; i < searchHits.length; i++) {
+        const h = searchHits[i];
+        if (h > active && (nextHit < 0 || h < nextHit)) nextHit = h;
+        if (h < active && (prevHit < 0 || h > prevHit)) prevHit = h;
+      }
+      if (dir === 1) {
+        if (nextHit >= 0) pushIdx(nextHit);
+        if (prevHit >= 0) pushIdx(prevHit);
+      } else {
+        if (prevHit >= 0) pushIdx(prevHit);
+        if (nextHit >= 0) pushIdx(nextHit);
+      }
+    }
+
+    // 2. Directional lookahead + immediate backstep
+    const offsets = [dir, dir * 2, -dir, dir * 3, dir * 4, -dir * 2];
+    for (let i = 0; i < offsets.length; i++) {
+      pushIdx(active + offsets[i]);
+    }
+
+    // 3. Nearest OCR-bearing pages in partial-OCR books
+    const ocrNeighbors = Array.isArray(o.ocrNeighborIndices) ? o.ocrNeighborIndices : [];
+    for (let i = 0; i < ocrNeighbors.length; i++) {
+      pushIdx(ocrNeighbors[i]);
+    }
+
+    return { indices: out, maxConcurrency };
+  }
+
   return {
     indexOcrBookPages,
     normalizeOcrPage,
     findOcrLineAt,
     estimateOcrTypography,
     describeUnicodeChars,
+    computePrefetchPlan,
     parseOcrTeiPages,
     buildOcrSearchPagesFromJson,
     searchOcrBookPages,
@@ -10396,7 +10537,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   const PRISTINE_SINGLE_FILE_HTML = IS_SINGLE_FILE_BUILD
     ? '<!DOCTYPE html>\n' + document.documentElement.outerHTML
     : null;
-  const SINGLE_FILE_NAME = 'granthappura-smart-search.html';
+  const SINGLE_FILE_NAME = 'granthappura-viewer.html';
 
   const P = window.GpuraParser;
   let CATALOG = window.GPURA_CATALOG || {
@@ -13010,19 +13151,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   const TIMELINE_MAX = 2025;
   const TIMELINE_STEP = 5;
   const TIMELINE_BINS = Math.floor((TIMELINE_MAX - TIMELINE_MIN) / TIMELINE_STEP) + 1;
-  const TIMELINE_W = 760;
-  const TIMELINE_H = 100;
+  const TIMELINE_DEFAULT_W = 520;
+  const TIMELINE_DEFAULT_H = 76;
 
   let timelineBrush = null;
-
-  const FACET_PALETTE = [
-    'var(--teal)',
-    'var(--saff)',
-    'var(--indigo)',
-    'var(--red)',
-    'var(--green)',
-    'var(--soft)',
-  ];
 
   const SCRIPT_COLORS = {
     ml: 'var(--teal)',
@@ -13279,12 +13411,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         priority: hasCollectionInteract ? 0 : 2.5,
         hint: colSorted.length > 5 ? `${colSorted.length} sets` : '',
         total: colSource.length,
-        entries: colSorted.map(([cid, arr], idx) => ({
+        entries: colSorted.map(([cid, arr]) => ({
           key: cid,
           label: getCollectionLabel(cid),
           value: arr.length,
           items: arr,
-          color: FACET_PALETTE[idx % FACET_PALETTE.length],
+          color: 'var(--teal)',
           state: f.collections.includes(cid)
             ? 'selected'
             : f.excludeCollections.includes(cid)
@@ -13306,10 +13438,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     // 2c. Page Count -> Interactive 5-Bucket Length Histogram with Timeline Hover Brushing
     const PAGE_BUCKETS = [
       { key: 'lt30', label: 'Under 30 pp', min: 1, max: 29, color: 'var(--teal)' },
-      { key: '30_99', label: '30 to 99 pp', min: 30, max: 99, color: 'var(--saff)' },
-      { key: '100_249', label: '100 to 249 pp', min: 100, max: 249, color: 'var(--indigo)' },
-      { key: '250_499', label: '250 to 499 pp', min: 250, max: 499, color: 'var(--green)' },
-      { key: '500p', label: '500+ pp', min: 500, max: null, color: 'var(--red)' },
+      { key: '30_99', label: '30 to 99 pp', min: 30, max: 99, color: 'var(--teal)' },
+      { key: '100_249', label: '100 to 249 pp', min: 100, max: 249, color: 'var(--teal)' },
+      { key: '250_499', label: '250 to 499 pp', min: 250, max: 499, color: 'var(--teal)' },
+      { key: '500p', label: '500+ pp', min: 500, max: null, color: 'var(--teal)' },
     ];
     const pageSource = hasPagesInteract ? computePeerItems('pages') : matched;
     const pageBucketItems = PAGE_BUCKETS.map((b) => ({ ...b, items: [] }));
@@ -13404,7 +13536,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               : String(shown.length)
             : '',
         total: authorSum,
-        entries: shown.map((a, idx) => {
+        entries: shown.map((a) => {
           const k = P.phoneticKey(a.display) || a.display.toLowerCase();
           return {
             key: a.display,
@@ -13412,7 +13544,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             value: a.count,
             span: formatCompactSpan(a.minYear, a.maxYear),
             items: a.items,
-            color: FACET_PALETTE[idx % FACET_PALETTE.length],
+            color: 'var(--teal)',
             state:
               incKey && incKey === k
                 ? 'selected'
@@ -13463,13 +13595,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         priority: hasSeriesInteract ? 0 : coverage >= 0.35 ? 4 : 7,
         hint: multiSeries.length > 5 ? String(shown.length) : '',
         total: matched.length,
-        entries: shown.map((g, idx) => ({
+        entries: shown.map((g) => ({
           key: g.key,
           label: g.title,
           value: g.items.length,
           span: formatCompactSpan(g.minYear, g.maxYear),
           items: g.items,
-          color: FACET_PALETTE[(idx + 1) % FACET_PALETTE.length],
+          color: 'var(--teal)',
           state: f.seriesKey === g.key ? 'selected' : 'neutral',
         })),
         onClick: (seriesKey) => {
@@ -13563,12 +13695,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         priority: 6,
         hint: decadeSorted.length > 5 ? String(decadeSorted.length) : '',
         total: datedCount,
-        entries: decadeSorted.map(([dec, arr], idx) => ({
+        entries: decadeSorted.map(([dec, arr]) => ({
           key: String(dec),
           label: `${dec}s`,
           value: arr.length,
           items: arr,
-          color: FACET_PALETTE[idx % FACET_PALETTE.length],
+          color: 'var(--teal)',
           state: f.yearMin === dec && f.yearMax === dec + 9 ? 'selected' : 'neutral',
         })),
         onClick: (decStr) => {
@@ -13795,30 +13927,40 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
 
     const maxAll = Math.max(1, ...allCounts, ...matchCounts);
-    const chartH = 84;
-    const baseLineY = chartH + 2;
-    const slotW = TIMELINE_W / cfg.bins;
-    const gap = cfg.zoomed && cfg.bins <= 16 ? Math.min(10, slotW * 0.22) : 2.2;
+    const svgW = Math.max(240, Math.round(elTimelineSvg.clientWidth || TIMELINE_DEFAULT_W));
+    const svgH = Math.max(64, Math.round(elTimelineSvg.clientHeight || TIMELINE_DEFAULT_H));
+    elTimelineSvg.setAttribute('viewBox', `0 0 ${svgW} ${svgH}`);
+    const chartH = svgH - 8;
+    const baseLineY = svgH - 6;
+    const slotW = svgW / cfg.bins;
+    const gap = cfg.zoomed && cfg.bins <= 16 ? Math.min(10, slotW * 0.22) : Math.min(2, slotW * 0.22);
     const barW = Math.max(2, slotW - gap);
-    state.timelineRenderMeta = { cfg, upperBound, maxAll, chartH, baseLineY, slotW, gap, barW };
+    state.timelineRenderMeta = {
+      cfg,
+      upperBound,
+      maxAll,
+      chartH,
+      baseLineY,
+      slotW,
+      gap,
+      barW,
+      svgW,
+      svgH,
+      allCounts,
+      matchCounts,
+    };
 
     const f = state.filter;
     const parts = [];
 
     parts.push(
-      `<line x1="0" y1="${baseLineY}" x2="${TIMELINE_W}" y2="${baseLineY}" stroke="var(--line)" stroke-width="1" />`
+      `<line x1="0" y1="${baseLineY}" x2="${svgW}" y2="${baseLineY}" stroke="var(--line)" stroke-width="1" />`
     );
 
     for (let b = 0; b < cfg.bins; b++) {
       const binStart = cfg.min + b * cfg.step;
       const binEnd = binStart + cfg.step - 1;
       const x = (b * slotW + gap / 2).toFixed(1);
-
-      const scaleBg = cfg.zoomed
-        ? allCounts[b] / maxAll
-        : Math.sqrt(allCounts[b]) / Math.sqrt(maxAll);
-      const bgH = allCounts[b] > 0 ? Math.max(3, scaleBg * chartH) : 2;
-      const bgY = (baseLineY - bgH).toFixed(1);
       const inWindow =
         (f.yearMin === null || binEnd >= f.yearMin) &&
         (f.yearMax === null || binStart <= f.yearMax);
@@ -13826,9 +13968,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const lbl = cfg.step === 1 ? String(binStart) : `${binStart} to ${binEnd}`;
       const tip = `${lbl}: ${matchCounts[b]} shown (${allCounts[b]} in scope)`;
 
-      parts.push(
-        `<rect x="${x}" y="${bgY}" width="${barW.toFixed(1)}" height="${bgH.toFixed(1)}" rx="1.8" fill="var(--bar-bg)" opacity="${inWindow ? '0.78' : '0.32'}" data-b="${b}" data-bstart="${binStart}" data-bend="${binEnd}" data-all="${allCounts[b]}" data-match="${matchCounts[b]}"><title>${tip}</title></rect>`
-      );
+      if (allCounts[b] > 0) {
+        const scaleBg = cfg.zoomed
+          ? allCounts[b] / maxAll
+          : Math.sqrt(allCounts[b]) / Math.sqrt(maxAll);
+        const bgH = Math.max(3, scaleBg * chartH);
+        const bgY = (baseLineY - bgH).toFixed(1);
+        parts.push(
+          `<rect x="${x}" y="${bgY}" width="${barW.toFixed(1)}" height="${bgH.toFixed(1)}" rx="1.5" fill="var(--bar-bg)" opacity="${inWindow ? '0.78' : '0.32'}" data-b="${b}" data-bstart="${binStart}" data-bend="${binEnd}" data-all="${allCounts[b]}" data-match="${matchCounts[b]}"><title>${tip}</title></rect>`
+        );
+      }
 
       if (matchCounts[b] > 0) {
         const scaleFg = cfg.zoomed
@@ -13837,7 +13986,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const fgH = Math.max(4, scaleFg * chartH);
         const fgY = (baseLineY - fgH).toFixed(1);
         parts.push(
-          `<rect class="tl-fg" x="${x}" y="${fgY}" width="${barW.toFixed(1)}" height="${fgH.toFixed(1)}" rx="1.8" fill="var(--bar-active)" data-b="${b}" data-bstart="${binStart}" data-bend="${binEnd}" data-all="${allCounts[b]}" data-match="${matchCounts[b]}"><title>${tip}</title></rect>`
+          `<rect class="tl-fg" x="${x}" y="${fgY}" width="${barW.toFixed(1)}" height="${fgH.toFixed(1)}" rx="1.5" fill="var(--bar-active)" data-b="${b}" data-bstart="${binStart}" data-bend="${binEnd}" data-all="${allCounts[b]}" data-match="${matchCounts[b]}"><title>${tip}</title></rect>`
         );
       }
     }
@@ -13864,15 +14013,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         elTimelineMilestones.innerHTML = TIMELINE_MILESTONES.map((ms) => {
           const frac = (ms.year - cfg.min) / (upperBound - cfg.min + 1);
           const pct = Math.max(1.2, Math.min(98.8, frac * 100));
-          return `<button type="button" class="tl-milestone" style="left:${pct.toFixed(2)}%" data-milestone-year="${ms.year}" data-milestone-label="${escapeHtml(ms.label)}" data-milestone-x="${(frac * TIMELINE_W).toFixed(1)}" title="${escapeHtml(ms.label)} (click to zoom)" aria-label="${escapeHtml(ms.label)}"></button>`;
+          return `<button type="button" class="tl-milestone" style="left:${pct.toFixed(2)}%" data-milestone-year="${ms.year}" data-milestone-label="${escapeHtml(ms.label)}" data-milestone-x="${(frac * svgW).toFixed(1)}" title="${escapeHtml(ms.label)} (click to zoom)" aria-label="${escapeHtml(ms.label)}"></button>`;
         }).join('');
       } else {
         elTimelineMilestones.innerHTML = '';
       }
     }
 
-    // Dynamic axis ticks: show every year beneath zoomed narrow bars, or ~6 clean ticks
+    // Dynamic axis ticks: show every year beneath zoomed narrow bars, or bin-accurate ticks
     if (cfg.zoomed && cfg.bins <= 14) {
+      elTimelineAxis.classList.remove('is-positioned');
       elTimelineAxis.classList.add('is-zoomed-grid');
       elTimelineAxis.style.gridTemplateColumns = `repeat(${cfg.bins}, 1fr)`;
       const ticks = [];
@@ -13884,7 +14034,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
       elTimelineAxis.innerHTML = ticks.join('');
     } else if (cfg.zoomed) {
-      elTimelineAxis.classList.remove('is-zoomed-grid');
+      elTimelineAxis.classList.remove('is-zoomed-grid', 'is-positioned');
       elTimelineAxis.style.gridTemplateColumns = '';
       const count = 6;
       const ticks = [];
@@ -13895,9 +14045,18 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       elTimelineAxis.innerHTML = ticks.join('');
     } else {
       elTimelineAxis.classList.remove('is-zoomed-grid');
+      elTimelineAxis.classList.add('is-positioned');
       elTimelineAxis.style.gridTemplateColumns = '';
-      elTimelineAxis.innerHTML =
-        '<span>1770</span><span>1820</span><span>1870</span><span>1920</span><span>1970</span><span>2025</span>';
+      const span = upperBound - cfg.min + 1;
+      const overviewYears = [1770, 1820, 1870, 1920, 1970, 2025];
+      elTimelineAxis.innerHTML = overviewYears
+        .map((yr, idx) => {
+          if (idx === 0) return `<span class="tl-tick is-first">${yr}</span>`;
+          if (idx === overviewYears.length - 1) return `<span class="tl-tick is-last">${yr}</span>`;
+          const pct = (((yr - cfg.min) / span) * 100).toFixed(2);
+          return `<span class="tl-tick" style="left:${pct}%">${yr}</span>`;
+        })
+        .join('');
     }
   }
 
@@ -13939,7 +14098,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const h = Math.max(4, scale * chartH);
       const y = (baseLineY - h).toFixed(1);
       rects.push(
-        `<rect x="${x}" y="${y}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="1.8" fill="var(--saff)" />`
+        `<rect x="${x}" y="${y}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="var(--saff)" />`
       );
     }
 
@@ -14051,11 +14210,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       });
     }
 
-    // Visual angle allocation with tiny clickable floor (6.5 deg) so small
-    // languages like Sanskrit/Hindi remain crisp clickable arcs while true
-    // percentages are always displayed in the center callout & legend.
+    // Normalize slice angles against the sum of slice values (not unique item count)
+    // so multi-language records never push the ring past 360 degrees, while true
+    // percentages of unique items remain displayed in the center callout & legend.
+    const sliceTotal = Math.max(1, ringSlices.reduce((s, x) => s + x.value, 0));
     const MIN_DEG = ringSlices.length > 1 ? 6.5 : 360;
-    const rawDegs = ringSlices.map((s) => (s.value / total) * 360);
+    const rawDegs = ringSlices.map((s) => (s.value / sliceTotal) * 360);
     let deficit = 0;
     const degs = rawDegs.map((d) => {
       if (d < MIN_DEG) {
@@ -14074,11 +14234,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         }
       }
     }
+    const degSum = degs.reduce((sum, d) => sum + d, 0);
+    if (degSum > 0 && Math.abs(degSum - 360) > 0.01) {
+      const k = 360 / degSum;
+      for (let i = 0; i < degs.length; i++) degs[i] *= k;
+    }
 
-    const cx = 64;
-    const cy = 64;
-    const rOut = 50;
-    const rIn = 29;
+    const cx = 56;
+    const cy = 56;
+    const rOut = 48;
+    const rIn = 34;
     let angle = -Math.PI / 2;
     const slicePaths = [];
 
@@ -14134,11 +14299,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     container.innerHTML = `
       <div class="donut-layout">
         <div class="donut-svg-wrap">
-          <svg class="donut-svg" viewBox="0 0 128 128" role="img" aria-label="${escapeHtml(spec.title)} distribution">
+          <svg class="donut-svg" viewBox="0 0 112 112" role="img" aria-label="${escapeHtml(spec.title)} distribution">
             ${slicePaths.join('')}
             <g class="donut-center" pointer-events="none">
-              <text class="donut-center-val" x="64" y="62" text-anchor="middle">${escapeHtml(defaultCenterVal)}</text>
-              <text class="donut-center-sub" x="64" y="75" text-anchor="middle">${escapeHtml(defaultCenterSub)}</text>
+              <text class="donut-center-val" x="56" y="54" text-anchor="middle">${escapeHtml(defaultCenterVal)}</text>
+              <text class="donut-center-sub" x="56" y="67" text-anchor="middle">${escapeHtml(defaultCenterSub)}</text>
             </g>
           </svg>
         </div>
@@ -14260,13 +14425,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         ]
           .filter(Boolean)
           .join(' ');
-        const barPct = Math.max(4, Math.round((e.value / maxVal) * 100));
         const pct = formatPct(e.value, total);
         const cue = formatFacetActionCue(e.state, spec.isThreeState !== false);
         return `
           <button type="button" class="${cls}" data-key="${escapeHtml(e.key)}" title="${escapeHtml(e.label)}: ${e.value.toLocaleString()} (${pct}) · ${cue}">
-            <span class="mosaic-tile-accent" style="background:${e.color}"></span>
-            <span class="mosaic-tile-bar" style="width:${barPct}%;background:${e.color}"></span>
+            <span class="mosaic-tile-dot" style="background:${e.color}"></span>
             <span class="mosaic-tile-label">${formatScriptHtml(e.label)}</span>
             <span class="mosaic-tile-val">${e.value.toLocaleString()}</span>
           </button>
@@ -16114,7 +16277,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     let pdfUseNative = false;
     let activeIdx = 0; // 0-based requested/selected page index
     let displayedIdx = -1; // 0-based page index currently rendered on screen
+    let browseDir = 1; // +1 forward, -1 backward browsing momentum for smart prefetch
     let iiifLoadSeq = 0;
+    let iiifLoadingActive = false;
+    let iiifPrefetchSeq = 0;
+    let iiifPrefetchTimer = null;
+    let iiifPrefetchActiveCount = 0;
+    let thumbHoverTimer = null;
+    const IIIF_CACHE_MAX = 16;
+    const iiifImgCache = new Map(); // url -> { img, idx, res } (decoded in RAM)
+    const iiifInflight = new Map(); // url -> Promise<HTMLImageElement>
     let zoomPct =
       (deepLink && deepLink.zoom) || (resumeView && resumeView.zoom) || 100;
     const desiredIiifRes = (pct) => (pct >= 300 ? Infinity : pct >= 140 ? 2400 : 1100);
@@ -16124,6 +16296,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     let pdfDoc = null;
     let pdfLoadingPromise = null;
     let pdfRenderTask = null;
+    let pdfPrefetchTask = null;
+    let pdfPrefetchTimer = null;
+    let pdfPrefetchSeq = 0;
+    const PDF_CACHE_MAX = 6;
+    const pdfCanvasCache = new Map(); // "idx:desiredPxW" -> { idx, canvas, baseW, baseH }
     let pdfRenderSeq = 0;
     let pdfCanvasRenderTimer = null;
     let lastPdfRenderKey = '';
@@ -16227,12 +16404,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           <div class="iiif-zoom-bar">
             <div class="doc-bar-nav-group">
               <div class="iiif-zoom-nav">
-                <button type="button" class="modal-nav-btn" id="iiif-prev" aria-label="Previous page">‹</button>
+                <button type="button" class="modal-nav-btn" id="iiif-prev" title="Previous page (←)" aria-label="Previous page">‹</button>
                 <span class="doc-page-jump">
                   <input type="number" id="doc-page-input" class="doc-page-input" min="1" max="${Math.max(1, totalPages)}" value="1" aria-label="Jump to page number" />
                   <span class="doc-page-total" id="doc-page-total">/ ${totalPages || '…'}</span>
                 </span>
-                <button type="button" class="modal-nav-btn" id="iiif-next" aria-label="Next page">›</button>
+                <button type="button" class="modal-nav-btn" id="iiif-next" title="Next page (→)" aria-label="Next page">›</button>
               </div>
               ${
                 hasIiif && hasPdf
@@ -16456,13 +16633,23 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const ocrHoverBox = container.querySelector('#doc-ocr-box-hover');
     const ocrSelectedBox = container.querySelector('#doc-ocr-box-selected');
 
-    const showPageLoader = (msg) => {
-      if (pageLoaderTextEl && msg) pageLoaderTextEl.textContent = msg;
-      if (pageLoaderEl) pageLoaderEl.classList.remove('is-hidden');
-      if (surfaceEl) surfaceEl.classList.add('is-page-loading');
+    let pageLoaderTimer = null;
+    const showPageLoader = (msg, immediate = false) => {
+      clearTimeout(pageLoaderTimer);
+      const reveal = () => {
+        pageLoaderTimer = null;
+        if (destroyed) return;
+        if (pageLoaderTextEl && msg) pageLoaderTextEl.textContent = msg;
+        if (pageLoaderEl) pageLoaderEl.classList.remove('is-hidden');
+        if (surfaceEl) surfaceEl.classList.add('is-page-loading');
+      };
+      if (immediate) reveal();
+      else pageLoaderTimer = setTimeout(reveal, 90);
     };
 
     const hidePageLoader = () => {
+      clearTimeout(pageLoaderTimer);
+      pageLoaderTimer = null;
       if (pageLoaderEl) pageLoaderEl.classList.add('is-hidden');
       if (surfaceEl) surfaceEl.classList.remove('is-page-loading');
     };
@@ -19446,17 +19633,143 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     };
 
+    const getNetworkHints = () => {
+      const conn =
+        typeof navigator !== 'undefined' &&
+        (navigator.connection || navigator.mozConnection || navigator.webkitConnection);
+      return {
+        saveData: Boolean(conn && conn.saveData),
+        effectiveType: (conn && conn.effectiveType) || '',
+      };
+    };
+
+    const putPdfCanvasCache = (renderKey, entry) => {
+      if (pdfCanvasCache.has(renderKey)) pdfCanvasCache.delete(renderKey);
+      pdfCanvasCache.set(renderKey, entry);
+      while (pdfCanvasCache.size > PDF_CACHE_MAX) {
+        let farKey = null;
+        let farDist = -1;
+        pdfCanvasCache.forEach((val, k) => {
+          const d = Math.abs(val.idx - activeIdx);
+          if (d > farDist) {
+            farDist = d;
+            farKey = k;
+          }
+        });
+        if (!farKey) break;
+        const victim = pdfCanvasCache.get(farKey);
+        if (victim && victim.canvas) {
+          victim.canvas.width = 0;
+          victim.canvas.height = 0;
+        }
+        pdfCanvasCache.delete(farKey);
+      }
+    };
+
+    const cancelPdfPrefetch = () => {
+      pdfPrefetchSeq++;
+      clearTimeout(pdfPrefetchTimer);
+      pdfPrefetchTimer = null;
+      if (pdfPrefetchTask) {
+        try {
+          pdfPrefetchTask.cancel();
+        } catch (_) {}
+        pdfPrefetchTask = null;
+      }
+    };
+
+    const schedulePdfPrefetch = (desiredPxW) => {
+      cancelPdfPrefetch();
+      if (destroyed || mode !== 'pdf' || pdfUseNative || !pdfDoc || totalPages <= 1) return;
+      const net = getNetworkHints();
+      const plan = P.computePrefetchPlan({
+        activeIdx,
+        totalPages,
+        direction: browseDir,
+        maxPages: 3,
+        saveData: net.saveData,
+        effectiveType: net.effectiveType,
+      });
+      if (!plan.indices.length) return;
+      const myPrefetchSeq = pdfPrefetchSeq;
+      pdfPrefetchTimer = setTimeout(() => {
+        pdfPrefetchTimer = null;
+        const runSequential = async () => {
+          for (let i = 0; i < plan.indices.length; i++) {
+            if (destroyed || myPrefetchSeq !== pdfPrefetchSeq || mode !== 'pdf' || pdfUseNative || !pdfDoc) return;
+            const targetIdx = plan.indices[i];
+            const cacheKey = `${targetIdx}:${desiredPxW}`;
+            if (pdfCanvasCache.has(cacheKey)) continue;
+            try {
+              const page = await pdfDoc.getPage(targetIdx + 1);
+              if (destroyed || myPrefetchSeq !== pdfPrefetchSeq || mode !== 'pdf' || pdfUseNative) return;
+              const baseVp = page.getViewport({ scale: 1 });
+              const renderScale = Math.max(0.75, desiredPxW / Math.max(1, baseVp.width));
+              const vp = page.getViewport({ scale: renderScale });
+              const offCanvas = document.createElement('canvas');
+              offCanvas.width = Math.round(vp.width);
+              offCanvas.height = Math.round(vp.height);
+              const offCtx = offCanvas.getContext('2d', { alpha: false });
+              pdfPrefetchTask = page.render({ canvasContext: offCtx, viewport: vp });
+              await pdfPrefetchTask.promise;
+              pdfPrefetchTask = null;
+              if (destroyed || myPrefetchSeq !== pdfPrefetchSeq || mode !== 'pdf' || pdfUseNative) {
+                offCanvas.width = 0;
+                offCanvas.height = 0;
+                return;
+              }
+              putPdfCanvasCache(cacheKey, {
+                idx: targetIdx,
+                canvas: offCanvas,
+                baseW: baseVp.width,
+                baseH: baseVp.height,
+              });
+            } catch (err) {
+              pdfPrefetchTask = null;
+              if (err && err.name === 'RenderingCancelledException') return;
+            }
+          }
+        };
+        runSequential();
+      }, 180);
+    };
+
     const renderPdfCanvasPage = async (idx, resetScrollOnFinish = false) => {
       if (destroyed || mode !== 'pdf' || pdfUseNative) return;
+      cancelPdfPrefetch();
       hideViewerError();
       const mySeq = ++pdfRenderSeq;
       const hasExistingCanvas = displayedIdx >= 0 && pdfCanvas.width > 0 && !surfaceEl.classList.contains('is-hidden');
+      const finishPdfCommit = (safeIdx, offCanvas, baseW, baseH, renderKey, desiredPxW) => {
+        pdfCanvas.width = offCanvas.width;
+        pdfCanvas.height = offCanvas.height;
+        pdfCanvas.getContext('2d', { alpha: false }).drawImage(offCanvas, 0, 0);
+        lastPdfRenderKey = renderKey;
+        displayedIdx = safeIdx;
+        pdfLoadingNote.classList.add('is-hidden');
+        surfaceEl.classList.remove('is-hidden');
+        hidePageLoader();
+        hideViewerError();
+        clearRetrievalError({ itemId, source: 'PDF Viewer' });
+        setSurfaceAspect(baseW, baseH);
+        renderAnnotations();
+        if (pendingViewport) {
+          consumePendingViewportRestore(maybeApplyPendingDeepOcrState);
+        } else {
+          if (resetScrollOnFinish) {
+            stageEl.scrollTop = 0;
+            stageEl.scrollLeft = 0;
+          }
+          maybeApplyPendingDeepOcrState();
+        }
+        schedulePdfPrefetch(desiredPxW);
+      };
       if (!pdfDoc && !hasExistingCanvas) {
         pdfLoadingNote.textContent = 'Loading annotatable PDF viewer…';
         pdfLoadingNote.classList.remove('is-hidden');
         surfaceEl.classList.add('is-hidden');
       } else {
-        showPageLoader(resetScrollOnFinish ? `Loading page ${idx + 1}…` : 'Sharpening page…');
+        showPageLoader(displayedIdx === idx ? 'Sharpening page…' : `Loading page ${idx + 1}…`);
       }
       try {
         const doc = await ensurePdfDocument();
@@ -19487,6 +19800,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const renderKey = `${safeIdx}:${desiredPxW}`;
         if (!resetScrollOnFinish && renderKey === lastPdfRenderKey && displayedIdx === safeIdx) {
           hidePageLoader();
+          schedulePdfPrefetch(desiredPxW);
+          return;
+        }
+        const cachedPdf = pdfCanvasCache.get(renderKey);
+        if (cachedPdf && cachedPdf.canvas && cachedPdf.canvas.width > 0) {
+          finishPdfCommit(safeIdx, cachedPdf.canvas, cachedPdf.baseW, cachedPdf.baseH, renderKey, desiredPxW);
           return;
         }
         const renderScale = Math.max(0.75, desiredPxW / Math.max(1, baseVp.width));
@@ -19508,27 +19827,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         pdfRenderTask = null;
         if (destroyed || mySeq !== pdfRenderSeq || mode !== 'pdf') return;
 
-        pdfCanvas.width = offCanvas.width;
-        pdfCanvas.height = offCanvas.height;
-        pdfCanvas.getContext('2d', { alpha: false }).drawImage(offCanvas, 0, 0);
-        lastPdfRenderKey = renderKey;
-        displayedIdx = safeIdx;
-        pdfLoadingNote.classList.add('is-hidden');
-        surfaceEl.classList.remove('is-hidden');
-        hidePageLoader();
-        hideViewerError();
-        clearRetrievalError({ itemId, source: 'PDF Viewer' });
-        setSurfaceAspect(baseVp.width, baseVp.height);
-        renderAnnotations();
-        if (pendingViewport) {
-          consumePendingViewportRestore(maybeApplyPendingDeepOcrState);
-        } else {
-          if (resetScrollOnFinish) {
-            stageEl.scrollTop = 0;
-            stageEl.scrollLeft = 0;
-          }
-          maybeApplyPendingDeepOcrState();
-        }
+        putPdfCanvasCache(renderKey, {
+          idx: safeIdx,
+          canvas: offCanvas,
+          baseW: baseVp.width,
+          baseH: baseVp.height,
+        });
+        finishPdfCommit(safeIdx, offCanvas, baseVp.width, baseVp.height, renderKey, desiredPxW);
       } catch (err) {
         if (err && err.name === 'RenderingCancelledException') return;
         if (destroyed || mode !== 'pdf') return;
@@ -19567,6 +19872,183 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     };
 
+    const putIiifImgCache = (url, img, idx, res) => {
+      if (!url || !img) return;
+      if (iiifImgCache.has(url)) iiifImgCache.delete(url);
+      iiifImgCache.set(url, { img, idx, res });
+      while (iiifImgCache.size > IIIF_CACHE_MAX) {
+        let farUrl = null;
+        let farDist = -1;
+        iiifImgCache.forEach((entry, k) => {
+          const d = Math.abs(entry.idx - activeIdx);
+          if (d > farDist) {
+            farDist = d;
+            farUrl = k;
+          }
+        });
+        if (!farUrl) break;
+        iiifImgCache.delete(farUrl);
+      }
+    };
+
+    const fetchIiifImage = (idx, targetRes, opts = {}) => {
+      const pageObj = pageBases[idx];
+      if (!pageObj) return Promise.reject(new Error('Invalid page index'));
+      const targetUrl = iiifUrlForPage(pageObj, targetRes);
+      const maxUrl = iiifUrlForPage(pageObj, 'max');
+      const cached = iiifImgCache.get(targetUrl) || (targetUrl !== maxUrl ? iiifImgCache.get(maxUrl) : null);
+      if (cached && cached.img && cached.img.complete && cached.img.naturalWidth > 0) {
+        putIiifImgCache(targetUrl, cached.img, idx, targetRes);
+        return Promise.resolve(cached.img);
+      }
+      if (iiifInflight.has(targetUrl)) {
+        return iiifInflight.get(targetUrl);
+      }
+      const p = new Promise((resolve, reject) => {
+        const pre = new Image();
+        pre.decoding = 'async';
+        if (opts.lowPriority && 'fetchPriority' in pre) {
+          try {
+            pre.fetchPriority = 'low';
+          } catch (_) {}
+        }
+        let triedMax = targetUrl === maxUrl;
+        let settled = false;
+        const finishLoad = () => {
+          if (settled) return;
+          settled = true;
+          const settle = () => {
+            iiifInflight.delete(targetUrl);
+            if (!destroyed) {
+              putIiifImgCache(targetUrl, pre, idx, targetRes);
+              if (triedMax && maxUrl !== targetUrl) {
+                putIiifImgCache(maxUrl, pre, idx, 'max');
+              }
+            }
+            resolve(pre);
+          };
+          if (typeof pre.decode === 'function') {
+            pre.decode().then(settle, settle);
+          } else {
+            settle();
+          }
+        };
+        pre.onload = finishLoad;
+        pre.onerror = () => {
+          if (!triedMax) {
+            triedMax = true;
+            pre.src = maxUrl;
+          } else {
+            iiifInflight.delete(targetUrl);
+            reject(new Error(`Failed to load page ${idx + 1} scan image`));
+          }
+        };
+        pre.src = targetUrl;
+        if (pre.complete && pre.naturalWidth > 0) {
+          finishLoad();
+        }
+      });
+      iiifInflight.set(targetUrl, p);
+      return p;
+    };
+
+    const prefetchOcrForIdx = (idx) => {
+      if (destroyed || !ocrPaneOpen || !ocrBook || !ocrCorpusItem) return;
+      const pageInfo = ocrBook.pagesByCanvas.get(idx + 1);
+      if (!pageInfo || pageInfo.lines <= 0) return;
+      loadOcrPage(ocrCorpusItem, pageInfo.id).catch(() => {});
+    };
+
+    const prefetchSingleIiifPage = (idx, resOverride) => {
+      if (destroyed || mode !== 'iiif' || !hasIiif) return;
+      if (idx < 0 || idx >= iiifTotal || !pageBases[idx]) return;
+      const net = getNetworkHints();
+      if (net.saveData) return;
+      const res = resOverride !== undefined ? resOverride : desiredIiifRes(zoomPct) === Infinity ? 'max' : desiredIiifRes(zoomPct);
+      const url = iiifUrlForPage(pageBases[idx], res);
+      prefetchOcrForIdx(idx);
+      if (iiifImgCache.has(url) || iiifInflight.has(url)) return;
+      fetchIiifImage(idx, res, { lowPriority: true }).catch(() => {});
+    };
+
+    const scheduleIntelligentPrefetch = () => {
+      clearTimeout(iiifPrefetchTimer);
+      iiifPrefetchTimer = null;
+      if (destroyed || mode !== 'iiif' || !hasIiif || iiifTotal <= 1) return;
+      const net = getNetworkHints();
+      if (net.saveData) return;
+      const myPrefetchSeq = ++iiifPrefetchSeq;
+      iiifPrefetchTimer = setTimeout(() => {
+        iiifPrefetchTimer = null;
+        if (destroyed || myPrefetchSeq !== iiifPrefetchSeq || mode !== 'iiif' || iiifLoadingActive) {
+          return;
+        }
+        const resVal = desiredIiifRes(zoomPct);
+        const targetRes = resVal === Infinity ? 'max' : resVal;
+        const searchMatchIndices =
+          ocrSearchFilterActive && ocrSearchResult && ocrSearchResult.matches.length > 0
+            ? ocrSearchResult.matches.map((m) => m.canvas - 1)
+            : [];
+        const ocrNeighborIndices = [];
+        if (ocrPaneOpen && ocrBook && ocrIsPartialBook()) {
+          const nb = ocrNeighbourTextPages(activeIdx + 1);
+          if (nb.next) ocrNeighborIndices.push(nb.next - 1);
+          if (nb.prev) ocrNeighborIndices.push(nb.prev - 1);
+        }
+        const plan = P.computePrefetchPlan({
+          activeIdx,
+          totalPages: iiifTotal,
+          direction: browseDir,
+          searchMatchIndices,
+          ocrNeighborIndices,
+          saveData: net.saveData,
+          effectiveType: net.effectiveType,
+        });
+        if (!plan.indices.length) return;
+
+        // Warm OCR JSON in parallel for the top 3 prioritized pages
+        for (let i = 0; i < Math.min(3, plan.indices.length); i++) {
+          prefetchOcrForIdx(plan.indices[i]);
+        }
+
+        const queue = plan.indices.filter((idx) => {
+          const pObj = pageBases[idx];
+          if (!pObj) return false;
+          const u = iiifUrlForPage(pObj, targetRes);
+          return !iiifImgCache.has(u) && !iiifInflight.has(u);
+        });
+        if (!queue.length) return;
+
+        let cursor = 0;
+        const pump = () => {
+          while (
+            !destroyed &&
+            myPrefetchSeq === iiifPrefetchSeq &&
+            mode === 'iiif' &&
+            !iiifLoadingActive &&
+            iiifPrefetchActiveCount < plan.maxConcurrency &&
+            cursor < queue.length
+          ) {
+            const nextIdx = queue[cursor++];
+            const pObj = pageBases[nextIdx];
+            if (!pObj) continue;
+            const u = iiifUrlForPage(pObj, targetRes);
+            if (iiifImgCache.has(u) || iiifInflight.has(u)) continue;
+            iiifPrefetchActiveCount++;
+            fetchIiifImage(nextIdx, targetRes, { lowPriority: true })
+              .catch(() => {})
+              .finally(() => {
+                iiifPrefetchActiveCount = Math.max(0, iiifPrefetchActiveCount - 1);
+                if (!destroyed && myPrefetchSeq === iiifPrefetchSeq) {
+                  pump();
+                }
+              });
+          }
+        };
+        pump();
+      }, 130);
+    };
+
     const loadIiifPageImage = (idx, targetRes, resetScrollOnFinish) => {
       const pageObj = pageBases[idx];
       if (!pageObj) return;
@@ -19575,9 +20057,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const targetUrl = iiifUrlForPage(pageObj, targetRes);
       const maxUrl = iiifUrlForPage(pageObj, 'max');
       const pageSource = `Page ${idx + 1} IIIF`;
+      const isResUpgrade = displayedIdx === idx;
 
       const commitLoaded = (imgEl) => {
         if (destroyed || mySeq !== iiifLoadSeq || mode !== 'iiif') return;
+        iiifLoadingActive = false;
         const finalSrc = imgEl.currentSrc || imgEl.src;
         if (zoomImg.src !== finalSrc) zoomImg.src = finalSrc;
         zoomImg.alt = `${itemTitle} — page ${idx + 1}`;
@@ -19622,25 +20106,41 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           }
           maybeApplyPendingDeepOcrState();
         }
+        scheduleIntelligentPrefetch();
       };
 
-      // Fast path: already displayed at this exact URL
+      // Fast path 1: already displayed at this exact URL
       if (zoomImg.src === targetUrl && zoomImg.complete && zoomImg.naturalWidth > 0) {
         commitLoaded(zoomImg);
         return;
       }
 
-      const pre = new Image();
-      pre.decoding = 'async';
-      let triedMax = targetUrl === maxUrl;
-      pre.onload = () => commitLoaded(pre);
-      pre.onerror = () => {
-        if (destroyed || mySeq !== iiifLoadSeq || mode !== 'iiif') return;
-        if (!triedMax) {
-          triedMax = true;
-          currentImgRes = Infinity;
-          pre.src = maxUrl;
-        } else {
+      // Fast path 2: instant pre-decoded hit from background prefetch cache (0ms, zero loader!)
+      const cached = iiifImgCache.get(targetUrl) || (targetUrl !== maxUrl ? iiifImgCache.get(maxUrl) : null);
+      if (cached && cached.img && cached.img.complete && cached.img.naturalWidth > 0) {
+        putIiifImgCache(targetUrl, cached.img, idx, targetRes);
+        commitLoaded(cached.img);
+        return;
+      }
+
+      // Pause new background prefetch launches while active page loads
+      iiifLoadingActive = true;
+      clearTimeout(iiifPrefetchTimer);
+      iiifPrefetchTimer = null;
+
+      showPageLoader(isResUpgrade ? 'Sharpening scan…' : `Loading page ${idx + 1}…`);
+
+      // Reuse already-in-flight background prefetch promise if present, else start fresh
+      fetchIiifImage(idx, targetRes, { lowPriority: false }).then(
+        (imgEl) => {
+          if (imgEl && imgEl.src === maxUrl && targetUrl !== maxUrl) {
+            currentImgRes = Infinity;
+          }
+          commitLoaded(imgEl);
+        },
+        () => {
+          if (destroyed || mySeq !== iiifLoadSeq || mode !== 'iiif') return;
+          iiifLoadingActive = false;
           hidePageLoader();
           const retryThisPage = () => loadIiifPageImage(idx, targetRes, resetScrollOnFinish);
           const initialMsg = `Failed to load page ${idx + 1} scan image`;
@@ -19666,16 +20166,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             showViewerError(pageSource, maxUrl, detail, retryThisPage);
           });
         }
-      };
-      pre.src = targetUrl;
-
-      // Instant browser cache hit: swap immediately without flashing a loader
-      if (pre.complete && pre.naturalWidth > 0) {
-        commitLoaded(pre);
-        return;
-      }
-
-      showPageLoader(resetScrollOnFinish ? `Loading page ${idx + 1}…` : 'Sharpening scan…');
+      );
     };
 
     const applyZoom = (nextPct, anchorRatioX, anchorRatioY, preservePending, viewOffsetX, viewOffsetY) => {
@@ -19742,6 +20233,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const maxIdx = totalPages > 0 ? totalPages - 1 : idx;
         const clampedIdx = Math.max(0, Math.min(maxIdx, idx));
         const pageChanged = clampedIdx !== displayedIdx;
+        if (!isInitialMount && clampedIdx !== activeIdx) {
+          browseDir = clampedIdx > activeIdx ? 1 : -1;
+        }
         activeIdx = clampedIdx;
         if (!pdfUseNative) {
           renderPdfCanvasPage(clampedIdx, !isInitialMount && pageChanged);
@@ -19750,6 +20244,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
       if (!hasIiif || idx < 0 || idx >= iiifTotal) return;
       const pageChanged = idx !== displayedIdx;
+      if (!isInitialMount && idx !== activeIdx) {
+        browseDir = idx > activeIdx ? 1 : -1;
+      }
       activeIdx = idx;
       syncOcrPage();
       const pageObj = pageBases[idx];
@@ -19896,6 +20393,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       } else {
         stripEl.scrollLeft = 0;
       }
+      scheduleIntelligentPrefetch();
     };
 
     const restoreFullStrip = () => {
@@ -19935,6 +20433,26 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         }
         if (e.target.closest('#iiif-more-btn')) {
           ensureStripCovers(renderedThumbs + 24);
+        }
+      });
+
+      // Intent-based filmstrip prefetch: brief 90ms hover dwell pre-warms that page
+      stripEl.addEventListener('pointerover', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        const thumbBtn = e.target.closest('.iiif-thumb-btn');
+        if (!thumbBtn) return;
+        const targetIdx = Number(thumbBtn.dataset.pageIdx);
+        if (!Number.isFinite(targetIdx) || targetIdx === activeIdx) return;
+        clearTimeout(thumbHoverTimer);
+        thumbHoverTimer = setTimeout(() => {
+          thumbHoverTimer = null;
+          prefetchSingleIiifPage(targetIdx);
+        }, 90);
+      });
+      stripEl.addEventListener('pointerout', (e) => {
+        if (e.target.closest('.iiif-thumb-btn')) {
+          clearTimeout(thumbHoverTimer);
+          thumbHoverTimer = null;
         }
       });
 
@@ -20030,7 +20548,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     prevBtn.addEventListener('click', () => loadPage(activeIdx - 1));
     nextBtn.addEventListener('click', () => loadPage(activeIdx + 1));
-    pageInput.addEventListener('change', () => {
+    const commitPageInputJump = () => {
       const p = parseInt(pageInput.value, 10);
       if (!Number.isNaN(p) && totalPages > 0) {
         const target = Math.max(0, Math.min(totalPages - 1, p - 1));
@@ -20038,6 +20556,14 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         loadPage(target);
       } else {
         pageInput.value = String(activeIdx + 1);
+      }
+      if (document.activeElement === pageInput) pageInput.blur();
+    };
+    pageInput.addEventListener('change', commitPageInputJump);
+    pageInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commitPageInputJump();
       }
     });
 
@@ -21374,6 +21900,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           ocrBookError = null;
           syncThumbOcrBadges();
           syncOcrPage();
+          if (ocrPaneOpen) scheduleIntelligentPrefetch();
         },
         (err) => {
           ocrBookLoading = false;
@@ -21485,6 +22012,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       syncOcrToggle();
       if (ocrPaneOpen) {
         syncOcrPage();
+        scheduleIntelligentPrefetch();
         requestAnimationFrame(() => {
           if (!destroyed) {
             syncOcrFontSize();
@@ -21905,6 +22433,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       stepPage: (delta) => {
         if (!pdfUseNative) loadPage(activeIdx + delta);
       },
+      canStepPage: () =>
+        !pdfUseNative && ((mode === 'iiif' && iiifTotal > 1) || (mode === 'pdf' && totalPages > 1)),
       zoomBy: (delta) => {
         if (!pdfUseNative) applyZoom(stepZoomPct(zoomPct, delta >= 0 ? 1 : -1));
       },
@@ -21965,6 +22495,19 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         clearTimeout(pdfCanvasRenderTimer);
         clearTimeout(ocrLoadingTimer);
         clearTimeout(charPopTimer);
+        clearTimeout(pageLoaderTimer);
+        clearTimeout(iiifPrefetchTimer);
+        clearTimeout(thumbHoverTimer);
+        cancelPdfPrefetch();
+        iiifImgCache.clear();
+        iiifInflight.clear();
+        pdfCanvasCache.forEach((entry) => {
+          if (entry && entry.canvas) {
+            entry.canvas.width = 0;
+            entry.canvas.height = 0;
+          }
+        });
+        pdfCanvasCache.clear();
         if (ocrHoverRaf) {
           cancelAnimationFrame(ocrHoverRaf);
           ocrHoverRaf = 0;
@@ -23113,7 +23656,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         <div class="guide-tab-panel" id="guide-panel-search" role="tabpanel" data-guide-panel="search">
           <header class="guide-hero">
             <p class="guide-hero-kicker">Interactive Reference · ${ITEMS.length.toLocaleString()} Archive Records</p>
-            <h2 class="guide-hero-title">Exploring Granthappura</h2>
+            <h2 class="guide-hero-title">Granthappura Viewer</h2>
             <p class="guide-hero-lead">
               Search Kerala’s digital archive in plain English, Malayalam, or phonetic Manglish (with optional Mozhi 2 Malayalam typing), slice the catalog visually with interactive charts, inspect high-resolution scans side by side with OCR text, and share annotated page permalinks. Click any example below to run it live.
             </p>
@@ -23424,8 +23967,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               <div class="guide-kbd-item"><kbd>/</kbd><span>Focus main search box</span></div>
               <div class="guide-kbd-item"><kbd>?</kbd><span>Open or close this user guide</span></div>
               <div class="guide-kbd-item"><kbd>B</kbd> <kbd>U</kbd> <kbd>A</kbd> <kbd>T</kbd> <kbd>C</kbd><span>Toggle Box, Underline, Arrow, Text, or U+ Chars mode</span></div>
-              <div class="guide-kbd-item"><kbd>←</kbd> <kbd>→</kbd><span>Step items in modal, or turn pages in Fullscreen</span></div>
-              <div class="guide-kbd-item"><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd><span>Zoom in, zoom out, or Fit width in Fullscreen</span></div>
+              <div class="guide-kbd-item"><kbd>←</kbd> <kbd>→</kbd><span>Turn book pages (<kbd>Shift+←</kbd>/<kbd>→</kbd> for prev/next record)</span></div>
+              <div class="guide-kbd-item"><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd><span>Zoom in, zoom out, or Fit width in reader</span></div>
               <div class="guide-kbd-item"><kbd>Ctrl/⌘</kbd>+<kbd>Scroll</kbd><span>Pointer-anchored smooth zoom</span></div>
               <div class="guide-kbd-item"><kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd><span>Undo last annotation on current page</span></div>
               <div class="guide-kbd-item"><kbd>Delete</kbd><span>Remove selected annotation</span></div>
@@ -23859,11 +24402,29 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       elTimelineSvg.setPointerCapture(e.pointerId);
     });
 
+    if (typeof ResizeObserver !== 'undefined' && elTimelineSvg) {
+      let tlResizeRaf = 0;
+      const tlRo = new ResizeObserver(() => {
+        if (tlResizeRaf) return;
+        tlResizeRaf = requestAnimationFrame(() => {
+          tlResizeRaf = 0;
+          const w = Math.round(elTimelineSvg.clientWidth);
+          const h = Math.round(elTimelineSvg.clientHeight);
+          const meta = state.timelineRenderMeta;
+          if (w >= 120 && h >= 48 && (!meta || Math.abs(meta.svgW - w) > 1 || Math.abs(meta.svgH - h) > 1)) {
+            renderTimelineChart();
+          }
+        });
+      });
+      tlRo.observe(elTimelineSvg);
+    }
+
     elTimelineSvg.addEventListener('pointermove', (e) => {
       const cfg = activeTimelineCfg();
       const bin = svgXToBin(e.clientX);
       const binStart = cfg.min + bin * cfg.step;
       const binEnd = binStart + cfg.step - 1;
+      const meta = state.timelineRenderMeta;
 
       if (timelineBrush) {
         if (Math.abs(e.clientX - timelineBrush.startX) > 6) {
@@ -23872,7 +24433,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         timelineBrush.curBin = bin;
         const b0 = Math.min(timelineBrush.startBin, bin);
         const b1 = Math.max(timelineBrush.startBin, bin);
-        const slotW = TIMELINE_W / cfg.bins;
+        const slotW = (meta && meta.slotW) || TIMELINE_DEFAULT_W / cfg.bins;
         const brushEl = document.getElementById('timeline-brush-rect');
         if (brushEl && timelineBrush.moved) {
           brushEl.setAttribute('x', (b0 * slotW).toFixed(1));
@@ -23894,10 +24455,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         return;
       }
 
-      const target = e.target;
-      if (target && target.dataset && target.dataset.bstart) {
-        const m = Number(target.dataset.match || 0);
-        const a = Number(target.dataset.all || 0);
+      if (meta && meta.allCounts && meta.matchCounts && bin >= 0 && bin < meta.allCounts.length) {
+        const m = meta.matchCounts[bin] || 0;
+        const a = meta.allCounts[bin] || 0;
         const lbl = binStart === binEnd ? String(binStart) : `${binStart} to ${binEnd}`;
         elTimelineReadout.classList.remove('is-brushing');
         elTimelineReadout.textContent = `${lbl} · ${m} shown / ${a} in scope`;
@@ -24340,7 +24900,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           e.preventDefault();
           return;
         }
-        const inInput = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');
+        const inInput =
+          /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') ||
+          Boolean(document.activeElement && document.activeElement.isContentEditable);
+        const noMod = !e.ctrlKey && !e.metaKey && !e.altKey;
         if (!inInput && activeViewerControls) {
           if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
             if (activeViewerControls.undoAnnotation && activeViewerControls.undoAnnotation()) {
@@ -24357,7 +24920,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               return;
             }
           }
-          if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+          if (noMod) {
             const k = e.key.toLowerCase();
             if (
               (k === 'b' || k === 'u' || k === 'a' || k === 't' || k === 'c') &&
@@ -24369,23 +24932,28 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             }
           }
         }
+        const canStepBookPage = Boolean(
+          activeViewerControls &&
+            activeViewerControls.stepPage &&
+            (!activeViewerControls.canStepPage || activeViewerControls.canStepPage())
+        );
         if (activeViewerControls && activeViewerControls.isFullscreen()) {
           if (e.key === 'Escape') {
             e.preventDefault();
             activeViewerControls.exitFullscreen();
-          } else if (!inInput && e.key === 'ArrowLeft' && activeViewerControls.stepPage) {
+          } else if (!inInput && noMod && (e.key === 'ArrowLeft' || e.key === 'PageUp') && canStepBookPage) {
             e.preventDefault();
             activeViewerControls.stepPage(-1);
-          } else if (!inInput && e.key === 'ArrowRight' && activeViewerControls.stepPage) {
+          } else if (!inInput && noMod && (e.key === 'ArrowRight' || e.key === 'PageDown') && canStepBookPage) {
             e.preventDefault();
             activeViewerControls.stepPage(1);
-          } else if (!inInput && (e.key === '+' || e.key === '=') && activeViewerControls.zoomBy) {
+          } else if (!inInput && noMod && (e.key === '+' || e.key === '=') && activeViewerControls.zoomBy) {
             e.preventDefault();
             activeViewerControls.zoomBy(35);
-          } else if (!inInput && e.key === '-' && activeViewerControls.zoomBy) {
+          } else if (!inInput && noMod && e.key === '-' && activeViewerControls.zoomBy) {
             e.preventDefault();
             activeViewerControls.zoomBy(-35);
-          } else if (!inInput && e.key === '0' && activeViewerControls.resetZoom) {
+          } else if (!inInput && noMod && e.key === '0' && activeViewerControls.resetZoom) {
             e.preventDefault();
             activeViewerControls.resetZoom();
           }
@@ -24393,12 +24961,37 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         }
         if (e.key === 'Escape') {
           closeModal();
-        } else if (!inInput && e.key === 'ArrowLeft') {
+        } else if (!inInput && noMod && e.shiftKey && e.key === 'ArrowLeft') {
           e.preventDefault();
           stepModalItem(-1);
-        } else if (!inInput && e.key === 'ArrowRight') {
+        } else if (!inInput && noMod && e.shiftKey && e.key === 'ArrowRight') {
           e.preventDefault();
           stepModalItem(1);
+        } else if (!inInput && noMod && !e.shiftKey && (e.key === 'ArrowLeft' || e.key === 'PageUp')) {
+          if (canStepBookPage) {
+            e.preventDefault();
+            activeViewerControls.stepPage(-1);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            stepModalItem(-1);
+          }
+        } else if (!inInput && noMod && !e.shiftKey && (e.key === 'ArrowRight' || e.key === 'PageDown')) {
+          if (canStepBookPage) {
+            e.preventDefault();
+            activeViewerControls.stepPage(1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            stepModalItem(1);
+          }
+        } else if (!inInput && noMod && (e.key === '+' || e.key === '=') && activeViewerControls && activeViewerControls.zoomBy) {
+          e.preventDefault();
+          activeViewerControls.zoomBy(35);
+        } else if (!inInput && noMod && e.key === '-' && activeViewerControls && activeViewerControls.zoomBy) {
+          e.preventDefault();
+          activeViewerControls.zoomBy(-35);
+        } else if (!inInput && noMod && e.key === '0' && activeViewerControls && activeViewerControls.resetZoom) {
+          e.preventDefault();
+          activeViewerControls.resetZoom();
         }
         return;
       }
