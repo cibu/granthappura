@@ -3516,125 +3516,178 @@ html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
   user-select: none;
 }
 
-/* SVG Unicode character/codepoint/short-name annotation card (matches .ocr-char-popover) */
-.doc-annot-svg .annot-char-card-bg,
-.doc-bridge-annot-svg .annot-char-card-bg {
-  fill: var(--white);
-  stroke: var(--line-strong);
-  filter: drop-shadow(0 4px 12px rgba(15, 23, 42, 0.16));
+/* Unified HTML U+ Chars window (single window for display + inline edit + vertical resize) */
+.doc-char-cards-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-[data-theme="dark"] .doc-annot-svg .annot-char-card-bg,
-[data-theme="dark"] .doc-bridge-annot-svg .annot-char-card-bg {
-  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45));
-}
-
-[data-theme="dark"] .doc-annot-svg .annot-char-card.annot-c-k .annot-ink-stroke,
-[data-theme="dark"] .doc-bridge-annot-svg .annot-char-card.annot-c-k .annot-ink-stroke {
-  stroke: #cbd5e1;
-}
-
-.doc-annot-svg .annot-char-card-head,
-.doc-bridge-annot-svg .annot-char-card-head {
-  fill: var(--paper);
-}
-
-.doc-annot-svg .annot-char-card-div,
-.doc-bridge-annot-svg .annot-char-card-div {
-  stroke: var(--line);
-}
-
-.doc-annot-svg .annot-char-card-sample,
-.doc-bridge-annot-svg .annot-char-card-sample {
-  font-family: var(--font-body);
-  font-weight: 700;
-  fill: var(--ink);
+.doc-char-win {
+  --char-accent: #d63333;
+  position: absolute;
+  pointer-events: auto;
+  min-width: 244px;
+  max-width: min(344px, calc(100% - 16px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-top: 2.5px solid var(--char-accent);
+  background: var(--white);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
   user-select: none;
+  touch-action: none;
 }
 
-.doc-annot-svg .annot-char-card-count,
-.doc-bridge-annot-svg .annot-char-card-count {
-  font-family: var(--font-mono);
-  fill: var(--soft);
-  user-select: none;
+[data-theme="dark"] .doc-char-win {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
-.doc-annot-svg .annot-char-card-stripe,
-.doc-bridge-annot-svg .annot-char-card-stripe {
-  fill: var(--paper);
-  fill-opacity: 0.72;
+.doc-char-win.annot-c-r { --char-accent: #d63333; }
+.doc-char-win.annot-c-s { --char-accent: #d97706; }
+.doc-char-win.annot-c-t { --char-accent: #1f7a8c; }
+.doc-char-win.annot-c-k { --char-accent: #1b2a41; }
+[data-theme="dark"] .doc-char-win.annot-c-k { --char-accent: #cbd5e1; }
+
+.doc-char-win.is-offpane {
+  display: none;
 }
 
-.doc-annot-svg .annot-char-card-stripe.is-format,
-.doc-bridge-annot-svg .annot-char-card-stripe.is-format {
-  fill: var(--saff-l);
-  fill-opacity: 0.65;
+.doc-char-win.is-editing {
+  z-index: 22;
+  min-width: 264px;
+  border: 1.5px solid var(--char-accent);
+  box-shadow: var(--shadow-md);
 }
 
-.doc-annot-svg .annot-char-card-glyph,
-.doc-bridge-annot-svg .annot-char-card-glyph {
-  font-family: var(--font-body);
-  fill: var(--ink);
-  user-select: none;
+.doc-char-win.is-resizing {
+  z-index: 23;
+  box-shadow: var(--shadow-md);
 }
 
-.doc-annot-svg .annot-char-card-glyph.is-combining,
-.doc-bridge-annot-svg .annot-char-card-glyph.is-combining {
-  fill: var(--teal-d);
-}
-
-.doc-annot-svg .annot-char-badge-bg,
-.doc-bridge-annot-svg .annot-char-badge-bg {
-  fill: var(--saff-l);
-  stroke: var(--saff-d);
-}
-
-.doc-annot-svg .annot-char-badge-lbl,
-.doc-bridge-annot-svg .annot-char-badge-lbl {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  fill: var(--ink);
-  user-select: none;
-}
-
-.doc-annot-svg .annot-char-card-hex,
-.doc-bridge-annot-svg .annot-char-card-hex {
-  font-family: var(--font-mono);
-  fill: var(--soft);
-  user-select: none;
-}
-
-.doc-annot-svg .annot-char-card-name,
-.doc-bridge-annot-svg .annot-char-card-name {
-  font-family: var(--font-mono);
-  fill: var(--ink);
-  user-select: none;
-}
-
-.doc-annot-svg .annot-char-copy,
-.doc-bridge-annot-svg .annot-char-copy {
+.doc-char-win-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
   cursor: pointer;
-  pointer-events: all;
 }
 
-.doc-annot-svg .annot-char-copy-bg,
-.doc-bridge-annot-svg .annot-char-copy-bg {
-  fill: var(--white);
-  stroke: var(--line-strong);
-  transition: fill 0.12s ease, stroke 0.12s ease;
+.doc-char-win.is-editing .doc-char-win-head {
+  cursor: move;
 }
 
-.doc-annot-svg .annot-char-copy:hover .annot-char-copy-bg,
-.doc-bridge-annot-svg .annot-char-copy:hover .annot-char-copy-bg {
-  fill: var(--teal-l);
-  stroke: var(--teal);
+.doc-char-win-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
 }
 
-.doc-annot-svg .annot-char-copy-lbl,
-.doc-bridge-annot-svg .annot-char-copy-lbl {
+.doc-char-win-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.doc-char-win-sample {
   font-family: var(--font-body);
-  fill: var(--ink);
-  user-select: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doc-char-win-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.doc-char-win-count.is-hidden {
+  display: none;
+}
+
+.doc-char-win-copy {
+  height: 21px;
+  padding: 0 7px;
+  font-size: 11px;
+}
+
+.doc-char-win:not(.is-editing) .doc-char-win-edit-only {
+  display: none;
+}
+
+.doc-char-win.is-editing .doc-char-win-view-only {
+  display: none;
+}
+
+.doc-char-win-input-wrap {
+  padding: 6px 7px 4px;
+  background: var(--white);
+}
+
+.doc-char-win .doc-char-win-input {
+  min-height: 32px;
+  max-height: 76px;
+  resize: none;
+  user-select: text;
+  touch-action: auto;
+}
+
+.doc-char-win-list {
+  flex: 1 1 auto;
+  min-height: 46px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 3px 6px 4px;
+  background: var(--white);
+  cursor: pointer;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.doc-char-win.is-editing .doc-char-win-list {
+  cursor: default;
+}
+
+.doc-char-win-resizer {
+  flex: 0 0 auto;
+  height: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.doc-char-win-grip {
+  width: 30px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: background-color 0.12s ease, width 0.12s ease;
+}
+
+.doc-char-win-resizer:hover .doc-char-win-grip,
+.doc-char-win.is-resizing .doc-char-win-grip {
+  width: 42px;
+  background: var(--teal);
 }
 
 .doc-tool-mono {
@@ -6759,6 +6812,10 @@ html[data-theme="dark"] .toast {
 
   .doc-page-input {
     height: 36px;
+  }
+
+  .doc-char-win-resizer {
+    height: 16px;
   }
 
   .doc-tool-btn,
@@ -16100,18 +16157,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                         <div class="doc-ocr-box is-selected" id="doc-ocr-box-selected"></div>
                       </div>
                       <svg id="doc-annot-svg" class="doc-annot-svg" viewBox="0 0 1000 1414" aria-label="Page annotations"></svg>
-                      <div class="doc-text-editor is-hidden" id="doc-text-editor" role="dialog" aria-label="Add text annotation">
+                      <div class="doc-text-editor is-hidden" id="doc-text-editor" role="dialog" aria-label="Text note annotation">
                         <div class="doc-text-editor-head">
                           <div class="doc-text-head-left">
                             <button type="button" class="doc-text-mozhi-btn" id="doc-text-mozhi-btn" aria-pressed="false" title="Mozhi 2 Malayalam typing (type Manglish, e.g. ente → എൻ്റെ, \word for English)">മ Mozhi</button>
-                            <span class="doc-text-char-count is-hidden" id="doc-text-char-count"></span>
                           </div>
                           <div class="doc-text-head-right">
                             <button type="button" class="doc-tool-btn doc-text-close-btn" id="doc-text-cancel" aria-label="Cancel" title="Cancel (Esc)">×</button>
                           </div>
                         </div>
                         <textarea class="doc-text-input" id="doc-text-input" rows="2" maxlength="160" placeholder="Add note (English or മലയാളം)…"></textarea>
-                        <div class="doc-text-char-preview is-hidden" id="doc-text-char-preview" aria-live="polite"></div>
                       </div>
                     </div>
                   </div>
@@ -16131,6 +16186,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                 </div>
               </aside>
               <svg id="doc-bridge-annot-svg" class="doc-bridge-annot-svg" aria-label="Cross-pane annotations"></svg>
+              <div class="doc-char-cards-layer" id="doc-char-cards-layer" aria-label="Unicode character cards"></div>
             </div>
             <div class="iiif-strip${mode === 'iiif' ? '' : ' is-hidden'}" id="iiif-strip" role="list"></div>
           </div>
@@ -16185,8 +16241,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const annotClearBtn = container.querySelector('#doc-annot-clear');
     const textEditorEl = container.querySelector('#doc-text-editor');
     const textInputEl = container.querySelector('#doc-text-input');
-    const textCharCountEl = container.querySelector('#doc-text-char-count');
-    const textCharPreviewEl = container.querySelector('#doc-text-char-preview');
     const textMozhiBtn = container.querySelector('#doc-text-mozhi-btn');
     const textCancelBtn = container.querySelector('#doc-text-cancel');
     const pageLoaderEl = container.querySelector('#doc-page-loader');
@@ -16214,6 +16268,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const ocrLinesEl = container.querySelector('#doc-ocr-lines');
     const ocrAnnotSvg = container.querySelector('#doc-ocr-annot-svg');
     const bridgeAnnotSvg = container.querySelector('#doc-bridge-annot-svg');
+    const charCardsLayerEl = container.querySelector('#doc-char-cards-layer');
     const ocrCharPopoverEl = container.querySelector('#ocr-char-popover');
     const ocrHoverBox = container.querySelector('#doc-ocr-box-hover');
     const ocrSelectedBox = container.querySelector('#doc-ocr-box-selected');
@@ -16237,6 +16292,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           ? { ...resumeView.viewport }
           : null;
     let textEditContext = null; // { mode: 'new'|'edit', editIdx, target, x1, y1, color }
+    let charEditState = null; // Unified U+ Chars window currently in edit mode
+    let renderCharWindows = () => {};
+    let positionCharWindows = () => {};
     let markDragState = null;
     let hideCharPopover = () => {};
 
@@ -16442,8 +16500,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const getMarkTarget2 = (m) =>
       m && (m.target2 === 'ocr' || m.target2 === 'scan') ? m.target2 : getMarkTarget1(m);
     const isCrossPaneMark = (m) => Boolean(m && getMarkTarget1(m) !== getMarkTarget2(m));
+    const isCharCardMark = (m) => Boolean(m && m.type === 't' && m.chars);
     const isBridgeRenderedMark = (m, ocrReady) =>
-      Boolean(ocrReady && m && (m.type === 't' || isCrossPaneMark(m)));
+      Boolean(ocrReady && m && !isCharCardMark(m) && (m.type === 't' || isCrossPaneMark(m)));
 
     const normalizeSpanTargets = (mark, t1, t2) => {
       if (t1 === t2) {
@@ -16518,13 +16577,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       return { target, nx: pt.nx, ny: pt.ny };
     };
 
-    const CHAR_CARD_MAX = 32;
-
-    const buildCharCardHeaderPath = (x, y, w, h, r) => {
-      const rad = Math.min(r, w / 2, h);
-      return `M ${x.toFixed(1)} ${(y + rad).toFixed(1)} A ${rad.toFixed(2)} ${rad.toFixed(2)} 0 0 1 ${(x + rad).toFixed(1)} ${y.toFixed(1)} H ${(x + w - rad).toFixed(1)} A ${rad.toFixed(2)} ${rad.toFixed(2)} 0 0 1 ${(x + w).toFixed(1)} ${(y + rad).toFixed(1)} V ${(y + h).toFixed(1)} H ${x.toFixed(1)} Z`;
-    };
-
     const computeLineCurveGeom = (sx1, sy1, sx2, sy2, curveVal, curveShiftVal) => {
       const dx = sx2 - sx1;
       const dy = sy2 - sy1;
@@ -16563,74 +16615,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         my,
         endAng: Math.atan2(sy2 - cy, sx2 - cx),
       };
-    };
-
-    const renderCharCardSvg = (m, idx, sx1, sy1, uPerPx, cls, dataAttr, pal) => {
-      const rawText = String(m.text || '');
-      const allItems = P.describeUnicodeChars(rawText);
-      const items = allItems.slice(0, CHAR_CARD_MAX);
-      const totalChars = allItems.length;
-      const overflowCount = Math.max(0, totalChars - items.length);
-      const samplePts = Array.from(rawText.replace(/\s+/g, ' ').trim());
-      const sampleStr = samplePts.length > 14 ? `${samplePts.slice(0, 14).join('')}…` : samplePts.join('');
-
-      const s = uPerPx;
-      const rx = 8 * s;
-      const headH = 30 * s;
-      const padTop = 4 * s;
-      const padBot = 6 * s;
-      const rowH = 25 * s;
-      const moreH = overflowCount > 0 ? 18 * s : 0;
-      const cardH = headH + padTop + Math.max(1, items.length) * rowH + moreH + padBot;
-      const maxNameLen = items.reduce((mx, c) => Math.max(mx, String(c.name || '').length), 8);
-      const estW = Math.max(220, 120 + maxNameLen * 7.2) * s;
-      const copyW = 40 * s;
-
-      const rowsSvg = items
-        .map((c, i) => {
-          const ry = sy1 + headH + padTop + i * rowH;
-          const ty = ry + 16.5 * s;
-          const stripe =
-            c.isFormat || i % 2 === 1
-              ? `<rect class="annot-char-card-stripe${c.isFormat ? ' is-format' : ''}" x="${(sx1 + 6 * s).toFixed(1)}" y="${ry.toFixed(1)}" width="${(estW - 12 * s).toFixed(1)}" height="${rowH.toFixed(1)}" rx="${(4 * s).toFixed(2)}" />`
-              : '';
-          let col1 = '';
-          if (c.isFormat) {
-            const bw = Math.max(26, c.badge.length * 6.4 + 8) * s;
-            const bh = 15 * s;
-            col1 = `<rect class="annot-char-badge-bg" x="${(sx1 + 24 * s - bw / 2).toFixed(1)}" y="${(ry + (rowH - bh) / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(3 * s).toFixed(2)}" stroke-width="${(1 * s).toFixed(2)}" /><text class="annot-char-badge-lbl" x="${(sx1 + 24 * s).toFixed(1)}" y="${(ry + 16 * s).toFixed(1)}" text-anchor="middle" style="font-size:${(9.5 * s).toFixed(2)}px">${escapeHtml(c.badge)}</text>`;
-          } else {
-            col1 = `<text class="annot-char-card-glyph${c.isCombining ? ' is-combining' : ''}" x="${(sx1 + 24 * s).toFixed(1)}" y="${(ry + 17.5 * s).toFixed(1)}" text-anchor="middle" style="font-size:${(16.5 * s).toFixed(2)}px">${escapeHtml(c.display)}</text>`;
-          }
-          const col2 = `<text class="annot-char-card-hex" x="${(sx1 + 48 * s).toFixed(1)}" y="${ty.toFixed(1)}" style="font-size:${(11 * s).toFixed(2)}px">U+${c.hex}</text>`;
-          const col3 = `<text class="annot-char-card-name" x="${(sx1 + 106 * s).toFixed(1)}" y="${ty.toFixed(1)}" style="font-size:${(11 * s).toFixed(2)}px">${escapeHtml(c.name)}</text>`;
-          return stripe + col1 + col2 + col3;
-        })
-        .join('');
-
-      const overflowSvg =
-        overflowCount > 0
-          ? `<text class="annot-char-card-count" x="${(sx1 + 10 * s).toFixed(1)}" y="${(sy1 + headH + padTop + items.length * rowH + 13 * s).toFixed(1)}" style="font-size:${(10.5 * s).toFixed(2)}px">+${overflowCount} more</text>`
-          : '';
-
-      return `
-        <g class="${cls} annot-text-mark annot-char-card" ${dataAttr} data-card-x="${sx1.toFixed(2)}" data-card-y="${sy1.toFixed(2)}" data-card-head="${headH.toFixed(2)}" data-card-rx="${rx.toFixed(2)}">
-          <rect class="annot-halo annot-text-bg annot-char-card-bg" x="${sx1.toFixed(1)}" y="${sy1.toFixed(1)}" width="${estW.toFixed(1)}" height="${cardH.toFixed(1)}" rx="${rx.toFixed(2)}" stroke-width="${(1.25 * s).toFixed(2)}" />
-          <path class="annot-char-card-head" d="${buildCharCardHeaderPath(sx1, sy1, estW, headH, rx)}" />
-          <line class="annot-char-card-accent annot-ink-stroke" x1="${(sx1 + 8 * s).toFixed(1)}" y1="${(sy1 + 1.5 * s).toFixed(1)}" x2="${(sx1 + estW - 8 * s).toFixed(1)}" y2="${(sy1 + 1.5 * s).toFixed(1)}" stroke="${pal.stroke}" stroke-width="${(2 * s).toFixed(2)}" stroke-opacity="0.88" stroke-linecap="round" />
-          <line class="annot-char-card-div" x1="${sx1.toFixed(1)}" y1="${(sy1 + headH).toFixed(1)}" x2="${(sx1 + estW).toFixed(1)}" y2="${(sy1 + headH).toFixed(1)}" stroke-width="${(1 * s).toFixed(2)}" />
-          <text class="annot-char-card-sample" x="${(sx1 + 10 * s).toFixed(1)}" y="${(sy1 + 20 * s).toFixed(1)}" style="font-size:${(13 * s).toFixed(2)}px">${escapeHtml(sampleStr)}</text>
-          <text class="annot-char-card-count" x="${(sx1 + 52 * s).toFixed(1)}" y="${(sy1 + 20 * s).toFixed(1)}" style="font-size:${(11 * s).toFixed(2)}px">${totalChars} ${totalChars === 1 ? 'char' : 'chars'}</text>
-          <g class="annot-char-copy" data-annot-idx="${idx}" transform="translate(${(sx1 + estW - copyW - 8 * s).toFixed(1)}, ${(sy1 + 5 * s).toFixed(1)})">
-            <title>Copy character breakdown</title>
-            <rect class="annot-char-copy-bg" x="0" y="0" width="${copyW.toFixed(1)}" height="${(20 * s).toFixed(1)}" rx="${(4 * s).toFixed(2)}" stroke-width="${(1 * s).toFixed(2)}" />
-            <text class="annot-char-copy-lbl" x="${(copyW / 2).toFixed(1)}" y="${(14 * s).toFixed(1)}" text-anchor="middle" style="font-size:${(11 * s).toFixed(2)}px">Copy</text>
-          </g>
-          ${rowsSvg}
-          ${overflowSvg}
-          <rect class="annot-char-card-border annot-halo" x="${sx1.toFixed(1)}" y="${sy1.toFixed(1)}" width="${estW.toFixed(1)}" height="${cardH.toFixed(1)}" rx="${rx.toFixed(2)}" fill="none" stroke="var(--line-strong)" stroke-width="${(1.25 * s).toFixed(2)}" pointer-events="none" />
-        </g>
-      `;
     };
 
     const renderGeometrySvg = (m, idx, isDraft, sx1, sy1, sx2, sy2, uPerPx, extraCls = '') => {
@@ -16709,9 +16693,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
 
       if (m.type === 't') {
-        if (m.chars) {
-          return renderCharCardSvg(m, idx, sx1, sy1, uPerPx, cls, dataAttr, pal);
-        }
+        if (m.chars) return '';
         const lines = String(m.text || '')
           .split('\n')
           .filter((ln, li, arr) => ln.length > 0 || (li > 0 && li < arr.length - 1));
@@ -16814,58 +16796,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           }
         } catch (_) {}
       });
-      svgEl.querySelectorAll('.annot-char-card').forEach((g) => {
-        const x0 = parseFloat(g.dataset.cardX || '0');
-        const y0 = parseFloat(g.dataset.cardY || '0');
-        const headH = parseFloat(g.dataset.cardHead || String(30 * uPerPx));
-        const rx = parseFloat(g.dataset.cardRx || String(8 * uPerPx));
-        const s = uPerPx;
-        const sampleEl = g.querySelector('.annot-char-card-sample');
-        const countEl = g.querySelector('.annot-char-card-count');
-        let headLeftRight = x0 + 96 * s;
-        try {
-          if (sampleEl) {
-            const sbb = sampleEl.getBBox();
-            const countX = Math.max(x0 + 28 * s, sbb.x + sbb.width + 7 * s);
-            if (countEl) {
-              countEl.setAttribute('x', countX.toFixed(1));
-              const cbb = countEl.getBBox();
-              headLeftRight = cbb.x + cbb.width;
-            } else {
-              headLeftRight = sbb.x + sbb.width;
-            }
-          }
-        } catch (_) {}
-        let maxRight = x0 + 180 * s;
-        g.querySelectorAll('.annot-char-card-name').forEach((el) => {
-          try {
-            const bb = el.getBBox();
-            if (bb.width > 0) maxRight = Math.max(maxRight, bb.x + bb.width);
-          } catch (_) {}
-        });
-        const copyW = 40 * s;
-        const cardW = Math.max(216 * s, maxRight - x0 + 14 * s, headLeftRight - x0 + copyW + 20 * s);
-        const bgEl = g.querySelector('.annot-char-card-bg');
-        const borderEl = g.querySelector('.annot-char-card-border');
-        const headEl = g.querySelector('.annot-char-card-head');
-        const accentEl = g.querySelector('.annot-char-card-accent');
-        const divEl = g.querySelector('.annot-char-card-div');
-        const copyG = g.querySelector('.annot-char-copy');
-        if (bgEl) bgEl.setAttribute('width', cardW.toFixed(1));
-        if (borderEl) borderEl.setAttribute('width', cardW.toFixed(1));
-        if (headEl) headEl.setAttribute('d', buildCharCardHeaderPath(x0, y0, cardW, headH, rx));
-        if (accentEl) accentEl.setAttribute('x2', (x0 + cardW - 8 * s).toFixed(1));
-        if (divEl) divEl.setAttribute('x2', (x0 + cardW).toFixed(1));
-        g.querySelectorAll('.annot-char-card-stripe').forEach((st) => {
-          st.setAttribute('width', Math.max(20 * s, cardW - 12 * s).toFixed(1));
-        });
-        if (copyG) {
-          copyG.setAttribute(
-            'transform',
-            `translate(${(x0 + cardW - copyW - 8 * s).toFixed(1)}, ${(y0 + 5 * s).toFixed(1)})`
-          );
-        }
-      });
     };
 
     const renderBridgeMarks = () => {
@@ -16880,6 +16810,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       for (let i = 0; i < annotations.length; i++) {
         const ann = annotations[i];
         if (ann.page === pg && isBridgeRenderedMark(ann, ocrReady)) {
+          if (textEditContext && textEditContext.mode === 'edit' && textEditContext.editIdx === i) {
+            continue;
+          }
           bridgeItems.push({ ann, idx: i, isDraft: false });
         }
       }
@@ -16965,14 +16898,21 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (destroyed || bridgeScrollRaf) return;
       const pg = currentPageNum();
       const ocrReady = isOcrAnnotReady();
-      if (!ocrReady) return;
+      const hasCharCards = Boolean(
+        (charEditState && charEditState.mode === 'new') ||
+          annotations.some((a) => a.page === pg && isCharCardMark(a))
+      );
       const hasBridge =
-        (draftAnnot && draftAnnot.page === pg && isBridgeRenderedMark(draftAnnot, ocrReady)) ||
-        annotations.some((a) => a.page === pg && isBridgeRenderedMark(a, ocrReady));
-      if (!hasBridge) return;
+        ocrReady &&
+        ((draftAnnot && draftAnnot.page === pg && isBridgeRenderedMark(draftAnnot, ocrReady)) ||
+          annotations.some((a) => a.page === pg && isBridgeRenderedMark(a, ocrReady)));
+      if (!hasBridge && !hasCharCards) return;
       bridgeScrollRaf = requestAnimationFrame(() => {
         bridgeScrollRaf = 0;
-        if (!destroyed) renderBridgeMarks();
+        if (!destroyed) {
+          if (hasBridge) renderBridgeMarks();
+          if (hasCharCards) positionCharWindows();
+        }
       });
     };
 
@@ -16999,6 +16939,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const ann = annotations[i];
         if (ann.page !== pg) continue;
         pageCount++;
+        if (isCharCardMark(ann)) continue;
+        if (textEditContext && textEditContext.mode === 'edit' && textEditContext.editIdx === i) {
+          continue;
+        }
         if (isBridgeRenderedMark(ann, ocrReady)) continue;
         if (isCrossPaneMark(ann)) continue;
         if (ann.target === 'ocr') {
@@ -17025,6 +16969,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (ocrReady) sizeTextPillsInSvg(ocrAnnotSvg, ocrUPerPx);
       }
       renderBridgeMarks();
+      renderCharWindows();
 
       if (selectedAnnotIdx >= 0 && (!annotations[selectedAnnotIdx] || annotations[selectedAnnotIdx].page !== pg)) {
         selectedAnnotIdx = -1;
@@ -17048,7 +16993,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (selectedAnnotIdx >= 0) {
         const selMark = annotations[selectedAnnotIdx];
         if (selMark && selMark.type === 't') {
-          annotHintEl.textContent = 'Click to edit · drag to move';
+          annotHintEl.textContent = selMark.chars
+            ? 'Click to edit · drag to move / resize'
+            : 'Click to edit · drag to move';
         } else if (selMark && (selMark.type === 'a' || selMark.type === 'u')) {
           annotHintEl.textContent = 'Drag ◆ to curve · dbl-click reset';
         } else {
@@ -17089,68 +17036,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     };
 
-    let textEditorMode = 'note'; // 'note' | 'chars'
-
-    const updateTextCharPreview = () => {
-      if (!textCharPreviewEl || !textCharCountEl || !textInputEl) return;
-      const isChars = textEditorMode === 'chars';
-      textCharPreviewEl.classList.toggle('is-hidden', !isChars);
-      textCharCountEl.classList.toggle('is-hidden', !isChars);
-      if (!isChars) {
-        textCharPreviewEl.innerHTML = '';
-        textCharCountEl.textContent = '';
-        return;
-      }
-      const val = textInputEl.value.replace(/\r\n/g, '\n').trim();
-      const allItems = P.describeUnicodeChars(val);
-      const total = allItems.length;
-      textCharCountEl.textContent =
-        total > 0 ? `${total} ${total === 1 ? 'char' : 'chars'}` : '';
-      if (!total) {
-        textCharPreviewEl.innerHTML =
-          '<div class="doc-text-char-empty">Type or paste text to preview characters, codepoints, and short names</div>';
-        return;
-      }
-      const shown = allItems.slice(0, CHAR_CARD_MAX);
-      const rowsHtml = shown
-        .map((c) => {
-          const glyphCell = c.isFormat
-            ? `<span class="ocr-char-badge">${escapeHtml(c.badge)}</span>`
-            : `<span class="ocr-char-glyph${c.isCombining ? ' is-combining' : ''}">${escapeHtml(c.display)}</span>`;
-          return `
-            <div class="ocr-char-row${c.isFormat ? ' is-format' : ''}">
-              ${glyphCell}
-              <span class="ocr-char-hex">U+${c.hex}</span>
-              <span class="ocr-char-name">${escapeHtml(c.name)}</span>
-            </div>
-          `;
-        })
-        .join('');
-      const moreHtml =
-        total > shown.length
-          ? `<div class="doc-text-char-more">+${total - shown.length} more</div>`
-          : '';
-      textCharPreviewEl.innerHTML = rowsHtml + moreHtml;
-    };
-
     let annotMozhi = null;
     const syncTextEditorPlaceholder = (forcedMozhiOn) => {
       if (!textInputEl) return;
-      const isChars = textEditorMode === 'chars';
       const mozhiOn =
         typeof forcedMozhiOn === 'boolean'
           ? forcedMozhiOn
           : Boolean(annotMozhi && annotMozhi.isEnabled());
-      if (mozhiOn) {
-        textInputEl.placeholder = isChars
-          ? 'Type Manglish (e.g. ente → എൻ്റെ, \\word for English)…'
-          : 'Type Manglish for മലയാളം (\\word for English)…';
-      } else {
-        textInputEl.placeholder = isChars
-          ? 'Type characters (e.g. ൻെറ or ന്റെ)…'
-          : 'Add note (English or മലയാളം)…';
-      }
-      textInputEl.rows = isChars ? 1 : 2;
+      textInputEl.placeholder = mozhiOn
+        ? 'Type Manglish for മലയാളം (\\word for English)…'
+        : 'Add note (English or മലയാളം)…';
     };
 
     annotMozhi = bindMozhiToggle({
@@ -17164,44 +17059,780 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       },
     });
 
-    const setTextEditorMode = (nextMode) => {
-      textEditorMode = nextMode === 'chars' ? 'chars' : 'note';
-      const isChars = textEditorMode === 'chars';
-      if (textEditorEl) textEditorEl.classList.toggle('is-chars-mode', isChars);
-      syncTextEditorPlaceholder();
-      updateTextCharPreview();
-    };
-
     let textEditorOpenedAt = 0;
     let suppressStageClickUntil = 0;
 
-    const closeTextEditor = () => {
+    // Collects visible bounding boxes of the active selected OCR line (scan highlight & OCR line)
+    // in #doc-stage-row coordinates so U+ Chars and Text popups never obscure the selected line.
+    const getSelectedLineRectsInRow = () => {
+      if (!stageRowEl) return [];
+      const rowRect = stageRowEl.getBoundingClientRect();
+      if (rowRect.width < 20 || rowRect.height < 20) return [];
+      const out = [];
+      const addRect = (r) => {
+        if (!r || r.width < 2 || r.height < 2) return;
+        const left = Math.max(0, r.left - rowRect.left);
+        const right = Math.min(rowRect.width, r.right - rowRect.left);
+        const top = Math.max(0, r.top - rowRect.top);
+        const bottom = Math.min(rowRect.height, r.bottom - rowRect.top);
+        if (right > left + 1 && bottom > top + 1) out.push({ left, right, top, bottom });
+      };
+      if (ocrSelectedBox && ocrSelectedBox.classList.contains('is-shown')) {
+        addRect(ocrSelectedBox.getBoundingClientRect());
+      }
+      if (ocrPaneOpen && ocrLinesEl) {
+        const selEl = ocrLinesEl.querySelector('.ocr-line.is-selected');
+        if (selEl) addRect(selEl.getBoundingClientRect());
+      }
+      return out;
+    };
+
+    // Places a floating card as close as possible to (desiredLeft, desiredTop) where the user
+    // clicked, strictly inside the visible stage area (never in hidden/clipped regions) and never
+    // covering any active selected OCR line.
+    const computeSafeCardPlacement = ({ desiredLeft, desiredTop, cardW, cardH, minH = 110 }) => {
+      const pad = 8;
+      const gap = 6;
+      if (!stageRowEl) {
+        return { left: Math.max(pad, desiredLeft), top: Math.max(pad, desiredTop), maxCardH: cardH };
+      }
+      const rowRect = stageRowEl.getBoundingClientRect();
+      const rowW = Math.max(200, rowRect.width);
+      const rowH = Math.max(140, rowRect.height);
+      const w = Math.min(cardW, Math.max(180, rowW - pad * 2));
+      const left = Math.max(pad, Math.min(rowW - w - pad, Math.round(desiredLeft)));
+      const visTop = pad;
+      const visBottom = Math.max(pad + minH, rowH - pad);
+
+      const overlapping = getSelectedLineRectsInRow().filter(
+        (f) => f.right > left && f.left < left + w && f.bottom > visTop && f.top < visBottom
+      );
+
+      if (!overlapping.length) {
+        const maxAvail = Math.max(minH, visBottom - visTop);
+        const useH = Math.min(cardH, maxAvail);
+        const top = Math.max(visTop, Math.min(visBottom - useH, Math.round(desiredTop)));
+        return { left, top, maxCardH: Math.max(minH, visBottom - top) };
+      }
+
+      const bandTop = Math.max(visTop, Math.min(...overlapping.map((f) => f.top)) - gap);
+      const bandBottom = Math.min(visBottom, Math.max(...overlapping.map((f) => f.bottom)) + gap);
+      const availAbove = Math.max(0, bandTop - visTop);
+      const availBelow = Math.max(0, visBottom - bandBottom);
+      const fitsAbove = availAbove >= cardH;
+      const fitsBelow = availBelow >= cardH;
+      const bandMid = (bandTop + bandBottom) / 2;
+
+      let top;
+      let maxCardH = cardH;
+      if (fitsAbove && fitsBelow) {
+        if (desiredTop + cardH <= bandTop) {
+          top = Math.max(visTop, Math.round(desiredTop));
+        } else if (desiredTop >= bandBottom) {
+          top = Math.min(visBottom - cardH, Math.round(desiredTop));
+        } else if (desiredTop < bandMid) {
+          top = Math.round(bandTop - cardH);
+        } else {
+          top = Math.round(bandBottom);
+        }
+      } else if (fitsBelow) {
+        top = Math.max(Math.round(bandBottom), Math.min(Math.round(visBottom - cardH), Math.round(desiredTop)));
+      } else if (fitsAbove) {
+        top = Math.max(visTop, Math.min(Math.round(bandTop - cardH), Math.round(desiredTop)));
+      } else if (availBelow >= availAbove) {
+        top = Math.round(bandBottom);
+        maxCardH = Math.max(minH, Math.floor(availBelow));
+      } else {
+        maxCardH = Math.max(minH, Math.floor(availAbove));
+        top = Math.max(visTop, Math.round(bandTop - maxCardH));
+      }
+      return { left, top, maxCardH };
+    };
+
+    const renderCharRowsData = (rawText) => {
+      const clean = String(rawText || '').replace(/\r\n/g, '\n').trim();
+      const items = P.describeUnicodeChars(clean);
+      const total = items.length;
+      const samplePts = Array.from(clean.replace(/\s+/g, ' ').trim());
+      const sampleStr =
+        samplePts.length > 14 ? `${samplePts.slice(0, 14).join('')}…` : samplePts.join('');
+      const countLabel = total > 0 ? `${total} ${total === 1 ? 'char' : 'chars'}` : '';
+      const rowsHtml = total
+        ? items
+            .map((c) => {
+              const glyphCell = c.isFormat
+                ? `<span class="ocr-char-badge">${escapeHtml(c.badge)}</span>`
+                : `<span class="ocr-char-glyph${c.isCombining ? ' is-combining' : ''}">${escapeHtml(c.display)}</span>`;
+              return `
+                <div class="ocr-char-row${c.isFormat ? ' is-format' : ''}">
+                  ${glyphCell}
+                  <span class="ocr-char-hex">U+${c.hex}</span>
+                  <span class="ocr-char-name">${escapeHtml(c.name)}</span>
+                </div>
+              `;
+            })
+            .join('')
+        : '<div class="doc-text-char-empty">Type or paste text to inspect characters, codepoints, and short names</div>';
+      return { items, total, sampleStr, countLabel, rowsHtml };
+    };
+
+    const setCharWinColorClass = (el, colKey) => {
+      if (!el) return;
+      el.classList.remove('annot-c-r', 'annot-c-s', 'annot-c-t', 'annot-c-k');
+      el.classList.add(`annot-c-${colKey || 'r'}`);
+    };
+
+    const syncCharWinContent = (el, rawText) => {
+      if (!el) return;
+      const data = renderCharRowsData(rawText);
+      const sampleEl = el.querySelector('.doc-char-win-sample');
+      const countEl = el.querySelector('.doc-char-win-count');
+      const listEl = el.querySelector('.doc-char-win-list');
+      if (sampleEl) sampleEl.textContent = data.sampleStr;
+      if (countEl) {
+        countEl.textContent = data.countLabel;
+        countEl.classList.toggle('is-hidden', !data.countLabel);
+      }
+      if (listEl) listEl.innerHTML = data.rowsHtml;
+      return data;
+    };
+
+    // Keeps a U+ Chars window inside visible stage bounds and clear of any selected line beneath it,
+    // capping list height with smooth scrolling instead of overflowing into hidden areas.
+    const fitCharWinToVisibleSafeSpace = (el, ann, isEditing) => {
+      if (!el || !stageRowEl) return;
+      const listEl = el.querySelector('.doc-char-win-list');
+      if (!listEl) return;
+      const rowRect = stageRowEl.getBoundingClientRect();
+      if (rowRect.width < 20 || rowRect.height < 20) return;
+      const pad = 8;
+      const gap = 6;
+      const winLeft = parseFloat(el.style.left || '0') || 0;
+      let winTop = parseFloat(el.style.top || '0') || 0;
+      const winW = el.offsetWidth || 268;
+      const chromeH = Math.max(38, el.offsetHeight - listEl.offsetHeight);
+
+      const selRects = getSelectedLineRectsInRow().filter(
+        (f) => f.right > winLeft && f.left < winLeft + winW
+      );
+      let safeBottom = rowRect.height - pad;
+      let safeTop = pad;
+      for (const f of selRects) {
+        if (f.top - gap > winTop + 32) {
+          safeBottom = Math.min(safeBottom, f.top - gap);
+        } else if (f.bottom + gap <= winTop + 6) {
+          safeTop = Math.max(safeTop, f.bottom + gap);
+        }
+      }
+
+      let availListH = Math.floor(safeBottom - winTop - chromeH);
+      if (isEditing && availListH < 64) {
+        const needed = 112 - availListH;
+        const nextTop = Math.max(safeTop, Math.round(winTop - needed));
+        if (nextTop < winTop) {
+          winTop = nextTop;
+          el.style.top = `${winTop}px`;
+          availListH = Math.floor(safeBottom - winTop - chromeH);
+          if (charEditState && charEditState.el === el && charEditState.mode === 'new' && charEditState.draft) {
+            const pt = resolvePanePoint(rowRect.left + winLeft, rowRect.top + winTop, getMarkTarget1(charEditState.draft));
+            charEditState.draft.x1 = pt.nx;
+            charEditState.draft.y1 = pt.ny;
+            if (pt.target === 'ocr') charEditState.draft.target = 'ocr';
+            else delete charEditState.draft.target;
+          }
+        }
+      }
+
+      const safeMaxListH = Math.max(46, availListH);
+      if (ann && Number(ann.listH) > 0) {
+        const clampedH = Math.max(46, Math.min(Math.round(ann.listH), safeMaxListH));
+        listEl.style.height = `${clampedH}px`;
+        listEl.style.maxHeight = `${clampedH}px`;
+      } else {
+        listEl.style.height = '';
+        listEl.style.maxHeight = `${Math.min(220, safeMaxListH)}px`;
+      }
+    };
+
+    const getCharWinMark = (el) => {
+      if (!el) return null;
+      if (el.dataset.draft === '1') {
+        return charEditState && charEditState.draft ? charEditState.draft : null;
+      }
+      const idx = Number(el.dataset.annotIdx);
+      return Number.isInteger(idx) && idx >= 0 && annotations[idx] ? annotations[idx] : null;
+    };
+
+    const closeCharWinEdit = (skipRender = false) => {
+      if (!charEditState) return;
+      const st = charEditState;
+      charEditState = null;
+      if (st.mozhiCtrl) {
+        try {
+          st.mozhiCtrl.detach();
+        } catch (_) {}
+      }
+      const inputEl = st.el ? st.el.querySelector('.doc-char-win-input') : null;
+      if (inputEl && document.activeElement === inputEl) inputEl.blur();
+      if (st.mode === 'new') {
+        if (st.el && st.el.parentNode) st.el.parentNode.removeChild(st.el);
+      } else if (st.editIdx >= 0 && annotations[st.editIdx]) {
+        annotations[st.editIdx].color = st.origColor;
+        if (st.el) {
+          st.el.classList.remove('is-editing');
+          setCharWinColorClass(st.el, st.origColor);
+          syncCharWinContent(st.el, st.origText);
+        }
+      }
+      if (!skipRender) {
+        renderAnnotations();
+        syncBrowserPermalinkIfAnnotated();
+      }
+    };
+
+    const commitCharWinEdit = () => {
+      if (!charEditState) return;
+      const st = charEditState;
+      const inputEl = st.el ? st.el.querySelector('.doc-char-win-input') : null;
+      const val = inputEl ? inputEl.value.replace(/\r\n/g, '\n').trim().slice(0, 160) : '';
+      charEditState = null;
+      if (st.mozhiCtrl) {
+        try {
+          st.mozhiCtrl.detach();
+        } catch (_) {}
+      }
+      if (inputEl && document.activeElement === inputEl) inputEl.blur();
+
+      if (!val) {
+        if (st.mode === 'new') {
+          if (st.el && st.el.parentNode) st.el.parentNode.removeChild(st.el);
+        } else if (st.editIdx >= 0 && annotations[st.editIdx]) {
+          annotations.splice(st.editIdx, 1);
+          selectedAnnotIdx = -1;
+          renderAnnotations();
+          syncBrowserPermalinkIfAnnotated();
+        }
+        return;
+      }
+
+      if (st.mode === 'edit' && st.editIdx >= 0 && annotations[st.editIdx]) {
+        annotations[st.editIdx].text = val;
+        annotations[st.editIdx].color = st.color || activeColor;
+        annotations[st.editIdx].chars = true;
+        selectedAnnotIdx = -1;
+        if (st.el) st.el.classList.remove('is-editing');
+      } else if (st.draft) {
+        const nextMark = {
+          page: currentPageNum(),
+          type: 't',
+          x1: st.draft.x1,
+          y1: st.draft.y1,
+          color: st.color || st.draft.color || activeColor,
+          text: val,
+          chars: true,
+        };
+        if (st.draft.target === 'ocr') nextMark.target = 'ocr';
+        if (st.draft.target2) nextMark.target2 = st.draft.target2;
+        if (st.draft.listH) nextMark.listH = st.draft.listH;
+        annotations.push(nextMark);
+        selectedAnnotIdx = -1;
+        if (st.el && st.el.parentNode) st.el.parentNode.removeChild(st.el);
+      }
+      renderAnnotations();
+      syncBrowserPermalinkIfAnnotated();
+    };
+
+    const bindCharWinEvents = (el) => {
+      const headEl = el.querySelector('.doc-char-win-head');
+      const listEl = el.querySelector('.doc-char-win-list');
+      const copyBtn = el.querySelector('[data-char-win-action="copy"]');
+      const cancelBtn = el.querySelector('[data-char-win-action="cancel"]');
+      const resizerEl = el.querySelector('.doc-char-win-resizer');
+      const inputEl = el.querySelector('.doc-char-win-input');
+
+      if (copyBtn) {
+        copyBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+        copyBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const mark = getCharWinMark(el);
+          const raw = el.classList.contains('is-editing') && inputEl ? inputEl.value : mark ? mark.text : '';
+          const items = P.describeUnicodeChars(String(raw || '').trim());
+          const payload = items.map((c) => `${c.display || c.badge} [U+${c.hex}] ${c.name}`).join('\n');
+          if (payload) {
+            copyTextToClipboard(payload);
+            showViewerToast('Copied Unicode character list');
+          }
+        });
+      }
+
+      if (cancelBtn) {
+        cancelBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+        cancelBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          closeCharWinEdit(false);
+        });
+      }
+
+      if (listEl) {
+        listEl.addEventListener(
+          'wheel',
+          (e) => {
+            if (e.ctrlKey || e.metaKey) return;
+            if (listEl.scrollHeight > listEl.clientHeight + 1) {
+              e.stopPropagation();
+            }
+          },
+          { passive: true }
+        );
+      }
+
+      if (resizerEl && listEl) {
+        resizerEl.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          e.preventDefault();
+          e.stopPropagation();
+          const listRect = listEl.getBoundingClientRect();
+          const drag = {
+            pointerId: e.pointerId,
+            startY: e.clientY,
+            startH: listRect.height,
+            listTop: listRect.top,
+          };
+          el.classList.add('is-resizing');
+          if (resizerEl.setPointerCapture) {
+            try {
+              resizerEl.setPointerCapture(e.pointerId);
+            } catch (_) {}
+          }
+          const onMove = (me) => {
+            if (me.pointerId !== drag.pointerId) return;
+            me.preventDefault();
+            const rowRect = stageRowEl ? stageRowEl.getBoundingClientRect() : null;
+            const resizerH = resizerEl.offsetHeight || 10;
+            const maxH = rowRect
+              ? Math.max(56, Math.floor(rowRect.bottom - drag.listTop - resizerH - 8))
+              : 420;
+            const nextH = Math.max(
+              46,
+              Math.min(maxH, Math.round(drag.startH + (me.clientY - drag.startY)))
+            );
+            listEl.style.height = `${nextH}px`;
+            listEl.style.maxHeight = `${nextH}px`;
+            const mark = getCharWinMark(el);
+            if (mark) mark.listH = nextH;
+          };
+          const finishResize = (ue) => {
+            if (ue && ue.pointerId !== drag.pointerId) return;
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', finishResize);
+            window.removeEventListener('pointercancel', finishResize);
+            el.classList.remove('is-resizing');
+            suppressStageClickUntil = performance.now() + 350;
+          };
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', finishResize);
+          window.addEventListener('pointercancel', finishResize);
+        });
+        resizerEl.addEventListener('dblclick', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const mark = getCharWinMark(el);
+          if (mark) delete mark.listH;
+          fitCharWinToVisibleSafeSpace(el, mark, el.classList.contains('is-editing'));
+        });
+      }
+
+      if (inputEl) {
+        inputEl.addEventListener('input', () => {
+          const mark = getCharWinMark(el);
+          syncCharWinContent(el, inputEl.value);
+          if (charEditState && charEditState.el === el && charEditState.draft) {
+            charEditState.draft.text = inputEl.value;
+          }
+          fitCharWinToVisibleSafeSpace(el, mark, true);
+        });
+        inputEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            closeCharWinEdit(false);
+          } else if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+            e.preventDefault();
+            e.stopPropagation();
+            commitCharWinEdit();
+          }
+        });
+      }
+
+      // Unified drag-to-move (header in Display & Edit, body in Display) + single-click-to-edit
+      const startDrag = (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (e.target.closest('button, textarea, input, .doc-char-win-resizer')) return;
+        const isEditing = el.classList.contains('is-editing');
+        if (isEditing && !e.target.closest('.doc-char-win-head')) return;
+        // Let the user drag the native scrollbar on tall scrollable lists
+        if (
+          listEl &&
+          listEl.contains(e.target) &&
+          listEl.scrollHeight > listEl.clientHeight + 1 &&
+          e.clientX >= listEl.getBoundingClientRect().right - 16
+        ) {
+          return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        const mark = getCharWinMark(el);
+        if (!mark) return;
+        const origLeft = parseFloat(el.style.left || '0') || 0;
+        const origTop = parseFloat(el.style.top || '0') || 0;
+        const drag = {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          origLeft,
+          origTop,
+          moved: false,
+          wasEditing: isEditing,
+        };
+        const onMove = (me) => {
+          if (me.pointerId !== drag.pointerId) return;
+          const dx = me.clientX - drag.startX;
+          const dy = me.clientY - drag.startY;
+          if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+          drag.moved = true;
+          me.preventDefault();
+          if (!stageRowEl) return;
+          const rowRect = stageRowEl.getBoundingClientRect();
+          const winW = el.offsetWidth || 268;
+          const winH = el.offsetHeight || 120;
+          const nextLeft = Math.max(4, Math.min(Math.max(4, rowRect.width - winW - 4), Math.round(drag.origLeft + dx)));
+          const nextTop = Math.max(4, Math.min(Math.max(4, rowRect.height - winH - 4), Math.round(drag.origTop + dy)));
+          el.style.left = `${nextLeft}px`;
+          el.style.top = `${nextTop}px`;
+          const curMark = getCharWinMark(el);
+          if (curMark) {
+            const pt = resolvePanePoint(rowRect.left + nextLeft, rowRect.top + nextTop, getMarkTarget1(curMark));
+            curMark.x1 = pt.nx;
+            curMark.y1 = pt.ny;
+            delete curMark.target2;
+            if (pt.target === 'ocr') curMark.target = 'ocr';
+            else delete curMark.target;
+          }
+        };
+        const finishDrag = (isCancel) => (ue) => {
+          if (ue && ue.pointerId !== drag.pointerId) return;
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onCancel);
+          suppressStageClickUntil = performance.now() + 450;
+          if (drag.moved) {
+            positionCharWindows();
+            if (el.dataset.draft !== '1') syncBrowserPermalinkIfAnnotated();
+            return;
+          }
+          if (!isCancel && !drag.wasEditing && el.dataset.draft !== '1') {
+            const idx = Number(el.dataset.annotIdx);
+            if (Number.isInteger(idx) && idx >= 0 && annotations[idx]) {
+              openCharWinEditForIdx(idx);
+            }
+          }
+        };
+        const onUp = finishDrag(false);
+        const onCancel = finishDrag(true);
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onCancel);
+      };
+
+      el.addEventListener('pointerdown', startDrag);
+      if (headEl) {
+        headEl.addEventListener('dblclick', (e) => e.stopPropagation());
+      }
+    };
+
+    const createCharWinElement = (ann, idx, isEditing) => {
+      const colKey = ann.color || 'r';
+      const el = document.createElement('div');
+      el.className = `doc-char-win annot-char-card annot-c-${colKey}${isEditing ? ' is-editing' : ''}${idx >= 0 && idx === selectedAnnotIdx ? ' is-selected' : ''}`;
+      if (idx >= 0) el.dataset.annotIdx = String(idx);
+      else el.dataset.draft = '1';
+      el.setAttribute('role', 'region');
+      el.setAttribute('aria-label', 'Unicode character card');
+      el.innerHTML = `
+        <div class="doc-char-win-head" title="Click to edit · drag to move">
+          <div class="doc-char-win-head-left">
+            <button type="button" class="doc-text-mozhi-btn doc-char-win-edit-only" data-char-win-mozhi aria-pressed="false" title="Mozhi 2 Malayalam typing (type Manglish, e.g. ente → എൻ്റെ, \\word for English)">മ Mozhi</button>
+            <span class="doc-char-win-sample doc-char-win-view-only"></span>
+            <span class="doc-char-win-count"></span>
+          </div>
+          <div class="doc-char-win-head-right">
+            <button type="button" class="doc-tool-btn doc-char-win-copy doc-char-win-view-only" data-char-win-action="copy" title="Copy character breakdown">Copy</button>
+            <button type="button" class="doc-tool-btn doc-text-close-btn doc-char-win-edit-only" data-char-win-action="cancel" aria-label="Cancel" title="Cancel (Esc)">×</button>
+          </div>
+        </div>
+        <div class="doc-char-win-input-wrap doc-char-win-edit-only">
+          <textarea class="doc-text-input doc-char-win-input" rows="1" maxlength="160" placeholder="Type characters (e.g. ൻെറ or ന്റെ)…"></textarea>
+        </div>
+        <div class="doc-char-win-list" aria-live="polite"></div>
+        <div class="doc-char-win-resizer" role="separator" aria-orientation="horizontal" aria-label="Resize character card height" title="Drag to resize height (double-click to reset)">
+          <span class="doc-char-win-grip" aria-hidden="true"></span>
+        </div>
+      `;
+      syncCharWinContent(el, ann.text || '');
+      bindCharWinEvents(el);
+      return el;
+    };
+
+    const attachCharWinMozhi = (el) => {
+      const inputEl = el.querySelector('.doc-char-win-input');
+      const mozhiBtn = el.querySelector('[data-char-win-mozhi]');
+      const syncPlaceholder = (forcedOn) => {
+        if (!inputEl) return;
+        const on = typeof forcedOn === 'boolean' ? forcedOn : mozhiBtn?.getAttribute('aria-pressed') === 'true';
+        inputEl.placeholder = on
+          ? 'Type Manglish (e.g. ente → എൻ്റെ, \\word for English)…'
+          : 'Type characters (e.g. ൻെറ or ന്റെ)…';
+      };
+      const ctrl = bindMozhiToggle({
+        input: inputEl,
+        btn: mozhiBtn,
+        storageKey: STORAGE_KEY_MOZHI_ANNOT,
+        eagerIfEnabled: false,
+        onToggle: (on) => syncPlaceholder(on),
+        onError: (err) => showViewerToast((err && err.message) || 'Could not load Mozhi 2 typing'),
+      });
+      if (ctrl.isEnabled()) ctrl.ensureLoaded();
+      return ctrl;
+    };
+
+    positionCharWindows = () => {
+      if (!charCardsLayerEl || !stageRowEl) return;
+      const cards = charCardsLayerEl.querySelectorAll('.doc-char-win');
+      if (!cards.length) return;
+      const rowRect = stageRowEl.getBoundingClientRect();
+      const stageRect = stageEl.getBoundingClientRect();
+      const scanRect = surfaceEl.getBoundingClientRect();
+      if (rowRect.width < 20 || rowRect.height < 20 || scanRect.width < 20) return;
+      const ocrReady = isOcrAnnotReady();
+      const ocrPaneRect = ocrReady && ocrPaneEl ? ocrPaneEl.getBoundingClientRect() : null;
+      const ocrRect = ocrReady && ocrSurfaceEl ? ocrSurfaceEl.getBoundingClientRect() : null;
+      const scanVisLeft = stageRect.left - rowRect.left;
+      const scanVisRight = stageRect.right - rowRect.left;
+      const ocrVisLeft = ocrPaneRect ? ocrPaneRect.left - rowRect.left : 0;
+      const ocrVisRight = ocrPaneRect ? ocrPaneRect.right - rowRect.left : 0;
+      const sideBySide = Boolean(ocrReady && ocrPaneRect && ocrPaneRect.width > 0 && ocrPaneRect.left >= stageRect.right - 20);
+      const divX = sideBySide ? (scanVisRight + ocrVisLeft) / 2 : -1;
+
+      cards.forEach((el) => {
+        const ann = getCharWinMark(el);
+        if (!ann) return;
+        const t1 = getMarkTarget1(ann);
+        if (t1 === 'ocr' && (!ocrReady || !ocrRect || ocrRect.width < 20)) {
+          el.classList.add('is-offpane');
+          return;
+        }
+        const sr = t1 === 'ocr' ? ocrRect : scanRect;
+        const px = sr.left - rowRect.left + (ann.x1 / 1000) * sr.width;
+        const py = sr.top - rowRect.top + (ann.y1 / 1000) * sr.height;
+        const w = el.offsetWidth || 268;
+        const offPane =
+          (t1 === 'scan' && (px + w < scanVisLeft - 8 || px > scanVisRight + 12)) ||
+          (t1 === 'ocr' && (px + w < ocrVisLeft - 12 || px > ocrVisRight + 8));
+        el.classList.toggle('is-offpane', offPane);
+        if (offPane) return;
+        el.style.left = `${Math.round(px)}px`;
+        el.style.top = `${Math.round(py)}px`;
+        fitCharWinToVisibleSafeSpace(el, ann, el.classList.contains('is-editing'));
+
+        if (sideBySide && el.dataset.draft !== '1') {
+          if (w > 0 && px < divX && px + w > divX) {
+            ann.target = t1;
+            ann.target2 = t1 === 'scan' ? 'ocr' : 'scan';
+          } else {
+            delete ann.target2;
+            if (t1 === 'ocr') ann.target = 'ocr';
+            else delete ann.target;
+          }
+        }
+      });
+    };
+
+    renderCharWindows = () => {
+      if (!charCardsLayerEl) return;
+      const pg = currentPageNum();
+      const activeEl = charEditState && charEditState.el && charCardsLayerEl.contains(charEditState.el)
+        ? charEditState.el
+        : null;
+
+      // Remove stale non-editing cards while preserving the live editing window untouched
+      Array.from(charCardsLayerEl.children).forEach((child) => {
+        if (child !== activeEl) child.remove();
+      });
+
+      const ocrReady = isOcrAnnotReady();
+      for (let i = 0; i < annotations.length; i++) {
+        const ann = annotations[i];
+        if (ann.page !== pg || !isCharCardMark(ann)) continue;
+        if (ann.target === 'ocr' && !ocrReady) continue;
+        if (activeEl && charEditState.mode === 'edit' && charEditState.editIdx === i) {
+          activeEl.dataset.annotIdx = String(i);
+          setCharWinColorClass(activeEl, ann.color || 'r');
+          activeEl.classList.toggle('is-selected', i === selectedAnnotIdx);
+          continue;
+        }
+        const el = createCharWinElement(ann, i, false);
+        charCardsLayerEl.appendChild(el);
+      }
+
+      if (activeEl && charEditState && charEditState.mode === 'new' && charEditState.draft) {
+        setCharWinColorClass(activeEl, charEditState.color || charEditState.draft.color || 'r');
+      }
+
+      positionCharWindows();
+    };
+
+    const openCharWinEditForIdx = (idx) => {
+      const mark = annotations[idx];
+      if (!mark || !isCharCardMark(mark)) return false;
+      closeTextEditor(true);
+      if (charEditState) {
+        if (charEditState.mode === 'edit' && charEditState.editIdx === idx) return true;
+        commitCharWinEdit();
+      }
+      selectedAnnotIdx = idx;
+      if (!annotDrawerOpen) setAnnotDrawerOpen(true);
+      activeColor = mark.color || activeColor;
+      container.querySelectorAll('[data-annot-color]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.annotColor === activeColor);
+      });
+      renderAnnotations();
+      const el = charCardsLayerEl
+        ? charCardsLayerEl.querySelector(`.doc-char-win[data-annot-idx="${idx}"]`)
+        : null;
+      if (!el) return false;
+      el.classList.add('is-editing', 'is-selected');
+      const inputEl = el.querySelector('.doc-char-win-input');
+      if (inputEl) inputEl.value = mark.text || '';
+      const mozhiCtrl = attachCharWinMozhi(el);
+      charEditState = {
+        mode: 'edit',
+        editIdx: idx,
+        draft: null,
+        color: mark.color || activeColor,
+        origText: mark.text || '',
+        origColor: mark.color || activeColor,
+        el,
+        mozhiCtrl,
+        openedAt: performance.now(),
+      };
+      fitCharWinToVisibleSafeSpace(el, mark, true);
+      requestAnimationFrame(() => {
+        if (inputEl) {
+          inputEl.focus();
+          inputEl.setSelectionRange(inputEl.value.length, inputEl.value.length);
+        }
+      });
+      return true;
+    };
+
+    const openNewCharWin = ({ target, x1, y1, color, maxCardH }) => {
+      if (!charCardsLayerEl) return;
+      closeTextEditor(true);
+      if (charEditState) commitCharWinEdit();
+      const draft = {
+        page: currentPageNum(),
+        type: 't',
+        x1,
+        y1,
+        color: color || activeColor,
+        text: '',
+        chars: true,
+      };
+      if (target === 'ocr') draft.target = 'ocr';
+      const el = createCharWinElement(draft, -1, true);
+      charCardsLayerEl.appendChild(el);
+      const mozhiCtrl = attachCharWinMozhi(el);
+      charEditState = {
+        mode: 'new',
+        editIdx: -1,
+        draft,
+        color: draft.color,
+        origText: '',
+        origColor: draft.color,
+        el,
+        mozhiCtrl,
+        openedAt: performance.now(),
+      };
+      positionCharWindows();
+      if (maxCardH) {
+        const listEl = el.querySelector('.doc-char-win-list');
+        if (listEl) {
+          const chromeH = Math.max(76, el.offsetHeight - listEl.offsetHeight);
+          const cap = Math.max(46, Math.floor(maxCardH - chromeH));
+          listEl.style.maxHeight = `${Math.min(220, cap)}px`;
+        }
+      }
+      const inputEl = el.querySelector('.doc-char-win-input');
+      requestAnimationFrame(() => {
+        if (inputEl) {
+          inputEl.focus();
+          inputEl.setSelectionRange(0, 0);
+        }
+      });
+    };
+
+    const closeTextEditor = (skipRender = false) => {
+      const wasEdit = Boolean(textEditContext && textEditContext.mode === 'edit');
       textEditContext = null;
       annotMozhi.reset();
       if (textInputEl && document.activeElement === textInputEl) textInputEl.blur();
       if (textEditorEl) textEditorEl.classList.add('is-hidden');
       if (textInputEl) textInputEl.value = '';
-      if (textCharPreviewEl) textCharPreviewEl.innerHTML = '';
-      if (textCharCountEl) textCharCountEl.textContent = '';
+      if (wasEdit && !skipRender) renderAnnotations();
+    };
+
+    const closeAnyTextEditor = (skipRender = false) => {
+      closeTextEditor(skipRender);
+      closeCharWinEdit(skipRender);
     };
 
     const openTextEditor = (optsEd) => {
       if (!textEditorEl || !textInputEl) return;
+      if (optsEd.chars) {
+        if (optsEd.mode === 'edit' && optsEd.editIdx >= 0) {
+          openCharWinEditForIdx(optsEd.editIdx);
+        } else {
+          openNewCharWin(optsEd);
+        }
+        return;
+      }
+      closeCharWinEdit(true);
       textEditContext = optsEd;
       textEditorOpenedAt = performance.now();
       annotMozhi.reset();
       if (annotMozhi.isEnabled()) annotMozhi.ensureLoaded();
-      const isChars = Boolean(optsEd.chars);
       if (stageRowEl) {
         if (textEditorEl.parentNode !== stageRowEl) stageRowEl.appendChild(textEditorEl);
         const rowRect = stageRowEl.getBoundingClientRect();
         const pt = targetNormToClient(optsEd.x1, optsEd.y1, optsEd.target || 'scan');
-        const px = Math.max(8, Math.min(rowRect.width - 8, pt.x - rowRect.left));
-        const py = Math.max(8, Math.min(rowRect.height - 8, pt.y - rowRect.top));
-        textEditorEl.style.left = `${Math.round(px)}px`;
-        textEditorEl.style.top = `${Math.round(py)}px`;
-        textEditorEl.classList.toggle('align-right', px > rowRect.width - (isChars ? 365 : 290));
-        textEditorEl.classList.toggle('align-top', py > rowRect.height - (isChars ? 290 : 145));
+        const placed = computeSafeCardPlacement({
+          desiredLeft: pt.x - rowRect.left,
+          desiredTop: pt.y - rowRect.top,
+          cardW: 256,
+          cardH: 108,
+          minH: 88,
+        });
+        textEditorEl.style.left = `${placed.left}px`;
+        textEditorEl.style.top = `${placed.top}px`;
+        textEditorEl.classList.remove('align-right', 'align-top');
+        if (optsEd.mode === 'new') {
+          const safePt = resolvePanePoint(rowRect.left + placed.left, rowRect.top + placed.top, optsEd.target || 'scan');
+          textEditContext.x1 = safePt.nx;
+          textEditContext.y1 = safePt.ny;
+          textEditContext.target = safePt.target;
+        }
       } else {
         const hostSurface = optsEd.target === 'ocr' && ocrSurfaceEl ? ocrSurfaceEl : surfaceEl;
         if (hostSurface && textEditorEl.parentNode !== hostSurface) {
@@ -17209,15 +17840,15 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         }
         textEditorEl.style.left = `${(optsEd.x1 / 10).toFixed(2)}%`;
         textEditorEl.style.top = `${(optsEd.y1 / 10).toFixed(2)}%`;
-        textEditorEl.classList.toggle('align-right', optsEd.x1 > (isChars ? 520 : 580));
-        textEditorEl.classList.toggle('align-top', optsEd.y1 > (isChars ? 640 : 760));
+        textEditorEl.classList.toggle('align-right', optsEd.x1 > 580);
+        textEditorEl.classList.toggle('align-top', optsEd.y1 > 760);
       }
       const pal = ANNOT_PALETTE[optsEd.color] || ANNOT_PALETTE.r;
       textEditorEl.style.borderColor = pal.stroke;
-      textEditorEl.setAttribute('aria-label', isChars ? 'Unicode Chars annotation' : 'Text note annotation');
       textInputEl.value = optsEd.initialText || '';
-      setTextEditorMode(isChars ? 'chars' : 'note');
+      syncTextEditorPlaceholder();
       textEditorEl.classList.remove('is-hidden');
+      if (optsEd.mode === 'edit') renderAnnotations();
       requestAnimationFrame(() => {
         textInputEl.focus();
         textInputEl.setSelectionRange(textInputEl.value.length, textInputEl.value.length);
@@ -17228,8 +17859,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (!textEditContext || !textInputEl) return;
       const val = textInputEl.value.replace(/\r\n/g, '\n').trim().slice(0, 160);
       const ctx = textEditContext;
-      const useChars = textEditorMode === 'chars';
-      closeTextEditor();
+      closeTextEditor(true);
       if (!val) {
         if (ctx.mode === 'edit' && ctx.editIdx >= 0 && annotations[ctx.editIdx]) {
           annotations.splice(ctx.editIdx, 1);
@@ -17242,8 +17872,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (ctx.mode === 'edit' && ctx.editIdx >= 0 && annotations[ctx.editIdx]) {
         annotations[ctx.editIdx].text = val;
         annotations[ctx.editIdx].color = ctx.color || activeColor;
-        if (useChars) annotations[ctx.editIdx].chars = true;
-        else delete annotations[ctx.editIdx].chars;
+        delete annotations[ctx.editIdx].chars;
         selectedAnnotIdx = -1;
       } else {
         const nextMark = {
@@ -17254,7 +17883,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           color: ctx.color || activeColor,
           text: val,
         };
-        if (useChars) nextMark.chars = true;
         if (ctx.target === 'ocr') nextMark.target = 'ocr';
         annotations.push(nextMark);
         selectedAnnotIdx = -1;
@@ -17263,14 +17891,18 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       syncBrowserPermalinkIfAnnotated();
     };
 
-    if (textCancelBtn) textCancelBtn.addEventListener('click', closeTextEditor);
+    const commitAnyTextEditor = () => {
+      if (charEditState) commitCharWinEdit();
+      if (textEditContext) commitTextEditor();
+    };
+
+    if (textCancelBtn) textCancelBtn.addEventListener('click', () => closeTextEditor(false));
     if (textInputEl) {
-      textInputEl.addEventListener('input', updateTextCharPreview);
       textInputEl.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           e.preventDefault();
           e.stopPropagation();
-          closeTextEditor();
+          closeTextEditor(false);
         } else if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
           e.preventDefault();
           e.stopPropagation();
@@ -17281,10 +17913,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     const onTextEditorOutsidePointerDown = (e) => {
       suppressStageClickUntil = 0;
-      if (!textEditContext) return;
+      if (!textEditContext && !charEditState) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       const target = e.target;
       if (target && target.closest && target.closest('#doc-text-editor')) return;
+      if (charEditState && charEditState.el && target && charEditState.el.contains(target)) return;
       // Color swatches recolor the active editor live without closing it
       if (target && target.closest && target.closest('[data-annot-color]')) return;
       // Destructive toolbar actions act directly without committing first
@@ -17293,6 +17926,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
       // Prevent a habitual double-click on the same mark from immediately dismissing the editor
       if (
+        textEditContext &&
         textEditContext.mode === 'edit' &&
         performance.now() - textEditorOpenedAt < 340 &&
         target &&
@@ -17307,7 +17941,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         }
       }
       const inStage = Boolean(stageRowEl && target && stageRowEl.contains(target));
-      commitTextEditor();
+      commitAnyTextEditor();
       if (inStage) {
         e.preventDefault();
         e.stopPropagation();
@@ -17331,7 +17965,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     document.addEventListener('click', onStageClickSuppress, true);
 
     const setActiveTool = (tool) => {
-      closeTextEditor();
+      closeAnyTextEditor(true);
       if (tool !== 'pan') {
         hideCharPopover();
         if (!annotDrawerOpen) setAnnotDrawerOpen(true);
@@ -17365,7 +17999,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     };
 
     const undoPageAnnotation = () => {
-      closeTextEditor();
+      closeAnyTextEditor(true);
       const pg = currentPageNum();
       for (let i = annotations.length - 1; i >= 0; i--) {
         if (annotations[i].page === pg) {
@@ -17380,7 +18014,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     };
 
     const deleteSelectedAnnotation = () => {
-      closeTextEditor();
+      closeAnyTextEditor(true);
       if (selectedAnnotIdx < 0 || selectedAnnotIdx >= annotations.length) return false;
       annotations.splice(selectedAnnotIdx, 1);
       selectedAnnotIdx = -1;
@@ -17390,7 +18024,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     };
 
     const clearPageAnnotations = () => {
-      closeTextEditor();
+      closeAnyTextEditor(true);
       const pg = currentPageNum();
       let removed = 0;
       for (let i = annotations.length - 1; i >= 0; i--) {
@@ -17425,6 +18059,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           const pal = ANNOT_PALETTE[activeColor] || ANNOT_PALETTE.r;
           if (textEditorEl) textEditorEl.style.borderColor = pal.stroke;
         }
+        if (charEditState) {
+          charEditState.color = activeColor;
+          if (charEditState.draft) charEditState.draft.color = activeColor;
+          setCharWinColorClass(charEditState.el, activeColor);
+        }
         if (selectedAnnotIdx >= 0 && annotations[selectedAnnotIdx]) {
           annotations[selectedAnnotIdx].color = activeColor;
           renderAnnotations();
@@ -17432,6 +18071,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         }
         if (textEditContext && textInputEl) {
           textInputEl.focus();
+        } else if (charEditState && charEditState.el) {
+          const inp = charEditState.el.querySelector('.doc-char-win-input');
+          if (inp) inp.focus();
         }
       });
     });
@@ -17447,6 +18089,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const openTextEditForIdx = (idx) => {
       const mark = annotations[idx];
       if (!mark || mark.type !== 't') return false;
+      if (mark.chars) return openCharWinEditForIdx(idx);
       selectedAnnotIdx = idx;
       if (!annotDrawerOpen) setAnnotDrawerOpen(true);
       activeColor = mark.color || activeColor;
@@ -17462,7 +18105,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         y1: mark.y1,
         color: mark.color || activeColor,
         initialText: mark.text || '',
-        chars: Boolean(mark.chars),
+        chars: false,
       });
       return true;
     };
@@ -17762,8 +18405,30 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       e.stopPropagation();
       selectedAnnotIdx = -1;
       const pt = resolvePanePoint(e.clientX, e.clientY, fallbackTarget);
-      const ocrReady = isOcrAnnotReady();
-      if (activeTool === 't' || activeTool === 'c') {
+      if (activeTool === 'c') {
+        const rowRect = stageRowEl ? stageRowEl.getBoundingClientRect() : null;
+        const estW = Math.min(286, Math.max(230, (rowRect ? rowRect.width : 300) - 16));
+        const placed = computeSafeCardPlacement({
+          desiredLeft: rowRect ? e.clientX - rowRect.left : 12,
+          desiredTop: rowRect ? e.clientY - rowRect.top : 12,
+          cardW: estW,
+          cardH: 224,
+          minH: 126,
+        });
+        const safePt = rowRect
+          ? resolvePanePoint(rowRect.left + placed.left, rowRect.top + placed.top, fallbackTarget)
+          : pt;
+        openNewCharWin({
+          target: safePt.target,
+          x1: safePt.nx,
+          y1: safePt.ny,
+          color: activeColor,
+          maxCardH: placed.maxCardH,
+        });
+        return;
+      }
+      if (activeTool === 't') {
+        const ocrReady = isOcrAnnotReady();
         const x1 = ocrReady
           ? pt.target === 'scan'
             ? Math.min(1000, Math.max(10, pt.nx))
@@ -17778,7 +18443,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           y1,
           color: activeColor,
           initialText: '',
-          chars: activeTool === 'c',
+          chars: false,
         });
         return;
       }
@@ -17895,7 +18560,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       stageRowEl.addEventListener('pointerdown', (e) => {
         if (activeTool === 'pan') return;
         if (e.button !== 0 && e.pointerType === 'mouse') return;
-        if (e.target.closest && e.target.closest('#doc-text-editor, .annot-mark, .annot-handle')) return;
+        if (e.target.closest && e.target.closest('#doc-text-editor, .doc-char-win, .annot-mark, .annot-handle')) return;
         startNewMarkAtPoint(stageRowEl, 'row', e, 'scan');
       });
       stageRowEl.addEventListener('pointermove', (e) => {
@@ -18614,7 +19279,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     };
 
     const loadPage = (idx, isInitialMount = false) => {
-      closeTextEditor();
+      closeAnyTextEditor(true);
       selectedAnnotIdx = -1;
       if (!isInitialMount) {
         pendingViewport = null;
@@ -18860,7 +19525,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     };
 
     const activateMode = (nextMode, isInitialMount = false) => {
-      closeTextEditor();
+      closeAnyTextEditor(true);
       iiifLoadSeq++;
       displayedIdx = -1;
       lastPdfRenderKey = '';
@@ -18934,6 +19599,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (activeTool !== 'pan') return;
       if (
         e.target.closest('#doc-text-editor') ||
+        e.target.closest('.doc-char-win') ||
         e.target.closest('.annot-mark') ||
         e.target.closest('.annot-handle')
       ) {
@@ -18965,9 +19631,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     // Click-and-drag panning when zoomed beyond 100% (Pan mode only)
     let dragState = null;
     stageEl.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('#doc-text-editor')) return;
+      if (e.target.closest('#doc-text-editor, .doc-char-win')) return;
       if (activeTool !== 'pan') return;
-      if (selectedAnnotIdx >= 0 && !e.target.closest('.annot-mark')) {
+      if (selectedAnnotIdx >= 0 && !e.target.closest('.annot-mark, .doc-char-win')) {
         selectedAnnotIdx = -1;
         renderAnnotations();
       }
@@ -19806,12 +20472,14 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           promotedIdx: -1,
         };
         const clampToStage = (tx, ty) => {
-          const boundsEl = isOcrAnnotReady() && stageRowEl ? stageRowEl : surfaceEl;
+          const boundsEl = stageRowEl || surfaceEl;
           const b = boundsEl ? boundsEl.getBoundingClientRect() : null;
           if (!b) return { tx, ty };
+          const cardW = Math.min(280, Math.max(180, b.width - 16));
+          const cardH = Math.min(200, Math.max(100, b.height - 16));
           return {
-            tx: Math.max(b.left + 8, Math.min(b.right - 16, tx)),
-            ty: Math.max(b.top + 8, Math.min(b.bottom - 16, ty)),
+            tx: Math.max(b.left + 8, Math.min(b.right - cardW - 8, tx)),
+            ty: Math.max(b.top + 8, Math.min(b.bottom - cardH - 8, ty)),
           };
         };
         const onMove = (me) => {
@@ -19879,7 +20547,20 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (!btn) return;
         if (btn.dataset.charAction === 'pin' && lastCharRawText) {
           const popRect = ocrCharPopoverEl.getBoundingClientRect();
-          const pt = resolvePanePoint(popRect.left, popRect.top, 'ocr');
+          const rowRect = stageRowEl ? stageRowEl.getBoundingClientRect() : null;
+          let pt;
+          if (rowRect) {
+            const placed = computeSafeCardPlacement({
+              desiredLeft: popRect.left - rowRect.left,
+              desiredTop: popRect.top - rowRect.top,
+              cardW: Math.max(240, Math.min(300, Math.round(popRect.width || 268))),
+              cardH: Math.max(110, Math.min(260, Math.round(popRect.height || 180))),
+              minH: 96,
+            });
+            pt = resolvePanePoint(rowRect.left + placed.left, rowRect.top + placed.top, 'ocr');
+          } else {
+            pt = resolvePanePoint(popRect.left, popRect.top, 'ocr');
+          }
           const newMark = {
             page: currentPageNum(),
             type: 't',
@@ -20657,13 +21338,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     ocrBodyEl.addEventListener('pointerdown', (e) => {
       if (activeTool !== 'pan') return;
-      if (selectedAnnotIdx >= 0 && !(e.target.closest && e.target.closest('.annot-mark, .annot-handle'))) {
+      if (selectedAnnotIdx >= 0 && !(e.target.closest && e.target.closest('.annot-mark, .annot-handle, .doc-char-win'))) {
         selectedAnnotIdx = -1;
         renderAnnotations();
       }
     });
     ocrBodyEl.addEventListener('click', async (e) => {
-      if (e.target.closest && e.target.closest('.annot-mark, .annot-handle, #doc-text-editor')) return;
+      if (e.target.closest && e.target.closest('.annot-mark, .annot-handle, #doc-text-editor, .doc-char-win')) return;
       const jumpBtn = e.target.closest('[data-ocr-jump]');
       if (jumpBtn) {
         jumpToOcrPage(Number(jumpBtn.dataset.ocrJump));
@@ -20700,7 +21381,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       ocrPaneOpen &&
       activeTool === 'pan' &&
       !dragState &&
-      !(e.target.closest && e.target.closest('.annot-mark, .annot-handle, #doc-text-editor'));
+      !(e.target.closest && e.target.closest('.annot-mark, .annot-handle, #doc-text-editor, .doc-char-win'));
 
     stageEl.addEventListener('pointermove', (e) => {
       if (!ocrPaneOpen) return;
@@ -20771,8 +21452,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           setMoreMenuOpen(false);
           return true;
         }
+        if (charEditState) {
+          closeCharWinEdit(false);
+          return true;
+        }
         if (textEditContext) {
-          closeTextEditor();
+          closeTextEditor(false);
           return true;
         }
         if (ocrCharPopoverEl && !ocrCharPopoverEl.classList.contains('is-hidden')) {
@@ -20803,7 +21488,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         destroyed = true;
         hideCharPopover();
         if (popDragCancel) popDragCancel();
-        closeTextEditor();
+        closeAnyTextEditor(true);
+        if (charCardsLayerEl) charCardsLayerEl.innerHTML = '';
         annotMozhi.detach();
         if (ocrSearchMozhi) ocrSearchMozhi.detach();
         clearTimeout(ocrSearchTimer);
