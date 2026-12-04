@@ -1966,10 +1966,10 @@ html[data-theme="dark"] mark.match-hl {
   display: inline-block;
   font-family: var(--font-body);
   font-size: 11.5px;
-  padding: 1px 7px;
-  border-radius: var(--radius);
-  background: var(--tint);
-  border: 1px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--tint) 68%, transparent);
+  border: none;
   color: var(--soft);
 }
 
@@ -2599,17 +2599,31 @@ html[data-theme="dark"] .series-run-row:hover {
   min-width: 0;
 }
 
+#modal-error-slot:empty {
+  display: none;
+}
+
 .modal-hero-strip {
   display: flex;
   align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.modal-hero-identity {
+  display: flex;
+  align-items: flex-start;
   gap: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 .modal-cover-wrap {
-  flex: 0 0 56px;
-  width: 56px;
+  flex: 0 0 54px;
+  width: 54px;
 }
 
 .modal-cover-link {
@@ -2617,7 +2631,7 @@ html[data-theme="dark"] .series-run-row:hover {
 }
 
 .modal-cover {
-  width: 56px;
+  width: 54px;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: var(--radius);
@@ -2627,7 +2641,7 @@ html[data-theme="dark"] .series-run-row:hover {
 }
 
 .modal-cover-fallback {
-  width: 56px;
+  width: 54px;
   aspect-ratio: 3 / 4;
   border-radius: var(--radius);
   border: 1px solid var(--line);
@@ -2648,7 +2662,7 @@ html[data-theme="dark"] .series-run-row:hover {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .modal-title {
@@ -2656,7 +2670,7 @@ html[data-theme="dark"] .series-run-row:hover {
   font-family: var(--font-title);
   font-size: 18px;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.24;
   color: var(--ink);
 }
 
@@ -2665,7 +2679,7 @@ html[data-theme="dark"] .series-run-row:hover {
   font-family: var(--font-body);
   font-size: 13px;
   font-style: italic;
-  line-height: 1.35;
+  line-height: 1.32;
   color: var(--soft);
 }
 
@@ -2673,9 +2687,17 @@ html[data-theme="dark"] .series-run-row:hover {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 5px 7px;
+  gap: 5px 10px;
   font-size: 12.5px;
   color: var(--soft);
+  margin-top: 1px;
+}
+
+.modal-meta-facts {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 6px;
 }
 
 .modal-hero-year {
@@ -2685,39 +2707,181 @@ html[data-theme="dark"] .series-run-row:hover {
   color: var(--ink);
 }
 
+.modal-meta-fact {
+  color: var(--soft);
+  font-size: 12.5px;
+}
+
+.modal-meta-pages {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.modal-meta-series {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--saff-d);
+}
+
 .modal-hero-dot {
   color: var(--mute);
+  user-select: none;
 }
 
 .modal-hero-authors {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 5px;
 }
 
-.modal-hero-actions-row {
+.modal-hero-authors .meta-pill-btn {
+  margin: 0;
+}
+
+.modal-hero-side {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  padding-top: 2px;
+  margin-left: auto;
+}
+
+.modal-hero-links {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 6px 10px;
-  margin-top: 2px;
+  gap: 6px 14px;
+  min-height: 20px;
+  margin: 0;
+}
+
+.modal-hero-links #modal-pdf-slot {
+  display: inline-flex;
+  align-items: center;
+}
+
+.modal-hero-links #modal-pdf-slot:empty {
+  display: none;
+}
+
+.modal-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 0;
+  background: transparent;
+  border: none;
+  color: var(--teal-d);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+
+.modal-ext-link-text {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.12s ease;
+}
+
+.modal-ext-arrow {
+  font-size: 11.5px;
+  line-height: 1;
+  opacity: 0.78;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.modal-ext-link:hover {
+  color: var(--teal);
+  text-decoration: none;
+}
+
+.modal-ext-link:hover .modal-ext-link-text {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.5px;
+}
+
+.modal-ext-link:hover .modal-ext-arrow {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
+.modal-pdf-link:hover .modal-ext-arrow {
+  transform: translateY(1px);
+}
+
+html[data-theme="dark"] .modal-ext-link {
+  color: #5eead4;
+}
+
+html[data-theme="dark"] .modal-ext-link:hover {
+  color: #99f6e4;
+}
+
+.modal-hero-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.modal-hero-buttons .btn-secondary {
+  height: 27px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  box-shadow: 0 1px 1px rgba(15, 23, 42, 0.04);
+}
+
+.modal-hero-buttons .btn-secondary:hover:not(:disabled) {
+  background: var(--tint);
+  border-color: var(--soft);
+}
+
+html[data-theme="dark"] .modal-hero-buttons .btn-secondary {
+  background: var(--paper);
+  border-color: var(--line-strong);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .modal-hero-buttons .btn-secondary:hover:not(:disabled) {
+  background: var(--tint-hover);
+  border-color: var(--soft);
 }
 
 .modal-details-toggle {
-  height: 28px;
-  padding: 0 10px;
-  font-size: 12px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
 
-.modal-details-toggle.is-open {
+.modal-hero-buttons .modal-details-toggle.is-open {
   border-color: var(--teal);
   background: var(--teal-l);
   color: var(--teal-d);
+}
+
+html[data-theme="dark"] .modal-hero-buttons .modal-details-toggle.is-open {
+  border-color: var(--teal);
+  background: rgba(45, 212, 191, 0.16);
+  color: #5eead4;
 }
 
 .modal-details-dot {
@@ -2774,23 +2938,35 @@ html[data-theme="dark"] .modal-details-panel {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 11.5px;
-  padding: 1px 7px;
-  border-radius: var(--radius);
-  background: var(--tint);
-  border: 1px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--tint) 68%, transparent);
+  border: none;
   color: var(--soft);
 }
 
-.meta-pill-col {
-  border-color: var(--teal-border);
-  background: var(--teal-l);
-  color: var(--teal-d);
+.meta-pill-btn.meta-pill-col {
+  border-color: var(--saff-border);
+  background: var(--saff-l);
+  color: var(--saff-d);
 }
 
-.meta-pill-col:hover {
-  border-color: var(--teal);
-  background: var(--teal);
-  color: var(--white);
+.meta-pill-btn.meta-pill-col:hover {
+  border-color: var(--saff);
+  background: color-mix(in srgb, var(--saff) 22%, var(--saff-l));
+  color: var(--saff-d);
+}
+
+html[data-theme="dark"] .meta-pill-btn.meta-pill-col {
+  background: rgba(217, 119, 6, 0.14);
+  border-color: rgba(245, 158, 11, 0.34);
+  color: #fbbf24;
+}
+
+html[data-theme="dark"] .meta-pill-btn.meta-pill-col:hover {
+  background: rgba(217, 119, 6, 0.24);
+  border-color: #fbbf24;
+  color: #fde68a;
 }
 
 .modal-meta-grid {
@@ -5101,21 +5277,35 @@ html[data-theme="dark"] .blog-card {
 .meta-pill-btn {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  padding: 2px 10px;
   margin: 2px 5px 2px 0;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--tint);
-  color: var(--ink);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent);
+  background: color-mix(in srgb, var(--teal-l) 68%, var(--white));
+  color: var(--teal-d);
   font-size: 12px;
   font-family: var(--font-body);
+  line-height: 1.35;
   cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
 
 .meta-pill-btn:hover {
   border-color: var(--teal);
   background: var(--teal-l);
   color: var(--teal-d);
+}
+
+html[data-theme="dark"] .meta-pill-btn {
+  background: rgba(45, 212, 191, 0.11);
+  border-color: rgba(94, 234, 212, 0.28);
+  color: #5eead4;
+}
+
+html[data-theme="dark"] .meta-pill-btn:hover {
+  background: rgba(45, 212, 191, 0.22);
+  border-color: #5eead4;
+  color: #99f6e4;
 }
 
 .modal-section {
@@ -5651,7 +5841,11 @@ html[data-theme="dark"] .toast {
     padding: 10px 12px calc(18px + env(safe-area-inset-bottom));
   }
   .modal-hero-strip {
+    gap: 8px 10px;
+  }
+  .modal-hero-identity {
     gap: 10px;
+    flex-basis: 100%;
   }
   .modal-cover-wrap {
     flex: 0 0 46px;
@@ -5663,6 +5857,22 @@ html[data-theme="dark"] .toast {
   }
   .modal-title {
     font-size: 16px;
+  }
+  .modal-hero-side {
+    flex: 1 1 100%;
+    align-items: flex-start;
+    margin-left: 0;
+    padding-top: 0;
+    gap: 6px;
+  }
+  .modal-hero-links,
+  .modal-hero-buttons {
+    justify-content: flex-start;
+  }
+  .modal-hero-buttons .btn-secondary {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 12px;
   }
   .modal-meta-list {
     grid-template-columns: 112px 1fr;
@@ -10880,7 +11090,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const badgeHtml = count > 0 ? `<span class="suggest-error-badge">${count}</span>` : '';
     const modalBtn = document.getElementById('btn-suggest-correction');
     if (modalBtn) {
-      modalBtn.innerHTML = `✎ Suggest correction${badgeHtml}`;
+      modalBtn.innerHTML = `✎ Suggest${badgeHtml}`;
       modalBtn.title =
         count > 0
           ? `Report ${count} captured retrieval ${count === 1 ? 'error' : 'errors'} or metadata issue via gpura.org`
@@ -10888,7 +11098,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
     const viewerBtn = document.getElementById('doc-suggest-btn');
     if (viewerBtn) {
-      viewerBtn.innerHTML = `<span>✎ Suggest correction</span>${badgeHtml}`;
+      viewerBtn.innerHTML = `<span>✎ Suggest</span>${badgeHtml}`;
       viewerBtn.title =
         count > 0
           ? `Report ${count} captured retrieval ${count === 1 ? 'error' : 'errors'} or scan issue on gpura.org`
@@ -16012,7 +16222,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                 <div class="doc-more-menu is-hidden" id="doc-more-menu" role="menu">
                   <button type="button" class="doc-more-item${hasIiif && mode === 'iiif' ? '' : ' is-hidden'}" id="doc-strip-toggle-btn" role="menuitem">Hide page thumbnails</button>
                   <button type="button" class="doc-more-item is-hidden" id="doc-native-pdf-btn" role="menuitem">Switch to browser PDF</button>
-                  <button type="button" class="doc-more-item" id="doc-suggest-btn" role="menuitem"><span>✎ Suggest correction</span></button>
+                  <button type="button" class="doc-more-item" id="doc-suggest-btn" role="menuitem"><span>✎ Suggest</span></button>
                 </div>
               </div>
             </div>
@@ -16623,8 +16833,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           )
           .join('');
         return `
-          <g class="${cls} annot-text-mark" ${dataAttr}>
-            <rect class="annot-halo annot-text-bg annot-ink-stroke" x="${(sx1 - 8 * uPerPx).toFixed(1)}" y="${(sy1 - 16 * uPerPx).toFixed(1)}" width="${(80 * uPerPx).toFixed(1)}" height="${(24 * uPerPx).toFixed(1)}" rx="${rx}" fill="rgba(250, 247, 242, 0.94)" stroke="${pal.stroke}" stroke-width="${strokeW}" />
+          <g class="${cls} annot-text-mark" ${dataAttr} data-anchor-x="${sx1.toFixed(2)}" data-anchor-y="${sy1.toFixed(2)}">
+            <rect class="annot-halo annot-text-bg annot-ink-stroke" x="${sx1.toFixed(1)}" y="${sy1.toFixed(1)}" width="${(80 * uPerPx).toFixed(1)}" height="${(24 * uPerPx).toFixed(1)}" rx="${rx}" fill="rgba(250, 247, 242, 0.94)" stroke="${pal.stroke}" stroke-width="${strokeW}" />
             <text class="annot-text-label annot-ink-fill" x="${sx1.toFixed(1)}" y="${sy1.toFixed(1)}" fill="${pal.stroke}" style="font-size:${fontSize}px">${tspans}</text>
           </g>
         `;
@@ -16700,12 +16910,23 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const bgEl = g.querySelector('.annot-text-bg');
         if (!textEl || !bgEl) return;
         try {
+          textEl.removeAttribute('transform');
           const bb = textEl.getBBox();
           if (bb.width > 0 && bb.height > 0) {
             const padX = 7 * uPerPx;
             const padY = 4 * uPerPx;
-            bgEl.setAttribute('x', (bb.x - padX).toFixed(1));
-            bgEl.setAttribute('y', (bb.y - padY).toFixed(1));
+            const ax = parseFloat(g.dataset.anchorX);
+            const ay = parseFloat(g.dataset.anchorY);
+            if (Number.isFinite(ax) && Number.isFinite(ay)) {
+              const tx = ax + padX - bb.x;
+              const ty = ay + padY - bb.y;
+              textEl.setAttribute('transform', `translate(${tx.toFixed(2)}, ${ty.toFixed(2)})`);
+              bgEl.setAttribute('x', ax.toFixed(1));
+              bgEl.setAttribute('y', ay.toFixed(1));
+            } else {
+              bgEl.setAttribute('x', (bb.x - padX).toFixed(1));
+              bgEl.setAttribute('y', (bb.y - padY).toFixed(1));
+            }
             bgEl.setAttribute('width', (bb.width + padX * 2).toFixed(1));
             bgEl.setAttribute('height', (bb.height + padY * 2).toFixed(1));
           }
@@ -16814,8 +17035,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const pg = currentPageNum();
       const ocrReady = isOcrAnnotReady();
       const hasCharCards = Boolean(
-        (charEditState && charEditState.mode === 'new') ||
-          annotations.some((a) => a.page === pg && isCharCardMark(a))
+        charEditState || annotations.some((a) => a.page === pg && isCharCardMark(a))
       );
       const hasBridge =
         ocrReady &&
@@ -16919,11 +17139,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       } else if (activeTool === 't') {
         annotHintEl.textContent = nextTextDefaultsToChars
           ? ocrPaneOpen
-            ? 'Click a line on scan or OCR to place U+ Chars'
-            : 'Click a line to place U+ Chars'
+            ? 'Click scan or OCR to place U+ Chars'
+            : 'Click scan to place U+ Chars'
           : ocrPaneOpen
-            ? 'Click a line on scan or OCR to add text / U+ Chars'
-            : 'Click a line to add text / U+ Chars';
+            ? 'Click scan or OCR to add text / U+ Chars'
+            : 'Click scan to add text / U+ Chars';
       } else if (activeTool !== 'pan') {
         const names = { b: 'box', u: 'underline', a: 'arrow' };
         annotHintEl.textContent = `Drag to draw ${names[activeTool]}`;
@@ -16978,77 +17198,79 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       return out;
     };
 
-    // Resolves the exact vertical band { top, bottom } (in #doc-stage-row px) of the text line
-    // the user clicked on (OCR line DOM, scan OCR bbox even when OCR pane is closed, or a
-    // zoom-scaled line height fallback on non-OCR/PDF pages).
-    const getClickedLineBandInRow = (clientX, clientY, target) => {
+    const targetNormToRow = (nx, ny, target) => {
       if (!stageRowEl) return null;
+      const surf = surfaceElForTarget(target);
+      if (!surf) return null;
       const rowRect = stageRowEl.getBoundingClientRect();
-      if (rowRect.width < 20 || rowRect.height < 20) return null;
-
-      // 1. Exact OCR text line when clicking inside the OCR pane
-      if (target === 'ocr' && ocrPaneOpen && ocrLinesEl) {
-        const lineEls = ocrLinesEl.querySelectorAll('.ocr-line');
-        for (let i = 0; i < lineEls.length; i++) {
-          const r = lineEls[i].getBoundingClientRect();
-          if (r.height > 1 && clientY >= r.top - 4 && clientY <= r.bottom + 4) {
-            return {
-              top: Math.max(0, r.top - rowRect.top),
-              bottom: Math.min(rowRect.height, r.bottom - rowRect.top),
-            };
-          }
-        }
-      }
-
-      // 2. Exact printed scan line bbox from OCR page data (works even if OCR pane is closed)
-      if (
-        target !== 'ocr' &&
-        ocrPageData &&
-        mode === 'iiif' &&
-        displayedIdx + 1 === ocrPageCanvas &&
-        ocrPageData.width > 0 &&
-        ocrPageData.height > 0 &&
-        surfaceEl
-      ) {
-        const textAspectH = (1000 * ocrPageData.height) / ocrPageData.width;
-        if (Math.abs(textAspectH - aspectH) / textAspectH < 0.03) {
-          const sr = surfaceEl.getBoundingClientRect();
-          if (sr.width > 20 && sr.height > 20) {
-            const ox = ((clientX - sr.left) / sr.width) * ocrPageData.width;
-            const oy = ((clientY - sr.top) / sr.height) * ocrPageData.height;
-            let hit = P.findOcrLineAt(ocrPageData, ox, oy);
-            if (!hit && Array.isArray(ocrPageData.lines)) {
-              for (let i = 0; i < ocrPageData.lines.length; i++) {
-                const ln = ocrPageData.lines[i];
-                if (!ln || !ln.bbox) continue;
-                if (oy >= ln.bbox[1] - 4 && oy <= ln.bbox[1] + ln.bbox[3] + 4) {
-                  hit = ln;
-                  break;
-                }
-              }
-            }
-            if (hit && hit.bbox) {
-              const topPx = sr.top + (hit.bbox[1] / ocrPageData.height) * sr.height - rowRect.top;
-              const botPx =
-                sr.top + ((hit.bbox[1] + hit.bbox[3]) / ocrPageData.height) * sr.height - rowRect.top;
-              if (botPx > topPx + 2) {
-                return {
-                  top: Math.max(0, topPx),
-                  bottom: Math.min(rowRect.height, botPx),
-                };
-              }
-            }
-          }
-        }
-      }
-
-      // 3. Fallback: protect a line-height band centered on the click point
-      const clickRowY = clientY - rowRect.top;
-      const halfH = Math.max(14, Math.min(26, Math.round(16 * (zoomPct / 100))));
+      const sr = surf.getBoundingClientRect();
+      if (rowRect.width < 20 || rowRect.height < 20 || sr.width < 20 || sr.height < 20) return null;
       return {
-        top: Math.max(0, clickRowY - halfH),
-        bottom: Math.min(rowRect.height, clickRowY + halfH),
+        x: sr.left - rowRect.left + (nx / 1000) * sr.width,
+        y: sr.top - rowRect.top + (ny / 1000) * sr.height,
       };
+    };
+
+    const findRenderedTextPillBg = (idx) => {
+      const svgs = [bridgeAnnotSvg, annotSvg, ocrAnnotSvg];
+      for (let i = 0; i < svgs.length; i++) {
+        const s = svgs[i];
+        if (!s) continue;
+        const bg = s.querySelector(`.annot-text-mark[data-annot-idx="${idx}"] .annot-text-bg`);
+        if (bg) return bg;
+      }
+      return null;
+    };
+
+    // Returns visible placement bounds { minX, maxX, minY, maxY } in #doc-stage-row px
+    // for the clicked scan/OCR pane so near-edge clicks flip cleanly to right/bottom corners.
+    const getAnchorPaneBounds = (target, ax, ay) => {
+      const pad = 6;
+      if (!stageRowEl) {
+        return { minX: pad, maxX: 800, minY: pad, maxY: 600 };
+      }
+      const rowRect = stageRowEl.getBoundingClientRect();
+      const rowW = Math.max(200, rowRect.width);
+      const rowH = Math.max(140, rowRect.height);
+      const ocrReady = isOcrAnnotReady();
+      if (target === 'ocr' && ocrReady && ocrPaneEl) {
+        const oRect = ocrPaneEl.getBoundingClientRect();
+        return {
+          minX: Math.max(pad, Math.round(oRect.left - rowRect.left + pad)),
+          maxX: Math.min(rowW - pad, Math.round(oRect.right - rowRect.left - pad)),
+          minY: pad,
+          maxY: Math.min(rowH - pad, Math.round(oRect.bottom - rowRect.top - pad)),
+        };
+      }
+      const stRect = stageEl ? stageEl.getBoundingClientRect() : rowRect;
+      const scRect = surfaceEl ? surfaceEl.getBoundingClientRect() : stRect;
+      const stageLeft = Math.max(pad, Math.round(stRect.left - rowRect.left + pad));
+      const stageRight = Math.min(rowW - pad, Math.round(stRect.right - rowRect.left - pad));
+      const stageBottom = Math.min(rowH - pad, Math.round(stRect.bottom - rowRect.top - pad));
+      const scanRight = Math.round(scRect.right - rowRect.left);
+      const scanBottom = Math.round(scRect.bottom - rowRect.top);
+      const maxX =
+        scRect.width > 120 && ax <= scanRight + 6
+          ? Math.min(stageRight, Math.max(stageLeft + 180, scanRight))
+          : stageRight;
+      const maxY =
+        scRect.height > 160 && ay <= scanBottom + 6
+          ? Math.min(stageBottom, Math.max(pad + 120, scanBottom))
+          : stageBottom;
+      return { minX: stageLeft, maxX, minY: pad, maxY };
+    };
+
+    // Chooses which corner of the box locks onto the click point (ax, ay):
+    // top-left by default, top-right near the right edge, bottom-left near the bottom,
+    // and bottom-right near the bottom-right corner (growing upward from the click).
+    const computeCornerAnchor = (ax, ay, cardW, cardH, bounds) => {
+      const spaceRight = bounds.maxX - ax;
+      const spaceLeft = ax - bounds.minX;
+      const spaceBelow = bounds.maxY - ay;
+      const spaceAbove = ay - bounds.minY;
+      const anchorX = spaceRight >= cardW || spaceRight >= spaceLeft ? 'left' : 'right';
+      const anchorY = spaceBelow >= cardH || spaceBelow >= spaceAbove ? 'top' : 'bottom';
+      return { anchorX, anchorY };
     };
 
     // Places a floating annotation box strictly inside the visible stage area, never hiding the
@@ -17248,111 +17470,116 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     };
 
-    const syncDraftAnchorFromEl = (el, draft) => {
+    const syncDraftAnchorFromEl = (el, draft, preferredTarget) => {
       if (!el || !draft || !stageRowEl) return;
       const rowRect = stageRowEl.getBoundingClientRect();
       const winLeft = parseFloat(el.style.left || '0') || 0;
       const winTop = parseFloat(el.style.top || '0') || 0;
-      const pt = resolvePanePoint(rowRect.left + winLeft, rowRect.top + winTop, getMarkTarget1(draft));
+      const target = preferredTarget || getMarkTarget1(draft);
+      const pt = clientToTargetNorm(rowRect.left + winLeft, rowRect.top + winTop, target);
       draft.x1 = pt.nx;
       draft.y1 = pt.ny;
-      if (pt.target === 'ocr') draft.target = 'ocr';
+      if (target === 'ocr') draft.target = 'ocr';
       else delete draft.target;
     };
 
-    // Keeps a floating Text / U+ Chars window inside visible stage bounds and clear of clicked/selected lines.
-    const fitCharWinToVisibleSafeSpace = (el, ann, isEditing) => {
-      if (!el || !stageRowEl) return;
+    // Keeps an active editing window pinned by its (anchorX, anchorY) corner onto the click point
+    // (anchorNormX, anchorNormY), flipping cleanly if expanding past right/bottom edges and growing
+    // upward whenever bottom-anchored.
+    const positionAnchoredEditWin = (el, st, opts = {}) => {
+      if (!el || !st || !stageRowEl) return;
       const rowRect = stageRowEl.getBoundingClientRect();
       if (rowRect.width < 20 || rowRect.height < 20) return;
-      const pad = 8;
-      const gap = 6;
+      const pt = targetNormToRow(st.anchorNormX, st.anchorNormY, st.anchorTarget);
+      if (!pt) return;
+      const ax = pt.x;
+      const ay = pt.y;
+      const pad = 6;
+      const bounds = getAnchorPaneBounds(st.anchorTarget, ax, ay);
       const isNoteMode = el.classList.contains('is-note-mode');
       const listEl = el.querySelector('.doc-char-win-list');
-      const winLeft = parseFloat(el.style.left || '0') || 0;
-      let winTop = parseFloat(el.style.top || '0') || 0;
-      const winW = el.offsetWidth || 268;
-      const activeSt = charEditState && charEditState.el === el ? charEditState : null;
+      const ann = getCharWinMark(el);
 
-      // When anchored ABOVE a clicked line while editing a new draft, keep bottom pinned above the line
-      if (isEditing && activeSt && activeSt.placement === 'above' && activeSt.anchorBottom != null) {
-        const anchorBottom = Math.min(rowRect.height - pad, activeSt.anchorBottom);
-        const safeTop = pad;
-        if (!isNoteMode && listEl) {
-          const chromeH = Math.max(76, el.offsetHeight - listEl.offsetHeight);
-          const availListH = Math.max(46, Math.floor(anchorBottom - safeTop - chromeH));
-          if (ann && Number(ann.listH) > 0) {
-            const clampedH = Math.max(46, Math.min(Math.round(ann.listH), availListH));
-            listEl.style.height = `${clampedH}px`;
-            listEl.style.maxHeight = `${clampedH}px`;
-          } else {
-            listEl.style.height = '';
-            listEl.style.maxHeight = `${Math.min(220, availListH)}px`;
-          }
-        }
-        const curH = el.offsetHeight || (isNoteMode ? 102 : 210);
-        const nextTop = Math.max(safeTop, Math.round(anchorBottom - curH));
-        if (Math.abs(nextTop - winTop) >= 1) {
-          el.style.top = `${nextTop}px`;
-          if (activeSt.mode === 'new' && activeSt.draft) {
-            syncDraftAnchorFromEl(el, activeSt.draft);
-          }
-        }
-        return;
-      }
+      // Measure natural width without right-edge shrink-wrap distortion
+      el.style.left = '0px';
+      const naturalW = el.offsetWidth || (isNoteMode ? 256 : 286);
 
-      if (isNoteMode || !listEl) {
-        // Keep note-mode box inside visible bounds too
-        const curH = el.offsetHeight || 102;
-        if (winTop + curH > rowRect.height - pad) {
-          const nextTop = Math.max(pad, Math.round(rowRect.height - pad - curH));
-          el.style.top = `${nextTop}px`;
-          if (activeSt && activeSt.mode === 'new' && activeSt.draft) {
-            syncDraftAnchorFromEl(el, activeSt.draft);
-          }
+      if (opts.recheckAnchors) {
+        const targetH = isNoteMode ? Math.max(el.offsetHeight || 108, 108) : Math.max(el.offsetHeight || 210, 210);
+        const spaceRight = bounds.maxX - ax;
+        const spaceLeft = ax - bounds.minX;
+        const spaceBelow = bounds.maxY - ay;
+        const spaceAbove = ay - bounds.minY;
+        st.anchorX =
+          st.origAnchorX === 'right' || (spaceRight < naturalW && spaceLeft > spaceRight)
+            ? 'right'
+            : 'left';
+        st.anchorY =
+          st.origAnchorY === 'bottom' || (spaceBelow < targetH && spaceAbove > spaceBelow)
+            ? 'bottom'
+            : 'top';
+      } else {
+        // Dynamic growth sticky flip: if typing widens/lengthens past right/bottom edge, flip inward
+        if (st.anchorX === 'left' && ax + naturalW > bounds.maxX + 2 && ax - bounds.minX > bounds.maxX - ax) {
+          st.anchorX = 'right';
         }
-        return;
-      }
-
-      const chromeH = Math.max(38, el.offsetHeight - listEl.offsetHeight);
-      const selRects = getSelectedLineRectsInRow().filter(
-        (f) => f.right > winLeft && f.left < winLeft + winW
-      );
-      let safeBottom = rowRect.height - pad;
-      let safeTop = pad;
-      for (const f of selRects) {
-        if (f.top - gap > winTop + 32) {
-          safeBottom = Math.min(safeBottom, f.top - gap);
-        } else if (f.bottom + gap <= winTop + 6) {
-          safeTop = Math.max(safeTop, f.bottom + gap);
-        }
-      }
-      if (activeSt && activeSt.clickedLine && activeSt.placement === 'below') {
-        safeTop = Math.max(safeTop, Math.round(activeSt.clickedLine.bottom + gap));
-      }
-
-      let availListH = Math.floor(safeBottom - winTop - chromeH);
-      if (isEditing && availListH < 64) {
-        const needed = 112 - availListH;
-        const nextTop = Math.max(safeTop, Math.round(winTop - needed));
-        if (nextTop < winTop) {
-          winTop = nextTop;
-          el.style.top = `${winTop}px`;
-          availListH = Math.floor(safeBottom - winTop - chromeH);
-          if (activeSt && activeSt.mode === 'new' && activeSt.draft) {
-            syncDraftAnchorFromEl(el, activeSt.draft);
+        if (st.anchorY === 'top') {
+          if (!isNoteMode && listEl) {
+            const chromeH = Math.max(76, el.offsetHeight - listEl.offsetHeight);
+            const availListBelow = Math.floor(bounds.maxY - ay - chromeH);
+            if (availListBelow < 78 && ay - bounds.minY > bounds.maxY - ay) {
+              st.anchorY = 'bottom';
+            }
+          } else if (ay + (el.offsetHeight || 108) > bounds.maxY + 2 && ay - bounds.minY > bounds.maxY - ay) {
+            st.anchorY = 'bottom';
           }
         }
       }
 
-      const safeMaxListH = Math.max(46, availListH);
+      if (!isNoteMode && listEl) {
+        const chromeH = Math.max(76, el.offsetHeight - listEl.offsetHeight);
+        const availH =
+          st.anchorY === 'bottom'
+            ? Math.floor(ay - bounds.minY - chromeH)
+            : Math.floor(bounds.maxY - ay - chromeH);
+        const safeMaxListH = Math.max(46, availH);
+        if (ann && Number(ann.listH) > 0) {
+          const clampedH = Math.max(46, Math.min(Math.round(ann.listH), safeMaxListH));
+          listEl.style.height = `${clampedH}px`;
+          listEl.style.maxHeight = `${clampedH}px`;
+        } else {
+          listEl.style.height = '';
+          listEl.style.maxHeight = `${Math.min(220, safeMaxListH)}px`;
+        }
+      }
+
+      const winW = el.offsetWidth || naturalW;
+      const winH = el.offsetHeight || (isNoteMode ? 108 : 200);
+      let left = st.anchorX === 'right' ? ax - winW : ax;
+      let top = st.anchorY === 'bottom' ? ay - winH : ay;
+      left = Math.max(pad, Math.min(Math.max(pad, rowRect.width - winW - pad), Math.round(left)));
+      top = Math.max(pad, Math.min(Math.max(pad, rowRect.height - winH - pad), Math.round(top)));
+      el.style.left = `${left}px`;
+      el.style.top = `${top}px`;
+      if (st.mode === 'new' && st.draft) {
+        syncDraftAnchorFromEl(el, st.draft, st.anchorTarget);
+      }
+    };
+
+    // Sizes a placed (non-editing) U+ Chars card list height without shifting its anchored top-left.
+    const fitPlacedCharWinHeight = (el, ann) => {
+      if (!el || !stageRowEl) return;
+      const listEl = el.querySelector('.doc-char-win-list');
+      if (!listEl || el.classList.contains('is-note-mode')) return;
+      const rowRect = stageRowEl.getBoundingClientRect();
+      if (rowRect.width < 20 || rowRect.height < 20) return;
       if (ann && Number(ann.listH) > 0) {
-        const clampedH = Math.max(46, Math.min(Math.round(ann.listH), safeMaxListH));
+        const clampedH = Math.max(46, Math.min(Math.round(ann.listH), Math.max(46, rowRect.height - 80)));
         listEl.style.height = `${clampedH}px`;
         listEl.style.maxHeight = `${clampedH}px`;
       } else {
         listEl.style.height = '';
-        listEl.style.maxHeight = `${Math.min(220, safeMaxListH)}px`;
+        listEl.style.maxHeight = `${Math.min(220, Math.max(46, rowRect.height - 80))}px`;
       }
     };
 
@@ -17427,6 +17654,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const inputEl = st.el ? st.el.querySelector('.doc-char-win-input') : null;
       const val = inputEl ? inputEl.value.replace(/\r\n/g, '\n').trim().slice(0, 160) : '';
       const useChars = Boolean(st.chars);
+      const anchorX = st.anchorX || 'left';
+      const anchorY = st.anchorY || 'top';
+      const anchorTarget = st.anchorTarget || (st.draft ? getMarkTarget1(st.draft) : 'scan');
+      const anchorNormX = Number.isFinite(st.anchorNormX) ? st.anchorNormX : st.draft ? st.draft.x1 : 0;
+      const anchorNormY = Number.isFinite(st.anchorNormY) ? st.anchorNormY : st.draft ? st.draft.y1 : 0;
       charEditState = null;
       if (st.mozhiCtrl) {
         try {
@@ -17446,62 +17678,92 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         return;
       }
 
-      // If anchored ABOVE a clicked line, keep the placed U+ Chars card seated snugly above anchorBottom
-      if (
-        st.mode === 'new' &&
-        st.draft &&
-        useChars &&
-        st.placement === 'above' &&
-        st.anchorBottom != null &&
-        st.el &&
-        stageRowEl
-      ) {
-        st.el.classList.remove('is-editing', 'is-note-mode');
-        syncCharWinContent(st.el, val);
-        const rowRect = stageRowEl.getBoundingClientRect();
-        const dispH = st.el.offsetHeight || 160;
-        const winLeft = parseFloat(st.el.style.left || '0') || 0;
-        const nextTop = Math.max(8, Math.round(Math.min(rowRect.height - 8, st.anchorBottom) - dispH));
-        st.el.style.top = `${nextTop}px`;
-        const pt = resolvePanePoint(rowRect.left + winLeft, rowRect.top + nextTop, getMarkTarget1(st.draft));
-        st.draft.x1 = pt.nx;
-        st.draft.y1 = pt.ny;
-        if (pt.target === 'ocr') st.draft.target = 'ocr';
-        else delete st.draft.target;
-      }
+      const rowRect = stageRowEl ? stageRowEl.getBoundingClientRect() : null;
+      let targetMark = null;
+      let savedIdx = -1;
 
       if (st.mode === 'edit' && st.editIdx >= 0 && annotations[st.editIdx]) {
-        annotations[st.editIdx].text = val;
-        annotations[st.editIdx].color = st.color || activeColor;
+        savedIdx = st.editIdx;
+        targetMark = annotations[savedIdx];
+        targetMark.text = val;
+        targetMark.color = st.color || activeColor;
         if (useChars) {
-          annotations[st.editIdx].chars = true;
-          if (st.el) st.el.classList.remove('is-editing', 'is-note-mode');
+          targetMark.chars = true;
         } else {
-          delete annotations[st.editIdx].chars;
-          delete annotations[st.editIdx].listH;
-          if (st.el && st.el.parentNode) st.el.parentNode.removeChild(st.el);
+          delete targetMark.chars;
+          delete targetMark.listH;
         }
-        selectedAnnotIdx = -1;
       } else if (st.draft) {
-        const nextMark = {
+        targetMark = {
           page: currentPageNum(),
           type: 't',
-          x1: st.draft.x1,
-          y1: st.draft.y1,
+          x1: anchorNormX,
+          y1: anchorNormY,
           color: st.color || st.draft.color || activeColor,
           text: val,
         };
         if (useChars) {
-          nextMark.chars = true;
-          if (st.draft.listH) nextMark.listH = st.draft.listH;
+          targetMark.chars = true;
+          if (st.draft.listH) targetMark.listH = st.draft.listH;
         }
-        if (st.draft.target === 'ocr') nextMark.target = 'ocr';
-        if (st.draft.target2) nextMark.target2 = st.draft.target2;
-        annotations.push(nextMark);
-        selectedAnnotIdx = -1;
-        if (st.el && st.el.parentNode) st.el.parentNode.removeChild(st.el);
+        if (anchorTarget === 'ocr') targetMark.target = 'ocr';
+        if (st.draft.target2) targetMark.target2 = st.draft.target2;
+        annotations.push(targetMark);
+        savedIdx = annotations.length - 1;
       }
+
+      if (targetMark) {
+        targetMark._ax = anchorX;
+        targetMark._ay = anchorY;
+        if (anchorTarget === 'ocr') targetMark.target = 'ocr';
+        else delete targetMark.target;
+
+        if (useChars && st.el && rowRect) {
+          // Measure display-mode card dimensions and lock its (anchorX, anchorY) corner onto the click point
+          st.el.classList.remove('is-editing', 'is-note-mode');
+          syncCharWinContent(st.el, val);
+          st.el.style.left = '0px';
+          fitPlacedCharWinHeight(st.el, targetMark);
+          const anchorRow = targetNormToRow(anchorNormX, anchorNormY, anchorTarget);
+          if (anchorRow) {
+            const dispW = st.el.offsetWidth || 260;
+            const dispH = st.el.offsetHeight || 140;
+            const pad = 6;
+            let dispLeft = anchorX === 'right' ? anchorRow.x - dispW : anchorRow.x;
+            let dispTop = anchorY === 'bottom' ? anchorRow.y - dispH : anchorRow.y;
+            dispLeft = Math.max(pad, Math.min(Math.max(pad, rowRect.width - dispW - pad), Math.round(dispLeft)));
+            dispTop = Math.max(pad, Math.min(Math.max(pad, rowRect.height - dispH - pad), Math.round(dispTop)));
+            const pt = clientToTargetNorm(rowRect.left + dispLeft, rowRect.top + dispTop, anchorTarget);
+            targetMark.x1 = pt.nx;
+            targetMark.y1 = pt.ny;
+          }
+        } else if (!useChars) {
+          targetMark.x1 = anchorNormX;
+          targetMark.y1 = anchorNormY;
+        }
+      }
+
+      if (st.el && st.el.parentNode) st.el.parentNode.removeChild(st.el);
+      selectedAnnotIdx = -1;
       renderAnnotations();
+
+      // For right- or bottom-anchored plain Text pills, align the pill's anchored corner exactly to the click point
+      if (targetMark && !useChars && savedIdx >= 0 && (anchorX === 'right' || anchorY === 'bottom')) {
+        const bgEl = findRenderedTextPillBg(savedIdx);
+        if (bgEl) {
+          const pillRect = bgEl.getBoundingClientRect();
+          if (pillRect.width > 0 && pillRect.height > 0) {
+            const anchorClient = targetNormToClient(anchorNormX, anchorNormY, anchorTarget);
+            const pillLeft = anchorX === 'right' ? anchorClient.x - pillRect.width : anchorClient.x;
+            const pillTop = anchorY === 'bottom' ? anchorClient.y - pillRect.height : anchorClient.y;
+            const pt = clientToTargetNorm(pillLeft, pillTop, anchorTarget);
+            targetMark.x1 = pt.nx;
+            targetMark.y1 = pt.ny;
+            renderAnnotations();
+          }
+        }
+      }
+
       syncBrowserPermalinkIfAnnotated();
     };
 
@@ -17557,25 +17819,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           }
           syncCharWinInputMeta(el, nextChars);
           if (nextChars && inputEl) syncCharWinContent(el, inputEl.value);
-          // Re-check below-first placement against clickedLine when expanding Note -> U+ Chars
-          if (charEditState.mode === 'new' && charEditState.clickedLine && stageRowEl) {
-            const rowRect = stageRowEl.getBoundingClientRect();
-            const estW = Math.min(nextChars ? 286 : 256, Math.max(230, rowRect.width - 16));
-            const placed = computeSafeCardPlacement({
-              desiredLeft: charEditState.desiredLeft,
-              desiredTop: charEditState.clickedLine.bottom + 6,
-              cardW: estW,
-              cardH: nextChars ? 224 : 108,
-              minH: nextChars ? 124 : 88,
-              anchorLine: charEditState.clickedLine,
-            });
-            charEditState.placement = placed.placement;
-            charEditState.anchorBottom = placed.anchorBottom;
-            el.style.left = `${placed.left}px`;
-            el.style.top = `${placed.top}px`;
-            if (charEditState.draft) syncDraftAnchorFromEl(el, charEditState.draft);
-          }
-          fitCharWinToVisibleSafeSpace(el, getCharWinMark(el), true);
+          positionAnchoredEditWin(el, charEditState, { recheckAnchors: true });
           if (inputEl) inputEl.focus();
         });
       }
@@ -17598,6 +17842,17 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           if (e.button !== 0 && e.pointerType === 'mouse') return;
           e.preventDefault();
           e.stopPropagation();
+          // Dragging the bottom resize bar anchors the top edge so resizing follows the pointer cleanly
+          const resizeMark = getCharWinMark(el);
+          if (resizeMark) delete resizeMark._ay;
+          if (charEditState && charEditState.el === el && charEditState.anchorY === 'bottom' && stageRowEl) {
+            const rowRect = stageRowEl.getBoundingClientRect();
+            const curTop = parseFloat(el.style.top || '0') || 0;
+            const topPt = clientToTargetNorm(rowRect.left, rowRect.top + curTop, charEditState.anchorTarget);
+            charEditState.anchorY = 'top';
+            charEditState.origAnchorY = 'top';
+            charEditState.anchorNormY = topPt.ny;
+          }
           const listRect = listEl.getBoundingClientRect();
           const drag = {
             pointerId: e.pointerId,
@@ -17645,20 +17900,23 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           e.stopPropagation();
           const mark = getCharWinMark(el);
           if (mark) delete mark.listH;
-          fitCharWinToVisibleSafeSpace(el, mark, el.classList.contains('is-editing'));
+          if (el.classList.contains('is-editing') && charEditState && charEditState.el === el) {
+            positionAnchoredEditWin(el, charEditState);
+          } else {
+            fitPlacedCharWinHeight(el, mark);
+          }
         });
       }
 
       if (inputEl) {
         inputEl.addEventListener('input', () => {
-          const mark = getCharWinMark(el);
           if (!el.classList.contains('is-note-mode')) {
             syncCharWinContent(el, inputEl.value);
           }
-          if (charEditState && charEditState.el === el && charEditState.draft) {
-            charEditState.draft.text = inputEl.value;
+          if (charEditState && charEditState.el === el) {
+            if (charEditState.draft) charEditState.draft.text = inputEl.value;
+            positionAnchoredEditWin(el, charEditState);
           }
-          fitCharWinToVisibleSafeSpace(el, mark, true);
         });
         inputEl.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
@@ -17709,12 +17967,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           const dy = me.clientY - drag.startY;
           if (!drag.moved && Math.hypot(dx, dy) < 4) return;
           drag.moved = true;
-          // Once manually dragged, release automatic line-anchor lock
-          if (charEditState && charEditState.el === el) {
-            charEditState.placement = null;
-            charEditState.anchorBottom = null;
-            charEditState.clickedLine = null;
-          }
           me.preventDefault();
           if (!stageRowEl) return;
           const rowRect = stageRowEl.getBoundingClientRect();
@@ -17725,12 +17977,28 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           el.style.left = `${nextLeft}px`;
           el.style.top = `${nextTop}px`;
           const curMark = getCharWinMark(el);
+          const dragPt = resolvePanePoint(
+            rowRect.left + nextLeft,
+            rowRect.top + nextTop,
+            curMark ? getMarkTarget1(curMark) : 'scan'
+          );
+          // Once manually dragged, anchor cleanly at the new top-left drop position
+          if (charEditState && charEditState.el === el) {
+            charEditState.anchorX = 'left';
+            charEditState.anchorY = 'top';
+            charEditState.origAnchorX = 'left';
+            charEditState.origAnchorY = 'top';
+            charEditState.anchorNormX = dragPt.nx;
+            charEditState.anchorNormY = dragPt.ny;
+            charEditState.anchorTarget = dragPt.target;
+          }
           if (curMark) {
-            const pt = resolvePanePoint(rowRect.left + nextLeft, rowRect.top + nextTop, getMarkTarget1(curMark));
-            curMark.x1 = pt.nx;
-            curMark.y1 = pt.ny;
+            curMark.x1 = dragPt.nx;
+            curMark.y1 = dragPt.ny;
+            delete curMark._ax;
+            delete curMark._ay;
             delete curMark.target2;
-            if (pt.target === 'ocr') curMark.target = 'ocr';
+            if (dragPt.target === 'ocr') curMark.target = 'ocr';
             else delete curMark.target;
           }
         };
@@ -17834,14 +18102,25 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const divX = sideBySide ? (scanVisRight + ocrVisLeft) / 2 : -1;
 
       cards.forEach((el) => {
+        const isActiveEdit = Boolean(charEditState && charEditState.el === el);
         const ann = getCharWinMark(el);
         if (!ann) return;
-        const t1 = getMarkTarget1(ann);
+        const t1 = isActiveEdit ? charEditState.anchorTarget || getMarkTarget1(ann) : getMarkTarget1(ann);
         if (t1 === 'ocr' && (!ocrReady || !ocrRect || ocrRect.width < 20)) {
           el.classList.add('is-offpane');
           return;
         }
         const sr = t1 === 'ocr' ? ocrRect : scanRect;
+        if (isActiveEdit) {
+          const ax = sr.left - rowRect.left + (charEditState.anchorNormX / 1000) * sr.width;
+          const offPane =
+            (t1 === 'scan' && (ax < scanVisLeft - 24 || ax > scanVisRight + 24)) ||
+            (t1 === 'ocr' && (ax < ocrVisLeft - 24 || ax > ocrVisRight + 24));
+          el.classList.toggle('is-offpane', offPane);
+          if (offPane) return;
+          positionAnchoredEditWin(el, charEditState);
+          return;
+        }
         const px = sr.left - rowRect.left + (ann.x1 / 1000) * sr.width;
         const py = sr.top - rowRect.top + (ann.y1 / 1000) * sr.height;
         const w = el.offsetWidth || 268;
@@ -17852,7 +18131,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (offPane) return;
         el.style.left = `${Math.round(px)}px`;
         el.style.top = `${Math.round(py)}px`;
-        fitCharWinToVisibleSafeSpace(el, ann, el.classList.contains('is-editing'));
+        fitPlacedCharWinHeight(el, ann);
 
         if (sideBySide && el.dataset.draft !== '1') {
           if (w > 0 && px < divX && px + w > divX) {
@@ -17909,16 +18188,59 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         commitCharWinEdit();
       }
       const isChars = Boolean(mark.chars);
+      const anchorTarget = getMarkTarget1(mark);
+
+      // Measure placed mark rect BEFORE hiding SVG pill or toggling edit chrome so the exact corner stays locked
+      let placedRect = null;
+      let el = isChars && charCardsLayerEl
+        ? charCardsLayerEl.querySelector(`.doc-char-win[data-annot-idx="${idx}"]`)
+        : null;
+      if (el) {
+        placedRect = el.getBoundingClientRect();
+      } else if (!isChars) {
+        const bgEl = findRenderedTextPillBg(idx);
+        if (bgEl) placedRect = bgEl.getBoundingClientRect();
+      }
+
+      let anchorX = mark._ax === 'right' ? 'right' : 'left';
+      let anchorY = mark._ay === 'bottom' ? 'bottom' : 'top';
+      let cornerClient = null;
+      if (placedRect && placedRect.width > 0 && placedRect.height > 0) {
+        cornerClient = {
+          x: anchorX === 'right' ? placedRect.right : placedRect.left,
+          y: anchorY === 'bottom' ? placedRect.bottom : placedRect.top,
+        };
+      } else {
+        cornerClient = targetNormToClient(mark.x1, mark.y1, anchorTarget);
+      }
+
+      // If page was scrolled since placement so the edit box would overflow, flip cleanly onto the opposite corner
+      const rowRect = stageRowEl ? stageRowEl.getBoundingClientRect() : null;
+      if (rowRect && cornerClient) {
+        const rowX = cornerClient.x - rowRect.left;
+        const rowY = cornerClient.y - rowRect.top;
+        const bounds = getAnchorPaneBounds(anchorTarget, rowX, rowY);
+        const estW = isChars ? 286 : 256;
+        const estH = isChars ? 224 : 112;
+        if (anchorX === 'left' && rowX + estW > bounds.maxX + 2 && rowX - bounds.minX > bounds.maxX - rowX) {
+          anchorX = 'right';
+          if (placedRect && placedRect.width > 0) cornerClient.x = placedRect.right;
+        }
+        if (anchorY === 'top' && rowY + estH > bounds.maxY + 2 && rowY - bounds.minY > bounds.maxY - rowY) {
+          anchorY = 'bottom';
+          if (placedRect && placedRect.height > 0) cornerClient.y = placedRect.bottom;
+        }
+      }
+      const anchorNorm = cornerClient
+        ? clientToTargetNorm(cornerClient.x, cornerClient.y, anchorTarget)
+        : { nx: mark.x1, ny: mark.y1 };
+
       selectedAnnotIdx = idx;
       if (!annotDrawerOpen) setAnnotDrawerOpen(true);
       activeColor = mark.color || activeColor;
       container.querySelectorAll('[data-annot-color]').forEach((b) => {
         b.classList.toggle('is-active', b.dataset.annotColor === activeColor);
       });
-      // Set temporary state before renderAnnotations so plain Text SVG pill hides immediately
-      let el = isChars && charCardsLayerEl
-        ? charCardsLayerEl.querySelector(`.doc-char-win[data-annot-idx="${idx}"]`)
-        : null;
       if (!el && charCardsLayerEl) {
         el = createCharWinElement(mark, idx, true);
         charCardsLayerEl.appendChild(el);
@@ -17941,13 +18263,15 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         el,
         mozhiCtrl,
         openedAt: performance.now(),
-        clickedLine: null,
-        desiredLeft: 0,
-        placement: null,
-        anchorBottom: null,
+        anchorX,
+        anchorY,
+        origAnchorX: anchorX,
+        origAnchorY: anchorY,
+        anchorNormX: anchorNorm.nx,
+        anchorNormY: anchorNorm.ny,
+        anchorTarget,
       };
       renderAnnotations();
-      fitCharWinToVisibleSafeSpace(el, mark, true);
       if (inputEl) {
         inputEl.focus();
         inputEl.setSelectionRange(inputEl.value.length, inputEl.value.length);
@@ -17967,15 +18291,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       y1,
       color,
       chars = false,
-      clickedLine = null,
-      desiredLeft = 12,
-      placement = 'below',
-      anchorBottom = null,
-      maxCardH = 224,
+      anchorX = 'left',
+      anchorY = 'top',
     }) => {
       if (!charCardsLayerEl) return;
       if (charEditState) commitCharWinEdit();
       const isChars = Boolean(chars);
+      const anchorTarget = target === 'ocr' ? 'ocr' : 'scan';
       const draft = {
         page: currentPageNum(),
         type: 't',
@@ -17985,7 +18307,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         text: '',
       };
       if (isChars) draft.chars = true;
-      if (target === 'ocr') draft.target = 'ocr';
+      if (anchorTarget === 'ocr') draft.target = 'ocr';
       const el = createCharWinElement(draft, -1, true);
       charCardsLayerEl.appendChild(el);
       const mozhiCtrl = attachCharWinMozhi(el);
@@ -18002,21 +18324,15 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         el,
         mozhiCtrl,
         openedAt: performance.now(),
-        clickedLine,
-        desiredLeft,
-        placement,
-        anchorBottom,
+        anchorX,
+        anchorY,
+        origAnchorX: anchorX,
+        origAnchorY: anchorY,
+        anchorNormX: x1,
+        anchorNormY: y1,
+        anchorTarget,
       };
       positionCharWindows();
-      if (isChars && maxCardH) {
-        const listEl = el.querySelector('.doc-char-win-list');
-        if (listEl) {
-          const chromeH = Math.max(76, el.offsetHeight - listEl.offsetHeight);
-          const cap = Math.max(46, Math.floor(maxCardH - chromeH));
-          listEl.style.maxHeight = `${Math.min(220, cap)}px`;
-        }
-      }
-      fitCharWinToVisibleSafeSpace(el, draft, true);
       const inputEl = el.querySelector('.doc-char-win-input');
       if (inputEl) {
         inputEl.focus();
@@ -18057,6 +18373,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         suppressStageClickUntil = 0;
         return;
       }
+      if (e.target && e.target.closest && e.target.closest('.doc-char-win')) return;
       if (stageRowEl && e.target && stageRowEl.contains(e.target)) {
         suppressStageClickUntil = 0;
         e.preventDefault();
@@ -18339,12 +18656,14 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           let tx = markDragState.origP1.x + dxPx;
           let ty = markDragState.origP1.y + dyPx;
           if (bounds) {
-            tx = Math.max(bounds.left + 8, Math.min(bounds.right - 16, tx));
-            ty = Math.max(bounds.top + 16, Math.min(bounds.bottom - 12, ty));
+            tx = Math.max(bounds.left + 4, Math.min(bounds.right - 24, tx));
+            ty = Math.max(bounds.top + 4, Math.min(bounds.bottom - 24, ty));
           }
           const pt = resolvePanePoint(tx, ty, markDragState.origT1);
           mark.x1 = pt.nx;
           mark.y1 = pt.ny;
+          delete mark._ax;
+          delete mark._ay;
           delete mark.target2;
           if (pt.target === 'ocr') mark.target = 'ocr';
           else delete mark.target;
@@ -18487,33 +18806,27 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       selectedAnnotIdx = -1;
       const pt = resolvePanePoint(e.clientX, e.clientY, fallbackTarget);
       if (activeTool === 't') {
-        const rowRect = stageRowEl ? stageRowEl.getBoundingClientRect() : null;
         const initialChars = Boolean(nextTextDefaultsToChars);
-        const clickedLine = getClickedLineBandInRow(e.clientX, e.clientY, pt.target);
-        const desiredLeft = rowRect ? e.clientX - rowRect.left : 12;
-        const estW = Math.min(initialChars ? 286 : 256, Math.max(230, (rowRect ? rowRect.width : 300) - 16));
-        const placed = computeSafeCardPlacement({
-          desiredLeft,
-          desiredTop: clickedLine ? clickedLine.bottom + 6 : rowRect ? e.clientY - rowRect.top : 12,
-          cardW: estW,
-          cardH: initialChars ? 224 : 108,
-          minH: initialChars ? 124 : 88,
-          anchorLine: clickedLine,
-        });
-        const safePt = rowRect
-          ? resolvePanePoint(rowRect.left + placed.left, rowRect.top + placed.top, fallbackTarget)
-          : pt;
+        const anchorRow = targetNormToRow(pt.nx, pt.ny, pt.target);
+        const estW = initialChars ? 286 : 256;
+        const estH = initialChars ? 224 : 112;
+        const corner = anchorRow
+          ? computeCornerAnchor(
+              anchorRow.x,
+              anchorRow.y,
+              estW,
+              estH,
+              getAnchorPaneBounds(pt.target, anchorRow.x, anchorRow.y)
+            )
+          : { anchorX: 'left', anchorY: 'top' };
         openNewCharWin({
-          target: safePt.target,
-          x1: safePt.nx,
-          y1: safePt.ny,
+          target: pt.target,
+          x1: pt.nx,
+          y1: pt.ny,
           color: activeColor,
           chars: initialChars,
-          clickedLine,
-          desiredLeft,
-          placement: placed.placement,
-          anchorBottom: placed.anchorBottom,
-          maxCardH: placed.maxCardH,
+          anchorX: corner.anchorX,
+          anchorY: corner.anchorY,
         });
         return;
       }
@@ -21997,18 +22310,18 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           : String(it.year)
         : 'Undated';
 
-    const langBadgesHtml = it.langs
+    const langFactsHtml = it.langs
       .map(
         (lc, idx) =>
-          `<span class="badge-lang">${escapeHtml(P.LANGUAGE_LABELS[lc] || lc)}${
+          `<span class="modal-hero-dot" aria-hidden="true">·</span><span class="modal-meta-fact">${escapeHtml(P.LANGUAGE_LABELS[lc] || lc)}${
             idx === 0 && it.langInferred ? ' (detected)' : ''
           }</span>`
       )
       .join('');
 
-    const pagesBadgeHtml =
+    const pagesFactHtml =
       it.pageCount !== null
-        ? `<span class="badge-pages">${it.pageCount.toLocaleString()} pp</span>`
+        ? `<span class="modal-hero-dot" aria-hidden="true">·</span><span class="modal-meta-fact modal-meta-pages">${it.pageCount.toLocaleString()} pp</span>`
         : '';
 
     const altTitleSubtitle =
@@ -22037,7 +22350,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       : '<span class="cell-empty">Not listed</span>';
 
     const heroAuthorsHtml = it.authors.length
-      ? `<span class="modal-hero-dot" aria-hidden="true">·</span><span class="modal-hero-authors">${it.authors
+      ? `<span class="modal-hero-authors">${it.authors
           .slice(0, 2)
           .map(
             (a) =>
@@ -22110,36 +22423,43 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     elModalContent.innerHTML = `
       <div class="modal-hero-strip">
-        <div class="modal-cover-wrap">
-          ${coverHtml}
-        </div>
-        <div class="modal-header-main">
-          <h2 class="modal-title" id="modal-heading">${formatScriptHtml(it.displayTitle)}</h2>
-          ${altTitleSubtitle}
-          <div class="modal-hero-meta">
-            <span class="modal-hero-year">${escapeHtml(yearCompact)}</span>
-            <span class="badge-type">${escapeHtml(typeLabel)}</span>
-            ${langBadgesHtml}
-            ${pagesBadgeHtml}
-            ${siblings.length > 1 ? `<span class="series-count-pill">${siblings.length} in series</span>` : ''}
-            ${heroAuthorsHtml}
+        <div class="modal-hero-identity">
+          <div class="modal-cover-wrap">
+            ${coverHtml}
           </div>
-          <div class="modal-hero-actions-row">
-            <button type="button" class="btn-secondary modal-details-toggle" id="btn-modal-details" aria-expanded="false" aria-controls="modal-details-panel">
-              <span id="modal-details-toggle-label">Details &amp; writeup ▾</span>
-            </button>
-            <div class="modal-actions" id="modal-actions">
-              <span id="modal-pdf-slot"></span>
-              <a class="btn-primary-link" href="${escapeHtml(it.itemUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(it.itemUrl.replace(/^https?:\/\//, ''))}">
-                Open on gpura ↗
-              </a>
-              <button type="button" class="btn-secondary" id="btn-copy-cite">
-                Copy Citation
-              </button>
-              <button type="button" class="btn-secondary modal-correction-btn" id="btn-suggest-correction" title="Report a metadata or scan issue via gpura.org">
-                ✎ Suggest correction
-              </button>
+          <div class="modal-header-main">
+            <h2 class="modal-title" id="modal-heading">${formatScriptHtml(it.displayTitle)}</h2>
+            ${altTitleSubtitle}
+            <div class="modal-hero-meta">
+              <span class="modal-meta-facts">
+                <span class="modal-hero-year">${escapeHtml(yearCompact)}</span>
+                <span class="modal-hero-dot" aria-hidden="true">·</span>
+                <span class="modal-meta-fact">${escapeHtml(typeLabel)}</span>
+                ${langFactsHtml}
+                ${pagesFactHtml}
+                ${siblings.length > 1 ? `<span class="modal-hero-dot" aria-hidden="true">·</span><span class="modal-meta-series">${siblings.length} in series</span>` : ''}
+              </span>
+              ${heroAuthorsHtml}
             </div>
+          </div>
+        </div>
+        <div class="modal-hero-side">
+          <div class="modal-hero-links modal-actions" id="modal-actions">
+            <span id="modal-pdf-slot"></span>
+            <a class="modal-ext-link" href="${escapeHtml(it.itemUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open on gpura.org" title="Open ${escapeHtml(it.itemUrl.replace(/^https?:\/\//, ''))}">
+              <span class="modal-ext-link-text">gpura.org</span><span class="modal-ext-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="modal-hero-buttons">
+            <button type="button" class="btn-secondary modal-details-toggle" id="btn-modal-details" aria-expanded="false" aria-controls="modal-details-panel" title="Show record details and curator writeup">
+              <span id="modal-details-toggle-label">Details ▾</span>
+            </button>
+            <button type="button" class="btn-secondary" id="btn-copy-cite" title="Copy citation to clipboard">
+              Cite
+            </button>
+            <button type="button" class="btn-secondary modal-correction-btn" id="btn-suggest-correction" title="Report a metadata or scan issue via gpura.org">
+              ✎ Suggest
+            </button>
           </div>
         </div>
       </div>
@@ -22184,10 +22504,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       detailsToggleBtn.setAttribute('aria-expanded', String(open));
       if (detailsToggleLbl) {
         detailsToggleLbl.innerHTML = open
-          ? 'Hide details ▴'
+          ? 'Details ▴'
           : detailsHasExtraNotes
-            ? '<span class="modal-details-dot" aria-hidden="true"></span>Details &amp; writeup ▾'
-            : 'Details &amp; writeup ▾';
+            ? '<span class="modal-details-dot" aria-hidden="true"></span>Details ▾'
+            : 'Details ▾';
       }
     };
     if (detailsToggleBtn) {
@@ -22325,7 +22645,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             const sizeStr = formatBytes(pdfFile.size);
             const fmt = String(pdfFile.format || 'PDF').toUpperCase();
             const pdfHref = normalizeGpuraOrigin(pdfFile.url);
-            pdfSlot.innerHTML = `<a class="btn-secondary modal-link-btn modal-pdf-btn" href="${escapeHtml(pdfHref)}" target="_blank" rel="noopener noreferrer">Download ${escapeHtml(fmt)}${sizeStr ? ` (${escapeHtml(sizeStr)})` : ''} ↓</a>`;
+            pdfSlot.innerHTML = `<a class="modal-ext-link modal-pdf-link" href="${escapeHtml(pdfHref)}" target="_blank" rel="noopener noreferrer" title="Download ${escapeHtml(fmt)}${sizeStr ? ` (${escapeHtml(sizeStr)})` : ''}"><span class="modal-ext-link-text">${escapeHtml(fmt)}${sizeStr ? ` (${escapeHtml(sizeStr)})` : ''}</span><span class="modal-ext-arrow" aria-hidden="true">↓</span></a>`;
           }
 
           // Combine external sources from gpura.org + legacy dcterms:isReferencedBy blog links
@@ -23005,7 +23325,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             <div class="guide-grid-2">
               <div class="guide-card">
                 <h4 class="guide-card-title">Deep Zoom &amp; Clean Reading View</h4>
-                <p class="guide-card-desc">Record metadata and abstracts tuck cleanly behind <strong>Details &amp; writeup</strong> so pages appear immediately. Zoom from <strong>50% to 2000%</strong> via <kbd>+</kbd>/<kbd>−</kbd>, <kbd>Ctrl/⌘+Scroll</kbd>, or double-click (<span class="guide-mono">100% → 250% → 600% → 100%</span>). Toggle page thumbnails or browser PDF from the <strong>⋯</strong> menu.</p>
+                <p class="guide-card-desc">Record metadata and abstracts tuck cleanly behind <strong>Details</strong> so pages appear immediately. Zoom from <strong>50% to 2000%</strong> via <kbd>+</kbd>/<kbd>−</kbd>, <kbd>Ctrl/⌘+Scroll</kbd>, or double-click (<span class="guide-mono">100% → 250% → 600% → 100%</span>). Toggle page thumbnails or browser PDF from the <strong>⋯</strong> menu.</p>
               </div>
               <div class="guide-card">
                 <h4 class="guide-card-title">Contextual Annotate Drawer &amp; Curves</h4>
