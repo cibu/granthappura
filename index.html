@@ -3465,6 +3465,11 @@ html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
   touch-action: none;
 }
 
+.doc-annot-svg .annot-mark.annot-text-mark,
+.doc-bridge-annot-svg .annot-mark.annot-text-mark {
+  cursor: pointer;
+}
+
 .doc-annot-svg .annot-box-mark,
 .doc-bridge-annot-svg .annot-box-mark {
   pointer-events: none;
@@ -3687,12 +3692,6 @@ html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
   flex-shrink: 0;
 }
 
-.doc-text-save-btn {
-  height: 22px;
-  padding: 0 9px;
-  font-size: 11px;
-}
-
 .doc-text-close-btn {
   width: 22px;
   height: 22px;
@@ -3811,23 +3810,6 @@ html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
 .doc-text-input:focus {
   outline: none;
   border-color: var(--teal);
-}
-
-.doc-text-editor-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.doc-text-editor-tip {
-  font-size: 10.5px;
-  color: var(--mute);
-}
-
-.doc-text-editor-btns {
-  display: inline-flex;
-  gap: 4px;
 }
 
 .iiif-thumb-btn {
@@ -16075,11 +16057,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 12.5 3.5"/><path d="M6.8 3.5h5.7v5.7"/></svg>
                   Arrow
                 </button>
-                <button type="button" class="doc-tool-btn" data-annot-tool="t" aria-pressed="false" title="Text note tool (T): click to add a note, double-click to edit">
+                <button type="button" class="doc-tool-btn" data-annot-tool="t" aria-pressed="false" title="Text note tool (T): click page to add a note, click placed note to edit">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3.5h10M8 3.5v9M5.8 12.5h4.4"/></svg>
                   Text
                 </button>
-                <button type="button" class="doc-tool-btn" data-annot-tool="c" aria-pressed="false" title="Unicode Chars card tool (C): click to place codepoint &amp; character name card">
+                <button type="button" class="doc-tool-btn" data-annot-tool="c" aria-pressed="false" title="Unicode Chars card tool (C): click page to place codepoint &amp; character name card, click placed card to edit">
                   <span class="doc-tool-mono" aria-hidden="true">U+</span>
                   Chars
                 </button>
@@ -16125,7 +16107,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                             <span class="doc-text-char-count is-hidden" id="doc-text-char-count"></span>
                           </div>
                           <div class="doc-text-head-right">
-                            <button type="button" class="doc-tool-btn is-active doc-text-save-btn" id="doc-text-save" title="Save (Enter)">Add</button>
                             <button type="button" class="doc-tool-btn doc-text-close-btn" id="doc-text-cancel" aria-label="Cancel" title="Cancel (Esc)">×</button>
                           </div>
                         </div>
@@ -16207,7 +16188,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const textCharCountEl = container.querySelector('#doc-text-char-count');
     const textCharPreviewEl = container.querySelector('#doc-text-char-preview');
     const textMozhiBtn = container.querySelector('#doc-text-mozhi-btn');
-    const textSaveBtn = container.querySelector('#doc-text-save');
     const textCancelBtn = container.querySelector('#doc-text-cancel');
     const pageLoaderEl = container.querySelector('#doc-page-loader');
     const pageLoaderTextEl = container.querySelector('#doc-page-loader-text');
@@ -17068,7 +17048,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (selectedAnnotIdx >= 0) {
         const selMark = annotations[selectedAnnotIdx];
         if (selMark && selMark.type === 't') {
-          annotHintEl.textContent = 'Drag to move · dbl-click edit';
+          annotHintEl.textContent = 'Click to edit · drag to move';
         } else if (selMark && (selMark.type === 'a' || selMark.type === 'u')) {
           annotHintEl.textContent = 'Drag ◆ to curve · dbl-click reset';
         } else {
@@ -17192,9 +17172,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       updateTextCharPreview();
     };
 
+    let textEditorOpenedAt = 0;
+    let suppressStageClickUntil = 0;
+
     const closeTextEditor = () => {
       textEditContext = null;
       annotMozhi.reset();
+      if (textInputEl && document.activeElement === textInputEl) textInputEl.blur();
       if (textEditorEl) textEditorEl.classList.add('is-hidden');
       if (textInputEl) textInputEl.value = '';
       if (textCharPreviewEl) textCharPreviewEl.innerHTML = '';
@@ -17204,11 +17188,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const openTextEditor = (optsEd) => {
       if (!textEditorEl || !textInputEl) return;
       textEditContext = optsEd;
+      textEditorOpenedAt = performance.now();
       annotMozhi.reset();
       if (annotMozhi.isEnabled()) annotMozhi.ensureLoaded();
       const isChars = Boolean(optsEd.chars);
-      const ocrReady = isOcrAnnotReady();
-      if (ocrReady && stageRowEl) {
+      if (stageRowEl) {
         if (textEditorEl.parentNode !== stageRowEl) stageRowEl.appendChild(textEditorEl);
         const rowRect = stageRowEl.getBoundingClientRect();
         const pt = targetNormToClient(optsEd.x1, optsEd.y1, optsEd.target || 'scan');
@@ -17217,7 +17201,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         textEditorEl.style.left = `${Math.round(px)}px`;
         textEditorEl.style.top = `${Math.round(py)}px`;
         textEditorEl.classList.toggle('align-right', px > rowRect.width - (isChars ? 365 : 290));
-        textEditorEl.classList.toggle('align-top', py > rowRect.height - (isChars ? 255 : 145));
+        textEditorEl.classList.toggle('align-top', py > rowRect.height - (isChars ? 290 : 145));
       } else {
         const hostSurface = optsEd.target === 'ocr' && ocrSurfaceEl ? ocrSurfaceEl : surfaceEl;
         if (hostSurface && textEditorEl.parentNode !== hostSurface) {
@@ -17230,9 +17214,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
       const pal = ANNOT_PALETTE[optsEd.color] || ANNOT_PALETTE.r;
       textEditorEl.style.borderColor = pal.stroke;
+      textEditorEl.setAttribute('aria-label', isChars ? 'Unicode Chars annotation' : 'Text note annotation');
       textInputEl.value = optsEd.initialText || '';
       setTextEditorMode(isChars ? 'chars' : 'note');
-      textSaveBtn.textContent = optsEd.mode === 'edit' ? 'Update' : 'Add';
       textEditorEl.classList.remove('is-hidden');
       requestAnimationFrame(() => {
         textInputEl.focus();
@@ -17257,10 +17241,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
       if (ctx.mode === 'edit' && ctx.editIdx >= 0 && annotations[ctx.editIdx]) {
         annotations[ctx.editIdx].text = val;
-        annotations[ctx.editIdx].color = activeColor;
+        annotations[ctx.editIdx].color = ctx.color || activeColor;
         if (useChars) annotations[ctx.editIdx].chars = true;
         else delete annotations[ctx.editIdx].chars;
-        selectedAnnotIdx = ctx.editIdx;
+        selectedAnnotIdx = -1;
       } else {
         const nextMark = {
           page: currentPageNum(),
@@ -17279,7 +17263,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       syncBrowserPermalinkIfAnnotated();
     };
 
-    if (textSaveBtn) textSaveBtn.addEventListener('click', commitTextEditor);
     if (textCancelBtn) textCancelBtn.addEventListener('click', closeTextEditor);
     if (textInputEl) {
       textInputEl.addEventListener('input', updateTextCharPreview);
@@ -17288,13 +17271,64 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           e.preventDefault();
           e.stopPropagation();
           closeTextEditor();
-        } else if (e.key === 'Enter' && !e.shiftKey) {
+        } else if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
           e.preventDefault();
           e.stopPropagation();
           commitTextEditor();
         }
       });
     }
+
+    const onTextEditorOutsidePointerDown = (e) => {
+      suppressStageClickUntil = 0;
+      if (!textEditContext) return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      const target = e.target;
+      if (target && target.closest && target.closest('#doc-text-editor')) return;
+      // Color swatches recolor the active editor live without closing it
+      if (target && target.closest && target.closest('[data-annot-color]')) return;
+      // Destructive toolbar actions act directly without committing first
+      if (target && target.closest && target.closest('#doc-annot-del, #doc-annot-undo, #doc-annot-clear')) {
+        return;
+      }
+      // Prevent a habitual double-click on the same mark from immediately dismissing the editor
+      if (
+        textEditContext.mode === 'edit' &&
+        performance.now() - textEditorOpenedAt < 340 &&
+        target &&
+        target.closest
+      ) {
+        const sameMark = target.closest('.annot-mark');
+        if (sameMark && Number(sameMark.dataset.annotIdx) === textEditContext.editIdx) {
+          e.preventDefault();
+          e.stopPropagation();
+          suppressStageClickUntil = performance.now() + 450;
+          return;
+        }
+      }
+      const inStage = Boolean(stageRowEl && target && stageRowEl.contains(target));
+      commitTextEditor();
+      if (inStage) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressStageClickUntil = performance.now() + 450;
+      }
+    };
+
+    const onStageClickSuppress = (e) => {
+      if (!suppressStageClickUntil) return;
+      if (performance.now() > suppressStageClickUntil) {
+        suppressStageClickUntil = 0;
+        return;
+      }
+      if (stageRowEl && e.target && stageRowEl.contains(e.target)) {
+        suppressStageClickUntil = 0;
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    document.addEventListener('pointerdown', onTextEditorOutsidePointerDown, true);
+    document.addEventListener('click', onStageClickSuppress, true);
 
     const setActiveTool = (tool) => {
       closeTextEditor();
@@ -17331,6 +17365,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     };
 
     const undoPageAnnotation = () => {
+      closeTextEditor();
       const pg = currentPageNum();
       for (let i = annotations.length - 1; i >= 0; i--) {
         if (annotations[i].page === pg) {
@@ -17345,6 +17380,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     };
 
     const deleteSelectedAnnotation = () => {
+      closeTextEditor();
       if (selectedAnnotIdx < 0 || selectedAnnotIdx >= annotations.length) return false;
       annotations.splice(selectedAnnotIdx, 1);
       selectedAnnotIdx = -1;
@@ -17354,6 +17390,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     };
 
     const clearPageAnnotations = () => {
+      closeTextEditor();
       const pg = currentPageNum();
       let removed = 0;
       for (let i = annotations.length - 1; i >= 0; i--) {
@@ -17383,10 +17420,18 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         container.querySelectorAll('[data-annot-color]').forEach((b) => {
           b.classList.toggle('is-active', b.dataset.annotColor === activeColor);
         });
+        if (textEditContext) {
+          textEditContext.color = activeColor;
+          const pal = ANNOT_PALETTE[activeColor] || ANNOT_PALETTE.r;
+          if (textEditorEl) textEditorEl.style.borderColor = pal.stroke;
+        }
         if (selectedAnnotIdx >= 0 && annotations[selectedAnnotIdx]) {
           annotations[selectedAnnotIdx].color = activeColor;
           renderAnnotations();
           syncBrowserPermalinkIfAnnotated();
+        }
+        if (textEditContext && textInputEl) {
+          textInputEl.focus();
         }
       });
     });
@@ -17395,19 +17440,20 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     annotDelBtn.addEventListener('click', deleteSelectedAnnotation);
     annotClearBtn.addEventListener('click', clearPageAnnotations);
 
-    // Unified mark selection, drag-to-move, handle-resize/curve, Copy, and text double-click editing
+    // Unified mark selection, drag-to-move, handle-resize/curve, Copy, and click-to-edit text/chars
     // Works across ALL 3 SVG layers (Scan, OCR, Bridge) and in ALL tool modes.
-    let lastTextTap = null;
     let lastMidTap = null;
 
     const openTextEditForIdx = (idx) => {
       const mark = annotations[idx];
       if (!mark || mark.type !== 't') return false;
       selectedAnnotIdx = idx;
+      if (!annotDrawerOpen) setAnnotDrawerOpen(true);
       activeColor = mark.color || activeColor;
       container.querySelectorAll('[data-annot-color]').forEach((b) => {
         b.classList.toggle('is-active', b.dataset.annotColor === activeColor);
       });
+      renderAnnotations();
       openTextEditor({
         mode: 'edit',
         editIdx: idx,
@@ -17444,7 +17490,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (copyBtnG && copyBtnG.dataset.annotIdx !== undefined) {
         e.preventDefault();
         e.stopPropagation();
-        lastTextTap = null;
         lastMidTap = null;
         const idx = Number(copyBtnG.dataset.annotIdx);
         const mark = annotations[idx];
@@ -17464,7 +17509,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (handleEl && handleEl.dataset.annotIdx !== undefined) {
         e.preventDefault();
         e.stopPropagation();
-        lastTextTap = null;
         const idx = Number(handleEl.dataset.annotIdx);
         const handleName = handleEl.dataset.handle;
         const mark = annotations[idx];
@@ -17518,14 +17562,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const idx = Number(markG.dataset.annotIdx);
         const mark = annotations[idx];
         if (!mark) return true;
-        const now = Date.now();
-        if (mark.type === 't' && lastTextTap && lastTextTap.idx === idx && now - lastTextTap.time < 420) {
-          lastTextTap = null;
-          markDragState = null;
-          openTextEditForIdx(idx);
-          return true;
-        }
-        lastTextTap = mark.type === 't' ? { idx, time: now } : null;
         const selChanged = selectedAnnotIdx !== idx;
         selectedAnnotIdx = idx;
         if (!annotDrawerOpen) setAnnotDrawerOpen(true);
@@ -17562,9 +17598,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       e.preventDefault();
       const dxPx = e.clientX - markDragState.startClientX;
       const dyPx = e.clientY - markDragState.startClientY;
-      if (Math.hypot(dxPx, dyPx) >= 2) {
+      const dragThresh = markDragState.mode === 'move' ? 4 : 2;
+      if (Math.hypot(dxPx, dyPx) >= dragThresh) {
         markDragState.moved = true;
-        lastTextTap = null;
         lastMidTap = null;
       }
       const mark = annotations[markDragState.idx];
@@ -17692,11 +17728,19 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       return true;
     };
 
-    const handleMarkInteractionEnd = (captureKey) => {
+    const handleMarkInteractionEnd = (captureKey, isCancel = false) => {
       if (!markDragState || markDragState.captureKey !== captureKey) return false;
-      const moved = markDragState.moved;
+      const { moved, mode: dragMode, idx: dragIdx } = markDragState;
       markDragState = null;
-      if (moved) syncBrowserPermalinkIfAnnotated();
+      suppressStageClickUntil = performance.now() + 450;
+      if (moved) {
+        syncBrowserPermalinkIfAnnotated();
+      } else if (!isCancel && dragMode === 'move') {
+        const mark = annotations[dragIdx];
+        if (mark && mark.type === 't') {
+          openTextEditForIdx(dragIdx);
+        }
+      }
       return true;
     };
 
@@ -17707,7 +17751,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (!annotations[idx] || annotations[idx].type !== 't') return false;
       e.preventDefault();
       e.stopPropagation();
-      lastTextTap = null;
+      if (textEditContext && textEditContext.mode === 'edit' && textEditContext.editIdx === idx) {
+        return true;
+      }
       return openTextEditForIdx(idx);
     };
 
@@ -17816,12 +17862,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (handleMarkInteractionMove(targetName, e)) return;
         handleDraftMove(targetName, e);
       });
-      const finish = () => {
-        if (handleMarkInteractionEnd(targetName)) return;
+      const finish = (isCancel) => () => {
+        if (handleMarkInteractionEnd(targetName, isCancel)) return;
         handleDraftEnd(targetName);
       };
-      svgEl.addEventListener('pointerup', finish);
-      svgEl.addEventListener('pointercancel', finish);
+      svgEl.addEventListener('pointerup', finish(false));
+      svgEl.addEventListener('pointercancel', finish(true));
     };
 
     bindAnnotSvg(annotSvg, 'scan');
@@ -17840,11 +17886,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       bridgeAnnotSvg.addEventListener('pointermove', (e) => {
         handleMarkInteractionMove('bridge', e);
       });
-      const finishBridge = () => {
-        handleMarkInteractionEnd('bridge');
-      };
-      bridgeAnnotSvg.addEventListener('pointerup', finishBridge);
-      bridgeAnnotSvg.addEventListener('pointercancel', finishBridge);
+      bridgeAnnotSvg.addEventListener('pointerup', () => handleMarkInteractionEnd('bridge', false));
+      bridgeAnnotSvg.addEventListener('pointercancel', () => handleMarkInteractionEnd('bridge', true));
     }
 
     // Fallback on .doc-stage-row so clicking directly on the divider seam (or empty margin) in draw/text mode works too
@@ -20765,6 +20808,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (ocrSearchMozhi) ocrSearchMozhi.detach();
         clearTimeout(ocrSearchTimer);
         window.removeEventListener('pagehide', persistBookView);
+        document.removeEventListener('pointerdown', onTextEditorOutsidePointerDown, true);
+        document.removeEventListener('click', onStageClickSuppress, true);
         document.removeEventListener('click', onDocOutsideClick);
         document.removeEventListener('selectionchange', onSelectionChange);
         if (modalScrollEl) modalScrollEl.removeEventListener('scroll', onModalScroll);
