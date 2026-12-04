@@ -2537,7 +2537,7 @@ mark.match-hl {
 
 .item-modal {
   --stage-h: clamp(380px, calc(94vh - 310px), 610px);
-  width: min(860px, 100%);
+  width: min(940px, 96vw);
   max-height: 94vh;
   background: var(--white);
   border: 1px solid var(--line-strong);
@@ -3354,8 +3354,9 @@ mark.match-hl {
   flex-shrink: 0;
 }
 
-.doc-tools-sep.is-unavailable {
-  visibility: hidden;
+.doc-tools-sep.is-unavailable,
+.doc-bar-ocr-group.is-unavailable {
+  display: none;
 }
 
 .doc-fs-btn,
@@ -3384,12 +3385,12 @@ mark.match-hl {
 }
 
 .doc-link-btn {
-  min-width: 90px;
+  min-width: 84px;
   justify-content: center;
 }
 
 .doc-fs-btn {
-  min-width: 90px;
+  min-width: 84px;
   justify-content: center;
 }
 
@@ -4687,9 +4688,9 @@ mark.match-hl {
   outline: 2px solid #d97706;
 }
 
-/* Toolbar toggle: stays in the layout while unavailable so nothing shifts when it appears */
+/* Toolbar toggle: hidden completely when OCR is unavailable so desktop bar stays single-row */
 .doc-ocr-toggle.is-unavailable {
-  visibility: hidden;
+  display: none;
   pointer-events: none;
 }
 
@@ -4857,8 +4858,8 @@ mark.match-hl {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 5px 6px;
+  flex-wrap: nowrap;
+  gap: 4px 6px;
   padding: 5px 8px;
   background: var(--tint);
   border-bottom: 1px solid var(--line);
@@ -4902,8 +4903,9 @@ mark.match-hl {
 .doc-bar-ocr-group {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 4px;
+  min-width: 0;
 }
 
 .doc-bar-tools-group {
@@ -4911,14 +4913,14 @@ mark.match-hl {
 }
 
 .doc-bar-ocr-group {
-  gap: 4px;
+  gap: 3px;
 }
 
 .iiif-zoom-nav,
 .doc-zoom-controls {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .doc-page-jump {
@@ -4929,12 +4931,13 @@ mark.match-hl {
   font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: var(--soft);
+  white-space: nowrap;
 }
 
 .doc-page-input {
-  width: 48px;
+  width: 44px;
   height: 24px;
-  padding: 0 5px;
+  padding: 0 4px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--white);
@@ -4950,8 +4953,17 @@ mark.match-hl {
   font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: var(--ink);
-  min-width: 48px;
+  min-width: 42px;
   text-align: center;
+}
+
+@media (max-width: 820px) {
+  .iiif-zoom-bar,
+  .doc-bar-nav-group,
+  .doc-bar-tools-group,
+  .doc-bar-ocr-group {
+    flex-wrap: wrap;
+  }
 }
 
 .doc-fit-btn {
@@ -21194,6 +21206,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const pageHasText = !ocrBook || Boolean(pageInfo && pageInfo.lines > 0);
       // Kept in the layout (invisible) when unavailable, so the toolbar never shifts
       ocrToggleBtn.classList.toggle('is-unavailable', !available);
+      const ocrGroupEl = container.querySelector('.doc-bar-ocr-group');
+      if (ocrGroupEl) ocrGroupEl.classList.toggle('is-unavailable', !available);
       const toolsSepEl = container.querySelector('.doc-tools-sep');
       if (toolsSepEl) toolsSepEl.classList.toggle('is-unavailable', !available);
       ocrToggleBtn.setAttribute('aria-hidden', String(!available));
