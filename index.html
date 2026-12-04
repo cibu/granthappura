@@ -38,7 +38,7 @@
   --paper: #faf7f2;
   --ink: #1b2a41;
   --soft: #566173;
-  --mute: #8a93a0;
+  --mute: #5d6673;
   --line: #e3dccd;
   --line-strong: #cfc6b4;
   --tint: #f4efe5;
@@ -89,7 +89,7 @@ html[data-theme="dark"] {
   --paper: #0e1522;
   --ink: #e6edf7;
   --soft: #9fb0c7;
-  --mute: #6e809b;
+  --mute: #8b9db8;
   --line: #27354d;
   --line-strong: #3a4e6e;
   --tint: #1a2538;
@@ -4515,12 +4515,18 @@ html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 12.5px;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
   opacity: 0;
   pointer-events: none;
   transition: opacity 150ms ease, transform 150ms ease;
   z-index: 25;
   white-space: nowrap;
+}
+
+html[data-theme="dark"] .doc-fs-toast {
+  background: #1f2d45;
+  color: #f1f5f9;
+  border: 1px solid #354b6e;
 }
 
 .doc-fs-toast.is-visible {
@@ -5317,6 +5323,12 @@ html[data-theme="dark"] .blog-card {
 
 .toast.is-shown {
   opacity: 1;
+}
+
+html[data-theme="dark"] .toast {
+  background: #1f2d45;
+  color: #f1f5f9;
+  border: 1px solid #354b6e;
 }
 
 .footer {
@@ -6404,7 +6416,7 @@ html[data-theme="dark"] .blog-card {
 
 .guide-card-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: 14.5px;
   font-weight: 600;
   color: var(--ink);
@@ -6690,6 +6702,131 @@ html[data-theme="dark"] .blog-card {
   }
   .guide-tristate-arrow {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   Phase 3: Keyboard Focus Rings & Coarse-Pointer Touch Ergonomics
+   ========================================================================== */
+
+.results-table tbody tr[data-item-id]:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+  background: var(--teal-l);
+}
+
+.results-table thead th.sortable:focus-visible {
+  outline: 2px solid var(--saff);
+  outline-offset: -2px;
+}
+
+.book-card:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+  border-color: var(--teal);
+  box-shadow: var(--shadow);
+}
+
+.item-modal:focus,
+.correction-card:focus {
+  outline: none;
+}
+
+.doc-split-handle:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+  background: color-mix(in srgb, var(--teal) 24%, transparent);
+}
+
+.tl-milestone:focus-visible {
+  outline: 2px solid var(--saff-d);
+  outline-offset: 2px;
+}
+
+.guide-tab-btn:focus-visible,
+.charts-mob-tab:focus-visible,
+.doc-tool-btn:focus-visible,
+.doc-fs-btn:focus-visible,
+.doc-link-btn:focus-visible,
+.doc-fit-btn:focus-visible,
+.doc-more-item:focus-visible,
+.modal-close:focus-visible,
+.modal-nav-btn:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .header-actions .btn-compact,
+  .btn-theme-toggle,
+  .modal-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .modal-nav-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .iiif-zoom-nav .modal-nav-btn,
+  .doc-zoom-controls .modal-nav-btn {
+    min-width: 36px;
+    min-height: 40px;
+  }
+
+  .doc-page-input {
+    height: 36px;
+  }
+
+  .doc-tool-btn,
+  .doc-fs-btn,
+  .doc-link-btn,
+  .doc-fit-btn,
+  .doc-more-btn,
+  .charts-mob-tab,
+  .guide-tab-btn,
+  .modal-details-toggle,
+  .btn-mozhi-toggle {
+    min-height: 40px;
+  }
+
+  .doc-mode-switch {
+    height: 40px;
+    padding: 2px;
+  }
+
+  .doc-mode-btn {
+    height: 34px;
+    padding: 0 10px;
+  }
+
+  .doc-more-item {
+    min-height: 40px;
+  }
+
+  .doc-color-btn {
+    width: 28px;
+    height: 28px;
+    margin: 2px;
+  }
+
+  .chip-remove {
+    min-width: 28px;
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .run-cell {
+    min-height: 40px;
+    min-width: 48px;
+  }
+
+  .ocr-char-pop-btn {
+    min-height: 36px;
+    padding: 0 10px;
   }
 }
 
@@ -10481,6 +10618,88 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     toastTimer = setTimeout(() => elToast.classList.remove('is-shown'), 2600);
   }
 
+  // -------------------------------------------------------------------------
+  // Shared Dialog FocusScope (Focus Trap + Trigger Focus Restoration Stack)
+  // -------------------------------------------------------------------------
+  const FOCUSABLE_SEL =
+    'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+
+  const focusScopeStack = [];
+
+  function getVisibleFocusable(root) {
+    if (!root) return [];
+    const nodes = root.querySelectorAll(FOCUSABLE_SEL);
+    const out = [];
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (el.getAttribute('aria-hidden') === 'true' || el.tabIndex < 0) continue;
+      if (el.offsetParent === null && getComputedStyle(el).position !== 'fixed') continue;
+      out.push(el);
+    }
+    return out;
+  }
+
+  function pushFocusScope(id, rootEl, initialFocusEl) {
+    const existing = focusScopeStack.find((s) => s.id === id);
+    if (existing) {
+      existing.rootEl = rootEl;
+      return;
+    }
+    const triggerEl =
+      document.activeElement && document.activeElement !== document.body
+        ? document.activeElement
+        : null;
+    focusScopeStack.push({ id, rootEl, triggerEl });
+    requestAnimationFrame(() => {
+      const top = focusScopeStack[focusScopeStack.length - 1];
+      if (!top || top.id !== id || !rootEl) return;
+      const target =
+        (typeof initialFocusEl === 'function' ? initialFocusEl() : initialFocusEl) ||
+        getVisibleFocusable(rootEl)[0] ||
+        rootEl;
+      if (target && typeof target.focus === 'function') {
+        if (target === rootEl && !rootEl.hasAttribute('tabindex')) {
+          rootEl.setAttribute('tabindex', '-1');
+        }
+        target.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  function popFocusScope(id, restoreFocus = true) {
+    const idx = focusScopeStack.findIndex((s) => s.id === id);
+    if (idx < 0) return;
+    const [scope] = focusScopeStack.splice(idx, 1);
+    if (restoreFocus && scope && scope.triggerEl && scope.triggerEl.isConnected) {
+      try {
+        scope.triggerEl.focus({ preventScroll: true });
+      } catch (_) {}
+    }
+  }
+
+  function handleFocusTrapKeydown(e) {
+    if (e.key !== 'Tab' || focusScopeStack.length === 0) return;
+    const top = focusScopeStack[focusScopeStack.length - 1];
+    if (!top || !top.rootEl) return;
+    const list = getVisibleFocusable(top.rootEl);
+    if (list.length === 0) {
+      e.preventDefault();
+      return;
+    }
+    const first = list[0];
+    const last = list[list.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey) {
+      if (active === first || !top.rootEl.contains(active)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (active === last || !top.rootEl.contains(active)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   async function copyTextToClipboard(text) {
     if (navigator.clipboard && window.isSecureContext) {
       try {
@@ -13404,7 +13623,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         elTimelineMilestones.innerHTML = TIMELINE_MILESTONES.map((ms) => {
           const frac = (ms.year - cfg.min) / (upperBound - cfg.min + 1);
           const pct = Math.max(1.2, Math.min(98.8, frac * 100));
-          return `<button type="button" class="tl-milestone" style="left:${pct.toFixed(2)}%" data-milestone-year="${ms.year}" data-milestone-label="${escapeHtml(ms.label)}" data-milestone-x="${(frac * TIMELINE_W).toFixed(1)}" title="${escapeHtml(ms.label)} — click to zoom" aria-label="${escapeHtml(ms.label)}"></button>`;
+          return `<button type="button" class="tl-milestone" style="left:${pct.toFixed(2)}%" data-milestone-year="${ms.year}" data-milestone-label="${escapeHtml(ms.label)}" data-milestone-x="${(frac * TIMELINE_W).toFixed(1)}" title="${escapeHtml(ms.label)} (click to zoom)" aria-label="${escapeHtml(ms.label)}"></button>`;
         }).join('');
       } else {
         elTimelineMilestones.innerHTML = '';
@@ -13972,7 +14191,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               ? 'ascending'
               : 'descending'
             : 'none';
-          return `<th class="${col.cls} sortable${isSorted ? ' is-sorted' : ''}" data-sort="${col.key}" aria-sort="${ariaSort}" title="Click to sort by ${escapeHtml(col.label)}">${escapeHtml(col.label)} <span class="sort-ind" aria-hidden="true">${arrow}</span></th>`;
+          return `<th class="${col.cls} sortable${isSorted ? ' is-sorted' : ''}" data-sort="${col.key}" aria-sort="${ariaSort}" tabindex="0" title="Click or press Enter to sort by ${escapeHtml(col.label)}">${escapeHtml(col.label)} <span class="sort-ind" aria-hidden="true">${arrow}</span></th>`;
         })
         .join('') +
       '</tr>';
@@ -14030,7 +14249,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       })
       .join('');
 
-    return `<tr data-item-id="${it.id}">${cells}</tr>`;
+    return `<tr data-item-id="${it.id}" tabindex="0">${cells}</tr>`;
   }
 
   /**
@@ -14230,7 +14449,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           })
           .join('');
 
-        html += `<tr class="series-child-row" data-item-id="${it.id}">${childCells}</tr>`;
+        html += `<tr class="series-child-row" data-item-id="${it.id}" tabindex="0">${childCells}</tr>`;
       }
       if (!showAll && filteredItems.length > SERIES_CHILD_PREVIEW) {
         const rem = filteredItems.length - SERIES_CHILD_PREVIEW;
@@ -14300,7 +14519,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             .filter(Boolean)
             .join(' · ');
           return `
-            <article class="book-card${isSeries ? ' is-series-card' : ''}" data-item-id="${lead.id}">
+            <article class="book-card${isSeries ? ' is-series-card' : ''}" data-item-id="${lead.id}" tabindex="0">
               <div class="cover-box">
                 ${coverInner}
                 <span class="cover-year-pill">${escapeHtml(yrLabel)}</span>
@@ -14334,7 +14553,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           .filter(Boolean)
           .join(' · ');
         return `
-          <article class="book-card" data-item-id="${it.id}">
+          <article class="book-card" data-item-id="${it.id}" tabindex="0">
             <div class="cover-box">
               ${coverInner}
               <span class="cover-year-pill">${escapeHtml(yrLabel)}</span>
@@ -19710,16 +19929,19 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const step = e.shiftKey ? 8 : 3;
         if (e.key === 'ArrowLeft') {
           e.preventDefault();
+          e.stopPropagation();
           applyOcrSplitPct(ocrSplitPct + step, true);
           syncOcrFontSize();
           renderAnnotations();
         } else if (e.key === 'ArrowRight') {
           e.preventDefault();
+          e.stopPropagation();
           applyOcrSplitPct(ocrSplitPct - step, true);
           syncOcrFontSize();
           renderAnnotations();
-        } else if (e.key === 'Home' || e.key === 'Enter') {
+        } else if (e.key === 'Home' || e.key === 'End' || e.key === 'Enter') {
           e.preventDefault();
+          e.stopPropagation();
           applyOcrSplitPct(OCR_SPLIT_DEFAULT, true);
           syncOcrFontSize();
           renderAnnotations();
@@ -21086,10 +21308,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               <span id="modal-details-toggle-label">Details &amp; writeup ▾</span>
             </button>
             <div class="modal-actions" id="modal-actions">
+              <span id="modal-pdf-slot"></span>
               <a class="btn-primary-link" href="${escapeHtml(it.itemUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(it.itemUrl.replace(/^https?:\/\//, ''))}">
                 Open on gpura ↗
               </a>
-              <span id="modal-pdf-slot"></span>
               <button type="button" class="btn-secondary" id="btn-copy-cite">
                 Copy Citation
               </button>
@@ -21128,6 +21350,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     if (modalScrollEl) modalScrollEl.scrollTop = 0;
     document.body.style.overflow = 'hidden';
     bindModalInteractivePills(elModalContent);
+    pushFocusScope('item-modal', openModalCard || elModalBackdrop, elModalClose);
 
     const detailsToggleBtn = document.getElementById('btn-modal-details');
     const detailsToggleLbl = document.getElementById('modal-details-toggle-label');
@@ -21382,16 +21605,17 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
   let activeCorrectionOverlay = null;
 
-  function closeSuggestCorrectionDialog() {
+  function closeSuggestCorrectionDialog(restoreFocus = true) {
     if (!activeCorrectionOverlay) return false;
     activeCorrectionOverlay.remove();
     activeCorrectionOverlay = null;
+    popFocusScope('suggest', restoreFocus);
     return true;
   }
 
   function openSuggestCorrectionDialog(item, ctx = {}) {
     if (!item) return;
-    closeSuggestCorrectionDialog();
+    closeSuggestCorrectionDialog(false);
 
     const targetUrl = item.itemUrl || `https://gpura.org/item/${item.id}`;
     const directSuggestUrl = `${targetUrl}${targetUrl.includes('?') ? '&' : '?'}suggest=1`;
@@ -21636,9 +21860,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (e.target === overlay) closeSuggestCorrectionDialog();
     });
 
-    requestAnimationFrame(() => {
+    pushFocusScope('suggest', overlay.querySelector('.correction-card') || overlay, () => {
       textarea.focus();
       textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+      return textarea;
     });
   }
 
@@ -21655,12 +21880,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     return Boolean(elGuideBackdrop && !elGuideBackdrop.classList.contains('is-hidden'));
   }
 
-  function closeUserGuide() {
+  function closeUserGuide(restoreFocus = true) {
     if (!isGuideOpen()) return false;
     elGuideBackdrop.classList.add('is-hidden');
     if (state.modalItemId === null) {
       document.body.style.overflow = '';
     }
+    popFocusScope('guide', restoreFocus);
     return true;
   }
 
@@ -22046,9 +22272,23 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (bodyEl) bodyEl.scrollTop = 0;
       };
 
-      tabBtns.forEach((btn) => {
+      tabBtns.forEach((btn, idx) => {
         btn.addEventListener('click', () => {
           activateGuideTab(btn.dataset.guideTab || 'search');
+        });
+        btn.addEventListener('keydown', (e) => {
+          let nextIdx = -1;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabBtns.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabBtns.length - 1;
+          if (nextIdx >= 0) {
+            e.preventDefault();
+            e.stopPropagation();
+            const nextBtn = tabBtns[nextIdx];
+            activateGuideTab(nextBtn.dataset.guideTab || 'search');
+            nextBtn.focus();
+          }
         });
       });
 
@@ -22061,16 +22301,17 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const qBtn = e.target.closest('[data-guide-query]');
         if (qBtn) {
           const q = qBtn.dataset.guideQuery || '';
-          closeUserGuide();
-          closeModal();
+          closeUserGuide(false);
+          closeModal(false);
           elQueryInput.value = q;
           runRealtimeParse(q);
           elQueryInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          elQueryInput.focus();
           return;
         }
         const sampleBtn = e.target.closest('#guide-open-sample');
         if (sampleBtn) {
-          closeUserGuide();
+          closeUserGuide(false);
           const sampleId = ITEMS_BY_ID.has(833) ? 833 : ITEMS[0] ? ITEMS[0].id : null;
           if (sampleId !== null) {
             openItemModal(sampleId, {
@@ -22095,10 +22336,15 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const bodyEl = elGuideShell.querySelector('#guide-body');
     if (bodyEl) bodyEl.scrollTop = 0;
     document.body.style.overflow = 'hidden';
+    pushFocusScope(
+      'guide',
+      elGuideBackdrop.querySelector('.guide-modal') || elGuideBackdrop,
+      () => elGuideShell.querySelector('.guide-tab-btn.is-active') || elGuideClose
+    );
   }
 
-  function closeModal() {
-    closeSuggestCorrectionDialog();
+  function closeModal(restoreFocus = true) {
+    closeSuggestCorrectionDialog(false);
     if (activeViewerControls) {
       activeViewerControls.cleanup();
       activeViewerControls = null;
@@ -22109,6 +22355,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     elModalBackdrop.classList.add('is-hidden');
     document.body.style.overflow = '';
     updateUrlState();
+    popFocusScope('item-modal', restoreFocus);
   }
 
   // -------------------------------------------------------------------------
@@ -22618,13 +22865,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       saveSessionState();
     });
 
-    // Mobile single-card chart tab switcher
+    // Mobile single-card chart tab switcher (click + WAI-ARIA arrow keys)
     if (elChartsMobileTabs) {
-      elChartsMobileTabs.addEventListener('click', (e) => {
-        const tab = e.target.closest('[data-mobile-chart-tab]');
-        if (!tab) return;
-        const idx = parseInt(tab.dataset.mobileChartTab, 10);
-        if (isNaN(idx)) return;
+      const activateMobChartTab = (idx) => {
         state.mobileChartTab = idx;
         elChartsGrid.setAttribute('data-mobile-tab', String(idx));
         elChartsMobileTabs.querySelectorAll('[data-mobile-chart-tab]').forEach((btn) => {
@@ -22632,6 +22875,29 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           btn.classList.toggle('is-active', active);
           btn.setAttribute('aria-selected', String(active));
         });
+      };
+      elChartsMobileTabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-mobile-chart-tab]');
+        if (!tab) return;
+        const idx = parseInt(tab.dataset.mobileChartTab, 10);
+        if (!isNaN(idx)) activateMobChartTab(idx);
+      });
+      elChartsMobileTabs.addEventListener('keydown', (e) => {
+        const visibleTabs = [...elChartsMobileTabs.querySelectorAll('[data-mobile-chart-tab]:not(.is-hidden)')];
+        const cur = visibleTabs.indexOf(e.target.closest('[data-mobile-chart-tab]'));
+        if (cur < 0 || visibleTabs.length < 2) return;
+        let next = -1;
+        if (e.key === 'ArrowRight') next = (cur + 1) % visibleTabs.length;
+        else if (e.key === 'ArrowLeft') next = (cur - 1 + visibleTabs.length) % visibleTabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = visibleTabs.length - 1;
+        if (next >= 0) {
+          e.preventDefault();
+          const btn = visibleTabs[next];
+          const idx = parseInt(btn.dataset.mobileChartTab, 10);
+          if (!isNaN(idx)) activateMobChartTab(idx);
+          btn.focus();
+        }
       });
     }
 
@@ -22671,9 +22937,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       });
     });
 
-    // Table header sort (delegated so dynamically rendered columns are always clickable)
-    elThead.addEventListener('click', (e) => {
-      const th = e.target.closest('th.sortable');
+    // Table header sort (click + keyboard Enter/Space, delegated for dynamic columns)
+    const triggerHeaderSort = (th, restoreFocus = false) => {
       if (!th) return;
       const colKey = th.dataset.sort;
       const colMeta = state.activeColumns.find((c) => c.key === colKey);
@@ -22684,6 +22949,20 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         state.filter.sortOrder = (colMeta && colMeta.defaultOrder) || 'asc';
       }
       executeFilter(true);
+      if (restoreFocus && elThead) {
+        const nextTh = elThead.querySelector(`th.sortable[data-sort="${colKey}"]`);
+        if (nextTh) nextTh.focus({ preventScroll: true });
+      }
+    };
+    elThead.addEventListener('click', (e) => {
+      triggerHeaderSort(e.target.closest('th.sortable'), false);
+    });
+    elThead.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const th = e.target.closest('th.sortable');
+      if (!th) return;
+      e.preventDefault();
+      triggerHeaderSort(th, true);
     });
 
     // Series grouping toggle (recomputes dynamic columns e.g. Items column)
@@ -22789,9 +23068,26 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     });
 
+    elTbody.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const itemTr = e.target.closest('tr[data-item-id]');
+      // Only activate when focus is on the row itself, never intercepting inner author buttons or ↗ links
+      if (!itemTr || e.target !== itemTr) return;
+      e.preventDefault();
+      openItemModal(itemTr.dataset.itemId);
+    });
+
     elGridWrap.addEventListener('click', (e) => {
       const card = e.target.closest('[data-item-id]');
       if (card) openItemModal(card.dataset.itemId);
+    });
+
+    elGridWrap.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('article.book-card[data-item-id]');
+      if (!card || e.target !== card) return;
+      e.preventDefault();
+      openItemModal(card.dataset.itemId);
     });
 
     // Modal navigation, close & global keyboard shortcuts
@@ -22809,6 +23105,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        handleFocusTrapKeydown(e);
+        return;
+      }
       if (e.key === 'Escape' && activeCorrectionOverlay) {
         e.preventDefault();
         closeSuggestCorrectionDialog();
