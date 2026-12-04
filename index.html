@@ -13875,24 +13875,20 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
             <div class="doc-annot-bar" id="doc-annot-bar" role="toolbar" aria-label="Page annotation tools">
               <div class="doc-annot-group">
-                <div class="doc-annot-tools" role="group" aria-label="Drawing tool">
-                  <button type="button" class="doc-tool-btn is-active" data-annot-tool="pan" title="Pan, zoom, select text, or click a mark to select it">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8V3.5a1 1 0 0 1 2 0V7m0-4.5a1 1 0 0 1 2 0V7m0-3.5a1 1 0 0 1 2 0V8m0-3a1 1 0 0 1 2 0v4.2a4.5 4.5 0 0 1-4.5 4.5H7.2A3.7 3.7 0 0 1 3.5 10V7.5a1 1 0 0 1 1.5-.85"/></svg>
-                    Pan
-                  </button>
-                  <button type="button" class="doc-tool-btn" data-annot-tool="b" title="Draw a box highlight on the scan, OCR text, or spanning between them">
+                <div class="doc-annot-tools" role="group" aria-label="Annotation tools">
+                  <button type="button" class="doc-tool-btn" data-annot-tool="b" aria-pressed="false" title="Toggle Box tool on/off (scan, OCR text, or spanning between them)">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="9.6" rx="1.2"/></svg>
                     Box
                   </button>
-                  <button type="button" class="doc-tool-btn" data-annot-tool="u" title="Draw an underline on the scan, OCR text, or spanning between them (hold Shift for angle)">
+                  <button type="button" class="doc-tool-btn" data-annot-tool="u" aria-pressed="false" title="Toggle Underline tool on/off (scan, OCR text, or spanning between them; hold Shift for angle)">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.2 12.2h11.6"/><path d="M4.5 3.8v3.6a3.5 3.5 0 0 0 7 0V3.8" stroke-width="1.3"/></svg>
                     Underline
                   </button>
-                  <button type="button" class="doc-tool-btn" data-annot-tool="a" title="Draw an arrow on the scan, OCR text, or spanning between them">
+                  <button type="button" class="doc-tool-btn" data-annot-tool="a" aria-pressed="false" title="Toggle Arrow tool on/off (scan, OCR text, or spanning between them)">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 12.5 3.5"/><path d="M6.8 3.5h5.7v5.7"/></svg>
                     Arrow
                   </button>
-                  <button type="button" class="doc-tool-btn" data-annot-tool="t" title="Click anywhere across scan, divider, or OCR to place a text note (double-click to edit, drag to move)">
+                  <button type="button" class="doc-tool-btn" data-annot-tool="t" aria-pressed="false" title="Toggle Text tool on/off (click scan, divider, or OCR to add a note; double-click to edit, drag to move)">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3.5h10M8 3.5v9M5.8 12.5h4.4"/></svg>
                     Text
                   </button>
@@ -13920,7 +13916,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                 <span id="doc-page-loader-text">Loading page…</span>
               </div>
               <div class="retrieval-error-banner doc-viewer-error is-hidden" id="doc-viewer-error" role="alert" aria-live="polite"></div>
-              <div class="iiif-zoom-stage" id="iiif-zoom-stage" title="Double-click to zoom in Pan mode, drag to pan when zoomed, Ctrl/⌘+scroll to zoom">
+              <div class="iiif-zoom-stage" id="iiif-zoom-stage" title="Double-click to zoom, drag to pan when zoomed, Ctrl/⌘+scroll to zoom">
                 <div class="doc-stage-canvas" id="doc-stage-canvas">
                   <div class="doc-pdf-loading-note is-hidden" id="doc-pdf-loading-note">Loading annotatable PDF page…</div>
                   <div class="doc-page-surface" id="doc-page-surface">
@@ -14730,7 +14726,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       activeTool = tool;
       if (tool !== 'pan') selectedAnnotIdx = -1;
       container.querySelectorAll('[data-annot-tool]').forEach((btn) => {
-        btn.classList.toggle('is-active', btn.dataset.annotTool === tool);
+        const active = btn.dataset.annotTool === tool;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
       });
       const isDraw = tool !== 'pan' && tool !== 't';
       const isText = tool === 't';
@@ -14796,7 +14794,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     container.querySelectorAll('[data-annot-tool]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const chosen = btn.dataset.annotTool;
-        setActiveTool(chosen === activeTool && chosen !== 'pan' ? 'pan' : chosen);
+        setActiveTool(chosen === activeTool ? 'pan' : chosen);
       });
     });
 
@@ -17463,6 +17461,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           hideCharPopover();
           return true;
         }
+        if (activeTool !== 'pan') {
+          setActiveTool('pan');
+          return true;
+        }
         return false;
       },
       cleanup: () => {
@@ -18755,19 +18757,17 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               <!-- Toolbar -->
               <rect x="8" y="8" width="624" height="30" rx="5" class="gsvg-tint" stroke="var(--line-strong)"/>
               <rect x="16" y="13" width="44" height="20" rx="4" fill="var(--teal)"/>
-              <text x="38" y="27" text-anchor="middle" fill="#fff" font-family="var(--font-body)" font-size="10">Pan</text>
-              <rect x="66" y="13" width="42" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <text x="87" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Box</text>
-              <rect x="114" y="13" width="64" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <text x="146" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Underline</text>
-              <rect x="184" y="13" width="50" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <text x="209" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Arrow</text>
-              <rect x="240" y="13" width="44" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <text x="262" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Text</text>
-              <circle cx="304" cy="23" r="5" fill="#d63333"/>
-              <circle cx="319" cy="23" r="5" fill="#d97706"/>
-              <circle cx="334" cy="23" r="5" fill="#1f7a8c"/>
-              <circle cx="349" cy="23" r="5" fill="#1b2a41"/>
+              <text x="38" y="27" text-anchor="middle" fill="#fff" font-family="var(--font-body)" font-size="10">Box</text>
+              <rect x="66" y="13" width="64" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <text x="98" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Underline</text>
+              <rect x="136" y="13" width="50" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <text x="161" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Arrow</text>
+              <rect x="192" y="13" width="44" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+              <text x="214" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Text</text>
+              <circle cx="256" cy="23" r="5" fill="#d63333"/>
+              <circle cx="271" cy="23" r="5" fill="#d97706"/>
+              <circle cx="286" cy="23" r="5" fill="#1f7a8c"/>
+              <circle cx="301" cy="23" r="5" fill="#1b2a41"/>
               <text x="454" y="27" class="gsvg-mono" font-size="10.5">50% to 2000% zoom</text>
               <rect x="556" y="13" width="68" height="20" rx="4" class="gsvg-surface" stroke="var(--teal)"/>
               <text x="590" y="27" text-anchor="middle" class="gsvg-body" font-size="10">🔗 ?p=…</text>
@@ -18797,7 +18797,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             </div>
             <div class="guide-card">
               <h4 class="guide-card-title">Precision Annotations (Constant Width)</h4>
-              <p class="guide-card-desc">Draw <strong>Box</strong>, <strong>Underline</strong> (auto-horizontal; hold <kbd>Shift</kbd> for angled), <strong>Arrow</strong>, and <strong>Text</strong> notes in English or Malayalam. In <strong>Pan</strong> mode, drag any mark to move, pull handles to resize, double-click text to edit, or click a color swatch to recolor — strokes stay crisp and uniform at every zoom.</p>
+              <p class="guide-card-desc">Toggle <strong>Box</strong>, <strong>Underline</strong> (auto-horizontal; hold <kbd>Shift</kbd> for angled), <strong>Arrow</strong>, or <strong>Text</strong> on to draw across the scan, OCR text, or spanning between them, and click again (or press <kbd>Esc</kbd>) to turn it off. Click any existing mark in any mode to drag, resize handles, double-click text to edit, recolor, or delete.</p>
             </div>
             <div class="guide-card">
               <h4 class="guide-card-title">Ultra-Short Permalinks</h4>
