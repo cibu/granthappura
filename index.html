@@ -3033,8 +3033,19 @@ html[data-theme="dark"] .modal-abstract {
   touch-action: none;
 }
 
-.doc-annot-svg.is-drawing .annot-mark,
-.doc-annot-svg.is-text-mode .annot-mark {
+.doc-annot-svg .annot-box-mark,
+.doc-bridge-annot-svg .annot-box-mark {
+  pointer-events: none;
+}
+
+.doc-annot-svg .annot-box-mark .annot-hit-stroke,
+.doc-bridge-annot-svg .annot-box-mark .annot-hit-stroke {
+  pointer-events: stroke;
+  cursor: move;
+}
+
+.doc-annot-svg .annot-mark[data-draft="1"],
+.doc-bridge-annot-svg .annot-mark[data-draft="1"] {
   pointer-events: none;
 }
 
@@ -3167,7 +3178,7 @@ html[data-theme="dark"] .modal-abstract {
   min-width: 0;
 }
 
-/* Cross-pane SVG layer for arrows spanning between the scan and OCR text */
+/* Cross-pane SVG layer for marks spanning between the scan and OCR text */
 .doc-bridge-annot-svg {
   position: absolute;
   inset: 0;
@@ -3180,13 +3191,8 @@ html[data-theme="dark"] .modal-abstract {
 
 .doc-bridge-annot-svg .annot-mark {
   pointer-events: all;
-  cursor: pointer;
+  cursor: move;
   touch-action: none;
-}
-
-.doc-bridge-annot-svg.is-drawing .annot-mark,
-.doc-bridge-annot-svg.is-text-mode .annot-mark {
-  pointer-events: none;
 }
 
 .doc-bridge-annot-svg .annot-mark.is-selected .annot-halo {
@@ -3203,6 +3209,42 @@ html[data-theme="dark"] .modal-abstract {
 
 .doc-bridge-annot-svg .annot-handle:active {
   cursor: grabbing;
+}
+
+.doc-bridge-annot-svg .annot-text-label {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  user-select: none;
+}
+
+[data-theme="dark"] .doc-bridge-annot-svg .annot-text-bg {
+  fill: rgba(20, 30, 48, 0.94);
+}
+
+[data-theme="dark"] .doc-bridge-annot-svg .annot-c-k .annot-ink-stroke {
+  stroke: #cbd5e1;
+}
+
+[data-theme="dark"] .doc-bridge-annot-svg .annot-c-k .annot-ink-fill {
+  fill: #cbd5e1;
+}
+
+[data-theme="dark"] .doc-bridge-annot-svg .annot-c-k .annot-ink-box {
+  fill: rgba(203, 213, 225, 0.14);
+  stroke: #cbd5e1;
+}
+
+.doc-stage-row.is-annot-active .doc-split-handle {
+  pointer-events: none;
+}
+
+.doc-stage-row.is-annot-draw {
+  cursor: crosshair;
+}
+
+.doc-stage-row.is-annot-text {
+  cursor: text;
 }
 
 .doc-stage-row.is-resizing {
@@ -7348,8 +7390,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
    * strictly RFC 3986 unreserved characters so URLSearchParams never percent-encodes it.
    * Scan mark:       "<page>-<b|u|a>.<x1>.<y1>.<x2>.<y2>.<color>"
    * OCR mark:        "<page>-o<b|u|a>.<x1>.<y1>.<x2>.<y2>.<color>"
-   * Cross-pane arrow:"<page>-<so|os>a.<x1>.<y1>.<x2>.<y2>.<color>"
-   * Text mark:       "<page>-[o]t.<x1>.<y1>.<color>.<base64dot(utf8_text)>"
+   * Cross-pane mark: "<page>-<so|os><b|u|a>.<x1>.<y1>.<x2>.<y2>.<color>"
+   * Text mark:       "<page>-[o|so|os]t.<x1>.<y1>.<color>.<base64dot(utf8_text)>"
    * Joined by "_".
    */
   function serializeAnnotations(list) {
@@ -7363,19 +7405,18 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const y1 = clampNormCoord(a.y1);
       const color = VALID_ANNOT_COLORS.has(a.color) ? a.color : 'r';
       const t1 = a.target === 'ocr' ? 'ocr' : 'scan';
-      const t2 = a.type === 'a' && (a.target2 === 'ocr' || a.target2 === 'scan') ? a.target2 : t1;
+      const t2 = a.target2 === 'ocr' || a.target2 === 'scan' ? a.target2 : t1;
+      const pfx =
+        t1 !== t2 ? (t1 === 'scan' ? 'so' : 'os') : t1 === 'ocr' ? 'o' : '';
       if (a.type === 't') {
         const enc = encodeAnnotText(a.text);
         if (!enc) continue;
-        const pfx = t1 === 'ocr' ? 'o' : '';
         parts.push(`${page}-${pfx}t.${x1}.${y1}.${color}.${enc}`);
         continue;
       }
       const x2 = clampNormCoord(a.x2);
       const y2 = clampNormCoord(a.y2);
       if (t1 === t2 && Math.hypot(x2 - x1, y2 - y1) < 5) continue;
-      const pfx =
-        t1 !== t2 ? (t1 === 'scan' ? 'so' : 'os') : t1 === 'ocr' ? 'o' : '';
       parts.push(`${page}-${pfx}${a.type}.${x1}.${y1}.${x2}.${y2}.${color}`);
     }
     return parts.join('_');
@@ -7384,7 +7425,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   /**
    * Parses and sanitizes the "ann" permalink parameter back into normalized
    * annotation objects (accepts both "-"/"_" and legacy ":"/"~" separators,
-   * "o" prefix for OCR pane marks, and "so"/"os" prefixes for cross-pane arrows).
+   * "o" prefix for OCR pane marks, and "so"/"os" prefixes for cross-pane marks).
    */
   function parseAnnotations(raw) {
     if (!raw || typeof raw !== 'string') return [];
@@ -7392,10 +7433,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const tokens = raw.split(/[_~]/);
     for (let i = 0; i < tokens.length && out.length < MAX_ANNOTATIONS; i++) {
       const tok = tokens[i].trim();
-      const tm = tok.match(/^(\d{1,5})[-:](o?)t\.(\d{1,4})\.(\d{1,4})\.([rstk])\.([A-Za-z0-9.-]+)$/);
+      const tm = tok.match(/^(\d{1,5})[-:](so|os|o?)t\.(\d{1,4})\.(\d{1,4})\.([rstk])\.([A-Za-z0-9.-]+)$/);
       if (tm) {
         const text = decodeAnnotText(tm[6]);
         if (!text) continue;
+        const pfx = tm[2];
         const ann = {
           page: Math.max(1, parseInt(tm[1], 10)),
           type: 't',
@@ -7404,7 +7446,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           color: VALID_ANNOT_COLORS.has(tm[5]) ? tm[5] : 'r',
           text,
         };
-        if (tm[2] === 'o') ann.target = 'ocr';
+        if (pfx === 'o') {
+          ann.target = 'ocr';
+        } else if (pfx === 'so' || pfx === 'os') {
+          ann.target = pfx === 'so' ? 'scan' : 'ocr';
+          ann.target2 = pfx === 'so' ? 'ocr' : 'scan';
+        }
         out.push(ann);
         continue;
       }
@@ -7419,7 +7466,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const y1 = clampNormCoord(m[5]);
       const x2 = clampNormCoord(m[6]);
       const y2 = clampNormCoord(m[7]);
-      const cross = type === 'a' && (pfx === 'so' || pfx === 'os');
+      const cross = pfx === 'so' || pfx === 'os';
       if (!cross && Math.hypot(x2 - x1, y2 - y1) < 5) continue;
       const color = m[8] && VALID_ANNOT_COLORS.has(m[8]) ? m[8] : 'r';
       const ann = { page, type, x1, y1, x2, y2, color };
@@ -7655,6 +7702,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const cleanAnns = [];
     let hasOcrAnns = false;
     let hasCrossAnns = false;
+    let hasCrossNonArrow = false;
     const rawAnns = Array.isArray(opts.annotations) ? opts.annotations : [];
     for (let i = 0; i < rawAnns.length && cleanAnns.length < MAX_ANNOTATIONS; i++) {
       const a = rawAnns[i];
@@ -7665,21 +7713,26 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const color = VALID_ANNOT_COLORS.has(a.color) ? a.color : 'r';
       const isOcr1 = a.target === 'ocr';
       const isOcr2 =
-        a.type === 'a' && (a.target2 === 'ocr' || a.target2 === 'scan')
-          ? a.target2 === 'ocr'
-          : isOcr1;
-      const isCross = a.type === 'a' && isOcr1 !== isOcr2;
+        a.target2 === 'ocr' || a.target2 === 'scan' ? a.target2 === 'ocr' : isOcr1;
+      const isCross = isOcr1 !== isOcr2;
       if (a.type === 't') {
         const enc = encodeCompactTextSymbols(a.text);
         if (!enc) continue;
-        if (isOcr1) hasOcrAnns = true;
-        cleanAnns.push({ page: apg, type: 't', color, isOcr1, isOcr2: isOcr1, x1, y1, enc });
+        if (isOcr1 || isOcr2) hasOcrAnns = true;
+        if (isCross) {
+          hasCrossAnns = true;
+          hasCrossNonArrow = true;
+        }
+        cleanAnns.push({ page: apg, type: 't', color, isOcr1, isOcr2, x1, y1, enc });
       } else {
         const x2 = clampNormCoord(a.x2);
         const y2 = clampNormCoord(a.y2);
         if (!isCross && Math.hypot(x2 - x1, y2 - y1) < 5) continue;
         if (isOcr1 || isOcr2) hasOcrAnns = true;
-        if (isCross) hasCrossAnns = true;
+        if (isCross) {
+          hasCrossAnns = true;
+          if (a.type !== 'a') hasCrossNonArrow = true;
+        }
         cleanAnns.push({ page: apg, type: a.type, color, isOcr1, isOcr2, x1, y1, x2, y2 });
       }
     }
@@ -7710,7 +7763,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
 
     const hasOcrState = ocrLineIdx >= 0 || ocrSel !== null;
-    const useV3 = hasOcrAnns || hasCrossAnns || hasOcrState;
+    const useV4 = hasCrossNonArrow;
+    const useV3 = !useV4 && (hasOcrAnns || hasCrossAnns || hasOcrState);
+    const hasExtendedHeader = useV3 || useV4;
 
     const hasPage = page > 1;
     const hasView = zoom !== 100 || vp !== null;
@@ -7722,7 +7777,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     w.write(fullscreen ? 1 : 0, 1);
     w.write(isPdf ? 1 : 0, 1);
     w.write(hasAnns ? 1 : 0, 1);
-    if (useV3) w.write(hasOcrState ? 1 : 0, 1);
+    if (hasExtendedHeader) w.write(hasOcrState ? 1 : 0, 1);
     writeCompactItemId(w, itemId);
     if (hasPage) writeCompactPos(w, page - 1);
     if (hasView) {
@@ -7735,7 +7790,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         w.write(vp.vy, 10);
       }
     }
-    if (useV3 && hasOcrState) {
+    if (hasExtendedHeader && hasOcrState) {
       w.write(ocrLineIdx >= 0 ? 1 : 0, 1);
       if (ocrLineIdx >= 0) writeCompactPos(w, ocrLineIdx + 1);
       w.write(ocrSel ? 1 : 0, 1);
@@ -7761,7 +7816,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const a = cleanAnns[i];
         w.write(ANNOT_TYPE_LIST.indexOf(a.type), 2);
         w.write(ANNOT_COLOR_LIST.indexOf(a.color), 2);
-        if (useV3) {
+        if (useV4) {
+          w.write(a.isOcr1 ? 1 : 0, 1);
+          w.write(a.isOcr2 ? 1 : 0, 1);
+        } else if (useV3) {
           w.write(a.isOcr1 ? 1 : 0, 1);
           if (a.type === 'a') w.write(a.isOcr2 ? 1 : 0, 1);
         }
@@ -7800,21 +7858,24 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     }
     const b64 = w.toBase64Url();
-    return useV3 ? `..${b64}` : b64;
+    return useV4 ? `...${b64}` : useV3 ? `..${b64}` : b64;
   }
 
   function decodeDocPermalink(token) {
     if (!token || typeof token !== 'string') return null;
-    const isV3 = token.startsWith('..');
-    const isV2 = !isV3 && token.charCodeAt(0) === 46;
-    const r = createBitReader(isV3 ? token.slice(2) : isV2 ? token.slice(1) : token);
+    const isV4 = token.startsWith('...');
+    const isV3 = !isV4 && token.startsWith('..');
+    const isV2 = !isV4 && !isV3 && token.charCodeAt(0) === 46;
+    const r = createBitReader(
+      isV4 ? token.slice(3) : isV3 ? token.slice(2) : isV2 ? token.slice(1) : token
+    );
     if (!r) return null;
     const hasPage = r.read(1) === 1;
     const hasView = r.read(1) === 1;
     const fullscreen = r.read(1) === 1;
     const isPdf = r.read(1) === 1;
     const hasAnns = r.read(1) === 1;
-    const hasOcrState = isV3 ? r.read(1) === 1 : false;
+    const hasOcrState = isV3 || isV4 ? r.read(1) === 1 : false;
     const itemId = readCompactItemId(r);
     const page = hasPage ? readCompactPos(r) + 1 : 1;
     let zoom = 100;
@@ -7848,9 +7909,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       for (let i = 0; i < cnt; i++) {
         const type = ANNOT_TYPE_LIST[r.read(2)];
         const color = ANNOT_COLOR_LIST[r.read(2)];
-        const isOcr1 = isV2 || isV3 ? r.read(1) === 1 : false;
-        const isOcr2 = isV3 && type === 'a' ? r.read(1) === 1 : isOcr1;
-        const isCross = type === 'a' && isOcr1 !== isOcr2;
+        const isOcr1 = isV2 || isV3 || isV4 ? r.read(1) === 1 : false;
+        const isOcr2 = isV4 || (isV3 && type === 'a') ? r.read(1) === 1 : isOcr1;
+        const isCross = isOcr1 !== isOcr2;
         const apg = r.read(1) === 1 ? prevPage : readCompactPos(r);
         prevPage = apg;
         const x1 = clampNormCoord(r.read(10));
@@ -7866,15 +7927,25 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           const text = decodeCompactTextSymbols(codec, vals);
           if (text) {
             const ann = { page: apg, type: 't', x1, y1, color, text };
-            if (isOcr1) ann.target = 'ocr';
+            if (isCross) {
+              ann.target = isOcr1 ? 'ocr' : 'scan';
+              ann.target2 = isOcr2 ? 'ocr' : 'scan';
+            } else if (isOcr1) {
+              ann.target = 'ocr';
+            }
             annotations.push(ann);
           }
         } else if (type === 'u') {
           const x2 = clampNormCoord(r.read(10));
           const y2 = r.read(1) === 1 ? y1 : clampNormCoord(r.read(10));
-          if (Math.hypot(x2 - x1, y2 - y1) >= 5) {
+          if (isCross || Math.hypot(x2 - x1, y2 - y1) >= 5) {
             const ann = { page: apg, type: 'u', x1, y1, x2, y2, color };
-            if (isOcr1) ann.target = 'ocr';
+            if (isCross) {
+              ann.target = isOcr1 ? 'ocr' : 'scan';
+              ann.target2 = isOcr2 ? 'ocr' : 'scan';
+            } else if (isOcr1) {
+              ann.target = 'ocr';
+            }
             annotations.push(ann);
           }
         } else {
@@ -13796,11 +13867,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8V3.5a1 1 0 0 1 2 0V7m0-4.5a1 1 0 0 1 2 0V7m0-3.5a1 1 0 0 1 2 0V8m0-3a1 1 0 0 1 2 0v4.2a4.5 4.5 0 0 1-4.5 4.5H7.2A3.7 3.7 0 0 1 3.5 10V7.5a1 1 0 0 1 1.5-.85"/></svg>
                     Pan
                   </button>
-                  <button type="button" class="doc-tool-btn" data-annot-tool="b" title="Draw a box highlight on the scan or OCR text">
+                  <button type="button" class="doc-tool-btn" data-annot-tool="b" title="Draw a box highlight on the scan, OCR text, or spanning between them">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="9.6" rx="1.2"/></svg>
                     Box
                   </button>
-                  <button type="button" class="doc-tool-btn" data-annot-tool="u" title="Draw an underline on the scan or OCR text (hold Shift for angle)">
+                  <button type="button" class="doc-tool-btn" data-annot-tool="u" title="Draw an underline on the scan, OCR text, or spanning between them (hold Shift for angle)">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.2 12.2h11.6"/><path d="M4.5 3.8v3.6a3.5 3.5 0 0 0 7 0V3.8" stroke-width="1.3"/></svg>
                     Underline
                   </button>
@@ -13808,7 +13879,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 12.5 3.5"/><path d="M6.8 3.5h5.7v5.7"/></svg>
                     Arrow
                   </button>
-                  <button type="button" class="doc-tool-btn" data-annot-tool="t" title="Click on the scan or OCR text to place a text note (double-click to edit, drag to move)">
+                  <button type="button" class="doc-tool-btn" data-annot-tool="t" title="Click anywhere across scan, divider, or OCR to place a text note (double-click to edit, drag to move)">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3.5h10M8 3.5v9M5.8 12.5h4.4"/></svg>
                     Text
                   </button>
@@ -14116,15 +14187,24 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       return ocrAspectH;
     };
 
+    const isOcrAnnotReady = () =>
+      Boolean(
+        ocrPaneOpen &&
+          ocrPaneEl &&
+          ocrSurfaceEl &&
+          ocrPageData &&
+          ocrPageCanvas === currentPageNum() &&
+          mode === 'iiif'
+      );
+
     const getMarkTarget1 = (m) => (m && m.target === 'ocr' ? 'ocr' : 'scan');
     const getMarkTarget2 = (m) =>
-      m && m.type === 'a' && (m.target2 === 'ocr' || m.target2 === 'scan')
-        ? m.target2
-        : getMarkTarget1(m);
-    const isCrossPaneMark = (m) =>
-      Boolean(m && m.type === 'a' && getMarkTarget1(m) !== getMarkTarget2(m));
+      m && (m.target2 === 'ocr' || m.target2 === 'scan') ? m.target2 : getMarkTarget1(m);
+    const isCrossPaneMark = (m) => Boolean(m && getMarkTarget1(m) !== getMarkTarget2(m));
+    const isBridgeRenderedMark = (m, ocrReady) =>
+      Boolean(ocrReady && m && (m.type === 't' || isCrossPaneMark(m)));
 
-    const normalizeArrowTargets = (mark, t1, t2) => {
+    const normalizeSpanTargets = (mark, t1, t2) => {
       if (t1 === t2) {
         delete mark.target2;
         if (t1 === 'ocr') mark.target = 'ocr';
@@ -14136,6 +14216,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     };
 
     const surfaceElForTarget = (target) => (target === 'ocr' ? ocrSurfaceEl : surfaceEl);
+
+    const targetNormToClient = (nx, ny, target) => {
+      const surf = surfaceElForTarget(target);
+      if (!surf) return { x: 0, y: 0 };
+      const rect = surf.getBoundingClientRect();
+      return {
+        x: rect.left + (nx / 1000) * rect.width,
+        y: rect.top + (ny / 1000) * rect.height,
+      };
+    };
 
     const clientToTargetNorm = (clientX, clientY, target) => {
       const surf = surfaceElForTarget(target);
@@ -14152,17 +14242,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       return { nx, ny };
     };
 
-    // Resolves which pane (scan vs OCR) an arrow endpoint pointer lies in.
-    const resolveArrowPoint = (clientX, clientY, fallbackTarget) => {
-      const ocrReady = Boolean(
-        ocrPaneOpen &&
-          ocrPaneEl &&
-          ocrSurfaceEl &&
-          ocrPageData &&
-          ocrPageCanvas === currentPageNum() &&
-          mode === 'iiif'
-      );
-      if (!ocrReady) {
+    // Resolves which pane (scan vs OCR) any annotation point lies in across the stage row.
+    const resolvePanePoint = (clientX, clientY, fallbackTarget) => {
+      if (!isOcrAnnotReady()) {
         const pt = clientToTargetNorm(clientX, clientY, 'scan');
         return { target: 'scan', nx: pt.nx, ny: pt.ny };
       }
@@ -14195,12 +14277,85 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       return { target, nx: pt.nx, ny: pt.ny };
     };
 
-    const renderArrowGeometrySvg = (cls, dataAttr, pal, sx1, sy1, sx2, sy2, uPerPx, idx, isSel) => {
+    const renderGeometrySvg = (m, idx, isDraft, sx1, sy1, sx2, sy2, uPerPx, extraCls = '') => {
+      const colKey = m.color || 'r';
+      const pal = ANNOT_PALETTE[colKey] || ANNOT_PALETTE.r;
+      const isSel = !isDraft && idx === selectedAnnotIdx;
+      const cls = `annot-mark${extraCls ? ' ' + extraCls : ''} annot-c-${colKey}${isSel ? ' is-selected' : ''}`;
+      const dataAttr = isDraft ? 'data-draft="1"' : `data-annot-idx="${idx}"`;
+
+      // Constant screen-pixel dimensions irrespective of page zoom (50% to 2000%) or modal width
       const handleR = (5.5 * uPerPx).toFixed(2);
       const handleSw = (1.8 * uPerPx).toFixed(2);
       const hitW = (15 * uPerPx).toFixed(2);
       const renderHandle = (hx, hy, name) =>
         `<circle class="annot-handle" data-annot-idx="${idx}" data-handle="${name}" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${handleR}" fill="#faf7f2" stroke="#1f7a8c" stroke-width="${handleSw}" />`;
+
+      if (m.type === 'b') {
+        const rx = Math.min(sx1, sx2);
+        const ry = Math.min(sy1, sy2);
+        const rw = Math.max(1, Math.abs(sx2 - sx1));
+        const rh = Math.max(1, Math.abs(sy2 - sy1));
+        const cornerR = (3 * uPerPx).toFixed(2);
+        const haloW = (5.2 * uPerPx).toFixed(2);
+        const mainW = (2.6 * uPerPx).toFixed(2);
+        const handles = isSel
+          ? [
+              renderHandle(rx, ry, 'nw'),
+              renderHandle(rx + rw, ry, 'ne'),
+              renderHandle(rx, ry + rh, 'sw'),
+              renderHandle(rx + rw, ry + rh, 'se'),
+            ].join('')
+          : '';
+        return `
+          <g class="${cls} annot-box-mark" ${dataAttr}>
+            <rect class="annot-hit-stroke" x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="${cornerR}" fill="none" stroke="transparent" stroke-width="${hitW}" />
+            <rect class="annot-halo" x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="${cornerR}" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="${haloW}" />
+            <rect class="annot-ink-box" x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="${cornerR}" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="${mainW}" />
+            ${handles}
+          </g>
+        `;
+      }
+
+      if (m.type === 'u') {
+        const haloW = (5.6 * uPerPx).toFixed(2);
+        const mainW = (2.8 * uPerPx).toFixed(2);
+        const handles = isSel
+          ? renderHandle(sx1, sy1, 'p1') + renderHandle(sx2, sy2, 'p2')
+          : '';
+        return `
+          <g class="${cls}" ${dataAttr}>
+            <line x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="transparent" stroke-width="${hitW}" stroke-linecap="round" />
+            <line class="annot-halo" x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="rgba(255,255,255,0.78)" stroke-width="${haloW}" stroke-linecap="round" />
+            <line class="annot-ink-stroke" x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="${pal.stroke}" stroke-width="${mainW}" stroke-linecap="round" />
+            ${handles}
+          </g>
+        `;
+      }
+
+      if (m.type === 't') {
+        const lines = String(m.text || '')
+          .split('\n')
+          .filter((ln, li, arr) => ln.length > 0 || (li > 0 && li < arr.length - 1));
+        const safeLines = lines.length ? lines : [' '];
+        const fontSize = (13.5 * uPerPx).toFixed(2);
+        const strokeW = (1.6 * uPerPx).toFixed(2);
+        const rx = (4.5 * uPerPx).toFixed(2);
+        const tspans = safeLines
+          .map(
+            (ln, li) =>
+              `<tspan x="${sx1.toFixed(1)}" dy="${li === 0 ? '0' : '1.3em'}">${escapeHtml(ln)}</tspan>`
+          )
+          .join('');
+        return `
+          <g class="${cls} annot-text-mark" ${dataAttr}>
+            <rect class="annot-halo annot-text-bg annot-ink-stroke" x="${(sx1 - 8 * uPerPx).toFixed(1)}" y="${(sy1 - 16 * uPerPx).toFixed(1)}" width="${(80 * uPerPx).toFixed(1)}" height="${(24 * uPerPx).toFixed(1)}" rx="${rx}" fill="rgba(250, 247, 242, 0.94)" stroke="${pal.stroke}" stroke-width="${strokeW}" />
+            <text class="annot-text-label annot-ink-fill" x="${sx1.toFixed(1)}" y="${sy1.toFixed(1)}" fill="${pal.stroke}" style="font-size:${fontSize}px">${tspans}</text>
+          </g>
+        `;
+      }
+
+      // Arrow ('a'): shaft + crisp constant-screen-size triangular arrowhead polygon
       const dx = sx2 - sx1;
       const dy = sy2 - sy1;
       const dist = Math.hypot(dx, dy);
@@ -14233,166 +14388,14 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     };
 
     const renderMarkSvg = (m, idx, isDraft, uPerPx, surfAspectH) => {
-      const colKey = m.color || 'r';
-      const pal = ANNOT_PALETTE[colKey] || ANNOT_PALETTE.r;
       const sx1 = m.x1;
       const sy1 = (m.y1 * surfAspectH) / 1000;
       const sx2 = m.x2;
       const sy2 = (m.y2 * surfAspectH) / 1000;
-      const isSel = !isDraft && idx === selectedAnnotIdx;
-      const cls = `annot-mark annot-c-${colKey}${isSel ? ' is-selected' : ''}`;
-      const dataAttr = isDraft ? 'data-draft="1"' : `data-annot-idx="${idx}"`;
-
-      // Constant screen-pixel dimensions irrespective of page zoom (50% to 2000%) or modal width
-      const handleR = (5.5 * uPerPx).toFixed(2);
-      const handleSw = (1.8 * uPerPx).toFixed(2);
-      const hitW = (15 * uPerPx).toFixed(2);
-      const renderHandle = (hx, hy, name) =>
-        `<circle class="annot-handle" data-annot-idx="${idx}" data-handle="${name}" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${handleR}" fill="#faf7f2" stroke="#1f7a8c" stroke-width="${handleSw}" />`;
-
-      if (m.type === 'b') {
-        const rx = Math.min(sx1, sx2);
-        const ry = Math.min(sy1, sy2);
-        const rw = Math.max(1, Math.abs(sx2 - sx1));
-        const rh = Math.max(1, Math.abs(sy2 - sy1));
-        const cornerR = (3 * uPerPx).toFixed(2);
-        const haloW = (5.2 * uPerPx).toFixed(2);
-        const mainW = (2.6 * uPerPx).toFixed(2);
-        const handles = isSel
-          ? [
-              renderHandle(rx, ry, 'nw'),
-              renderHandle(rx + rw, ry, 'ne'),
-              renderHandle(rx, ry + rh, 'sw'),
-              renderHandle(rx + rw, ry + rh, 'se'),
-            ].join('')
-          : '';
-        return `
-          <g class="${cls}" ${dataAttr}>
-            <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="${cornerR}" fill="none" stroke="transparent" stroke-width="${hitW}" />
-            <rect class="annot-halo" x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="${cornerR}" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="${haloW}" />
-            <rect class="annot-ink-box" x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="${cornerR}" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="${mainW}" />
-            ${handles}
-          </g>
-        `;
-      }
-
-      if (m.type === 'u') {
-        const haloW = (5.6 * uPerPx).toFixed(2);
-        const mainW = (2.8 * uPerPx).toFixed(2);
-        const handles = isSel
-          ? renderHandle(sx1, sy1, 'p1') + renderHandle(sx2, sy2, 'p2')
-          : '';
-        return `
-          <g class="${cls}" ${dataAttr}>
-            <line x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="transparent" stroke-width="${hitW}" stroke-linecap="round" />
-            <line class="annot-halo" x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="rgba(255,255,255,0.78)" stroke-width="${haloW}" stroke-linecap="round" />
-            <line class="annot-ink-stroke" x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="${pal.stroke}" stroke-width="${mainW}" stroke-linecap="round" />
-            ${handles}
-          </g>
-        `;
-      }
-
-      if (m.type === 't') {
-        const lines = String(m.text || '')
-          .split('\n')
-          .filter((ln, li, arr) => ln.length > 0 || (li > 0 && li < arr.length - 1));
-        const safeLines = lines.length ? lines : [' '];
-        const fontSize = (13.5 * uPerPx).toFixed(2);
-        const strokeW = (1.6 * uPerPx).toFixed(2);
-        const rx = (4.5 * uPerPx).toFixed(2);
-        const tspans = safeLines
-          .map(
-            (ln, li) =>
-              `<tspan x="${sx1}" dy="${li === 0 ? '0' : '1.3em'}">${escapeHtml(ln)}</tspan>`
-          )
-          .join('');
-        return `
-          <g class="${cls} annot-text-mark" ${dataAttr}>
-            <rect class="annot-halo annot-text-bg annot-ink-stroke" x="${sx1 - 8 * uPerPx}" y="${sy1 - 16 * uPerPx}" width="${80 * uPerPx}" height="${24 * uPerPx}" rx="${rx}" fill="rgba(250, 247, 242, 0.94)" stroke="${pal.stroke}" stroke-width="${strokeW}" />
-            <text class="annot-text-label annot-ink-fill" x="${sx1}" y="${sy1}" fill="${pal.stroke}" style="font-size:${fontSize}px">${tspans}</text>
-          </g>
-        `;
-      }
-
-      // Arrow ('a'): shaft + crisp constant-screen-size triangular arrowhead polygon
-      return renderArrowGeometrySvg(cls, dataAttr, pal, sx1, sy1, sx2, sy2, uPerPx, idx, isSel);
+      return renderGeometrySvg(m, idx, isDraft, sx1, sy1, sx2, sy2, uPerPx);
     };
 
     let bridgeScrollRaf = 0;
-
-    const renderBridgeArrows = () => {
-      if (!bridgeAnnotSvg || !stageRowEl) return;
-      const pg = currentPageNum();
-      const ocrReady = Boolean(
-        ocrPaneOpen && ocrSurfaceEl && ocrPageData && ocrPageCanvas === pg && mode === 'iiif'
-      );
-      if (!ocrReady) {
-        if (bridgeAnnotSvg.innerHTML) bridgeAnnotSvg.innerHTML = '';
-        return;
-      }
-      const bridgeItems = [];
-      for (let i = 0; i < annotations.length; i++) {
-        const ann = annotations[i];
-        if (ann.page === pg && isCrossPaneMark(ann)) {
-          bridgeItems.push({ ann, idx: i, isDraft: false });
-        }
-      }
-      if (draftAnnot && draftAnnot.page === pg && isCrossPaneMark(draftAnnot)) {
-        bridgeItems.push({ ann: draftAnnot, idx: -1, isDraft: true });
-      }
-      if (bridgeItems.length === 0) {
-        if (bridgeAnnotSvg.innerHTML) bridgeAnnotSvg.innerHTML = '';
-        return;
-      }
-      const rowRect = stageRowEl.getBoundingClientRect();
-      const scanRect = surfaceEl.getBoundingClientRect();
-      const ocrRect = ocrSurfaceEl.getBoundingClientRect();
-      if (
-        rowRect.width < 20 ||
-        rowRect.height < 20 ||
-        scanRect.width < 20 ||
-        ocrRect.width < 20
-      ) {
-        return;
-      }
-      const toRowPt = (nx, ny, target) => {
-        const sr = target === 'ocr' ? ocrRect : scanRect;
-        return {
-          x: sr.left - rowRect.left + (nx / 1000) * sr.width,
-          y: sr.top - rowRect.top + (ny / 1000) * sr.height,
-        };
-      };
-      const parts = [];
-      for (let i = 0; i < bridgeItems.length; i++) {
-        const { ann, idx, isDraft } = bridgeItems[i];
-        const p1 = toRowPt(ann.x1, ann.y1, getMarkTarget1(ann));
-        const p2 = toRowPt(ann.x2, ann.y2, getMarkTarget2(ann));
-        const colKey = ann.color || 'r';
-        const pal = ANNOT_PALETTE[colKey] || ANNOT_PALETTE.r;
-        const isSel = !isDraft && idx === selectedAnnotIdx;
-        const cls = `annot-mark annot-bridge-mark annot-c-${colKey}${isSel ? ' is-selected' : ''}`;
-        const dataAttr = isDraft ? 'data-draft="1"' : `data-annot-idx="${idx}"`;
-        parts.push(renderArrowGeometrySvg(cls, dataAttr, pal, p1.x, p1.y, p2.x, p2.y, 1, idx, isSel));
-      }
-      bridgeAnnotSvg.setAttribute(
-        'viewBox',
-        `0 0 ${Math.round(rowRect.width)} ${Math.round(rowRect.height)}`
-      );
-      bridgeAnnotSvg.innerHTML = parts.join('');
-    };
-
-    const scheduleBridgeRender = () => {
-      if (destroyed || bridgeScrollRaf) return;
-      const pg = currentPageNum();
-      const hasBridge =
-        (draftAnnot && draftAnnot.page === pg && isCrossPaneMark(draftAnnot)) ||
-        annotations.some((a) => a.page === pg && isCrossPaneMark(a));
-      if (!hasBridge) return;
-      bridgeScrollRaf = requestAnimationFrame(() => {
-        bridgeScrollRaf = 0;
-        if (!destroyed) renderBridgeArrows();
-      });
-    };
 
     const sizeTextPillsInSvg = (svgEl, uPerPx) => {
       if (!svgEl) return;
@@ -14414,6 +14417,114 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       });
     };
 
+    const renderBridgeMarks = () => {
+      if (!bridgeAnnotSvg || !stageRowEl) return;
+      const pg = currentPageNum();
+      const ocrReady = isOcrAnnotReady();
+      if (!ocrReady) {
+        if (bridgeAnnotSvg.innerHTML) bridgeAnnotSvg.innerHTML = '';
+        return;
+      }
+      const bridgeItems = [];
+      for (let i = 0; i < annotations.length; i++) {
+        const ann = annotations[i];
+        if (ann.page === pg && isBridgeRenderedMark(ann, ocrReady)) {
+          bridgeItems.push({ ann, idx: i, isDraft: false });
+        }
+      }
+      if (draftAnnot && draftAnnot.page === pg && isBridgeRenderedMark(draftAnnot, ocrReady)) {
+        bridgeItems.push({ ann: draftAnnot, idx: -1, isDraft: true });
+      }
+      if (bridgeItems.length === 0) {
+        if (bridgeAnnotSvg.innerHTML) bridgeAnnotSvg.innerHTML = '';
+        return;
+      }
+      const rowRect = stageRowEl.getBoundingClientRect();
+      const stageRect = stageEl.getBoundingClientRect();
+      const ocrPaneRect = ocrPaneEl.getBoundingClientRect();
+      const scanRect = surfaceEl.getBoundingClientRect();
+      const ocrRect = ocrSurfaceEl.getBoundingClientRect();
+      if (
+        rowRect.width < 20 ||
+        rowRect.height < 20 ||
+        scanRect.width < 20 ||
+        ocrRect.width < 20
+      ) {
+        return;
+      }
+      const toRowPt = (nx, ny, target) => {
+        const sr = target === 'ocr' ? ocrRect : scanRect;
+        return {
+          x: sr.left - rowRect.left + (nx / 1000) * sr.width,
+          y: sr.top - rowRect.top + (ny / 1000) * sr.height,
+        };
+      };
+      const scanVisLeft = stageRect.left - rowRect.left;
+      const scanVisRight = stageRect.right - rowRect.left;
+      const ocrVisLeft = ocrPaneRect.left - rowRect.left;
+      const ocrVisRight = ocrPaneRect.right - rowRect.left;
+      const sideBySide = ocrPaneRect.width > 0 && ocrPaneRect.left >= stageRect.right - 20;
+      const divX = (scanVisRight + ocrVisLeft) / 2;
+
+      const parts = [];
+      for (let i = 0; i < bridgeItems.length; i++) {
+        const { ann, idx, isDraft } = bridgeItems[i];
+        const t1 = getMarkTarget1(ann);
+        const p1 = toRowPt(ann.x1, ann.y1, t1);
+        if (ann.type === 't') {
+          // Hide zoomed-out-of-view text notes whose anchor scrolled horizontally out of their own pane
+          if (t1 === 'scan' && (p1.x < scanVisLeft - 8 || p1.x > scanVisRight + 12)) continue;
+          if (t1 === 'ocr' && (p1.x < ocrVisLeft - 12 || p1.x > ocrVisRight + 8)) continue;
+          parts.push(renderGeometrySvg(ann, idx, isDraft, p1.x, p1.y, p1.x, p1.y, 1, 'annot-bridge-mark'));
+        } else {
+          const p2 = toRowPt(ann.x2, ann.y2, getMarkTarget2(ann));
+          parts.push(renderGeometrySvg(ann, idx, isDraft, p1.x, p1.y, p2.x, p2.y, 1, 'annot-bridge-mark'));
+        }
+      }
+      bridgeAnnotSvg.setAttribute(
+        'viewBox',
+        `0 0 ${Math.round(rowRect.width)} ${Math.round(rowRect.height)}`
+      );
+      bridgeAnnotSvg.innerHTML = parts.join('');
+      sizeTextPillsInSvg(bridgeAnnotSvg, 1);
+
+      // Automatically tag Text marks whose rendered pill crosses the Scan/OCR divider so permalinks preserve OCR+Expanded view
+      if (sideBySide) {
+        bridgeAnnotSvg.querySelectorAll('.annot-text-mark[data-annot-idx]').forEach((g) => {
+          const idx = Number(g.dataset.annotIdx);
+          const ann = annotations[idx];
+          const bgEl = g.querySelector('.annot-text-bg');
+          if (!ann || !bgEl) return;
+          const bx = parseFloat(bgEl.getAttribute('x') || '0');
+          const bw = parseFloat(bgEl.getAttribute('width') || '0');
+          const t1 = getMarkTarget1(ann);
+          if (bw > 0 && bx < divX && bx + bw > divX) {
+            ann.target = t1;
+            ann.target2 = t1 === 'scan' ? 'ocr' : 'scan';
+          } else {
+            delete ann.target2;
+            if (t1 === 'ocr') ann.target = 'ocr';
+            else delete ann.target;
+          }
+        });
+      }
+    };
+
+    const scheduleBridgeRender = () => {
+      if (destroyed || bridgeScrollRaf) return;
+      const pg = currentPageNum();
+      const ocrReady = isOcrAnnotReady();
+      if (!ocrReady) return;
+      const hasBridge =
+        (draftAnnot && draftAnnot.page === pg && isBridgeRenderedMark(draftAnnot, ocrReady)) ||
+        annotations.some((a) => a.page === pg && isBridgeRenderedMark(a, ocrReady));
+      if (!hasBridge) return;
+      bridgeScrollRaf = requestAnimationFrame(() => {
+        bridgeScrollRaf = 0;
+        if (!destroyed) renderBridgeMarks();
+      });
+    };
+
     const syncThumbAnnotBadges = () => {
       if (!stripEl) return;
       const annotatedPages = new Set(annotations.map((a) => a.page));
@@ -14426,7 +14537,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const renderAnnotations = () => {
       const pg = currentPageNum();
       const scanUPerPx = getAnnotUnitPerPx(annotSvg);
-      const ocrReady = Boolean(ocrAnnotSvg && ocrPaneOpen && ocrPageData && ocrPageCanvas === pg);
+      const ocrReady = isOcrAnnotReady();
       const curOcrAspectH = ocrReady ? computeOcrAspectH() : ocrAspectH;
       const ocrUPerPx = ocrReady ? getAnnotUnitPerPx(ocrAnnotSvg) : 1;
       const scanParts = [];
@@ -14437,6 +14548,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const ann = annotations[i];
         if (ann.page !== pg) continue;
         pageCount++;
+        if (isBridgeRenderedMark(ann, ocrReady)) continue;
         if (isCrossPaneMark(ann)) continue;
         if (ann.target === 'ocr') {
           if (ocrReady) ocrParts.push(renderMarkSvg(ann, i, false, ocrUPerPx, curOcrAspectH));
@@ -14444,7 +14556,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           scanParts.push(renderMarkSvg(ann, i, false, scanUPerPx, aspectH));
         }
       }
-      if (draftAnnot && draftAnnot.page === pg && !isCrossPaneMark(draftAnnot)) {
+      if (draftAnnot && draftAnnot.page === pg && !isBridgeRenderedMark(draftAnnot, ocrReady)) {
         if (draftAnnot.target === 'ocr') {
           if (ocrReady) ocrParts.push(renderMarkSvg(draftAnnot, -1, true, ocrUPerPx, curOcrAspectH));
         } else {
@@ -14461,7 +14573,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         ocrAnnotSvg.innerHTML = ocrReady ? ocrParts.join('') : '';
         if (ocrReady) sizeTextPillsInSvg(ocrAnnotSvg, ocrUPerPx);
       }
-      renderBridgeArrows();
+      renderBridgeMarks();
 
       if (selectedAnnotIdx >= 0 && (!annotations[selectedAnnotIdx] || annotations[selectedAnnotIdx].page !== pg)) {
         selectedAnnotIdx = -1;
@@ -14470,18 +14582,18 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       annotUndoBtn.disabled = pageCount === 0;
       annotClearBtn.disabled = pageCount === 0;
 
-      if (activeTool === 't') {
-        annotHintEl.textContent = ocrPaneOpen
-          ? 'Click scan or OCR to add note'
-          : 'Click on page to add text note';
-      } else if (activeTool !== 'pan') {
-        const names = { b: 'box', u: 'underline', a: 'arrow' };
-        annotHintEl.textContent = `Drag to draw ${names[activeTool]}`;
-      } else if (selectedAnnotIdx >= 0) {
+      if (selectedAnnotIdx >= 0) {
         annotHintEl.textContent =
           annotations[selectedAnnotIdx] && annotations[selectedAnnotIdx].type === 't'
             ? 'Drag to move · double-click to edit · Delete to remove'
             : 'Drag to move · drag handles to resize · Delete to remove';
+      } else if (activeTool === 't') {
+        annotHintEl.textContent = ocrPaneOpen
+          ? 'Click scan, divider, or OCR to add note'
+          : 'Click on page to add text note';
+      } else if (activeTool !== 'pan') {
+        const names = { b: 'box', u: 'underline', a: 'arrow' };
+        annotHintEl.textContent = `Drag to draw ${names[activeTool]} · click mark to edit`;
       } else if (pageCount > 0) {
         annotHintEl.textContent =
           annotations.length > pageCount
@@ -14515,14 +14627,27 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const openTextEditor = (optsEd) => {
       if (!textEditorEl || !textInputEl) return;
       textEditContext = optsEd;
-      const hostSurface = optsEd.target === 'ocr' && ocrSurfaceEl ? ocrSurfaceEl : surfaceEl;
-      if (hostSurface && textEditorEl.parentNode !== hostSurface) {
-        hostSurface.appendChild(textEditorEl);
+      const ocrReady = isOcrAnnotReady();
+      if (ocrReady && stageRowEl) {
+        if (textEditorEl.parentNode !== stageRowEl) stageRowEl.appendChild(textEditorEl);
+        const rowRect = stageRowEl.getBoundingClientRect();
+        const pt = targetNormToClient(optsEd.x1, optsEd.y1, optsEd.target || 'scan');
+        const px = Math.max(8, Math.min(rowRect.width - 8, pt.x - rowRect.left));
+        const py = Math.max(8, Math.min(rowRect.height - 8, pt.y - rowRect.top));
+        textEditorEl.style.left = `${Math.round(px)}px`;
+        textEditorEl.style.top = `${Math.round(py)}px`;
+        textEditorEl.classList.toggle('align-right', px > rowRect.width - 240);
+        textEditorEl.classList.toggle('align-top', py > rowRect.height - 130);
+      } else {
+        const hostSurface = optsEd.target === 'ocr' && ocrSurfaceEl ? ocrSurfaceEl : surfaceEl;
+        if (hostSurface && textEditorEl.parentNode !== hostSurface) {
+          hostSurface.appendChild(textEditorEl);
+        }
+        textEditorEl.style.left = `${(optsEd.x1 / 10).toFixed(2)}%`;
+        textEditorEl.style.top = `${(optsEd.y1 / 10).toFixed(2)}%`;
+        textEditorEl.classList.toggle('align-right', optsEd.x1 > 620);
+        textEditorEl.classList.toggle('align-top', optsEd.y1 > 760);
       }
-      textEditorEl.style.left = `${(optsEd.x1 / 10).toFixed(2)}%`;
-      textEditorEl.style.top = `${(optsEd.y1 / 10).toFixed(2)}%`;
-      textEditorEl.classList.toggle('align-right', optsEd.x1 > 620);
-      textEditorEl.classList.toggle('align-top', optsEd.y1 > 760);
       const pal = ANNOT_PALETTE[optsEd.color] || ANNOT_PALETTE.r;
       textEditorEl.style.borderColor = pal.stroke;
       textInputEl.value = optsEd.initialText || '';
@@ -14563,7 +14688,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         };
         if (ctx.target === 'ocr') nextMark.target = 'ocr';
         annotations.push(nextMark);
-        selectedAnnotIdx = annotations.length - 1;
+        selectedAnnotIdx = -1;
       }
       renderAnnotations();
       syncBrowserPermalinkIfAnnotated();
@@ -14604,6 +14729,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (bridgeAnnotSvg) {
         bridgeAnnotSvg.classList.toggle('is-drawing', isDraw);
         bridgeAnnotSvg.classList.toggle('is-text-mode', isText);
+      }
+      if (stageRowEl) {
+        stageRowEl.classList.toggle('is-annot-active', tool !== 'pan');
+        stageRowEl.classList.toggle('is-annot-draw', isDraw);
+        stageRowEl.classList.toggle('is-annot-text', isText);
       }
       stageEl.classList.toggle('is-zoomed', tool === 'pan' && zoomPct > 100);
       renderAnnotations();
@@ -14674,385 +14804,379 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     annotDelBtn.addEventListener('click', deleteSelectedAnnotation);
     annotClearBtn.addEventListener('click', clearPageAnnotations);
 
-    const bindAnnotSvg = (svgEl, targetName) => {
-      if (!svgEl) return;
-      const isOcrTarget = targetName === 'ocr';
-      const getSurfAspect = () => (isOcrTarget ? computeOcrAspectH() : aspectH);
-      const pointerToNorm = (e) => {
-        const rect = svgEl.getBoundingClientRect();
-        const nx = Math.max(
-          0,
-          Math.min(1000, Math.round(((e.clientX - rect.left) / Math.max(1, rect.width)) * 1000))
-        );
-        const ny = Math.max(
-          0,
-          Math.min(1000, Math.round(((e.clientY - rect.top) / Math.max(1, rect.height)) * 1000))
-        );
-        return { nx, ny };
-      };
+    // Unified mark selection, drag-to-move, handle-resize, and text double-click editing
+    // Works across ALL 3 SVG layers (Scan, OCR, Bridge) and in ALL tool modes (no need to switch to Pan).
+    let lastTextTap = null;
 
-      svgEl.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0 && e.pointerType === 'mouse') return;
-        if (isOcrTarget && (!ocrPaneOpen || !ocrPageData || ocrPageCanvas !== currentPageNum())) return;
-        if (activeTool === 'pan') {
-          const handleEl = e.target.closest('.annot-handle');
-          if (handleEl && handleEl.dataset.annotIdx !== undefined) {
-            e.preventDefault();
-            e.stopPropagation();
-            const idx = Number(handleEl.dataset.annotIdx);
-            const mark = annotations[idx];
-            if (!mark) return;
-            selectedAnnotIdx = idx;
-            const { nx, ny } = pointerToNorm(e);
-            if (mark.type === 'b') {
-              const xMin = Math.min(mark.x1, mark.x2);
-              const xMax = Math.max(mark.x1, mark.x2);
-              const yMin = Math.min(mark.y1, mark.y2);
-              const yMax = Math.max(mark.y1, mark.y2);
-              mark.x1 = xMin;
-              mark.y1 = yMin;
-              mark.x2 = xMax;
-              mark.y2 = yMax;
-            }
-            markDragState = {
-              mode: 'handle',
-              target: targetName,
-              handle: handleEl.dataset.handle,
-              idx,
-              pointerId: e.pointerId,
-              startNx: nx,
-              startNy: ny,
-              origX1: mark.x1,
-              origY1: mark.y1,
-              origX2: mark.x2,
-              origY2: mark.y2,
-              moved: false,
-            };
-            svgEl.setPointerCapture(e.pointerId);
-            renderAnnotations();
-            return;
-          }
-          const markG = e.target.closest('.annot-mark');
-          if (markG && markG.dataset.annotIdx !== undefined) {
-            e.preventDefault();
-            e.stopPropagation();
-            const idx = Number(markG.dataset.annotIdx);
-            const mark = annotations[idx];
-            if (!mark) return;
-            selectedAnnotIdx = idx;
-            activeColor = mark.color || activeColor;
-            container.querySelectorAll('[data-annot-color]').forEach((b) => {
-              b.classList.toggle('is-active', b.dataset.annotColor === activeColor);
-            });
-            const { nx, ny } = pointerToNorm(e);
-            markDragState = {
-              mode: 'move',
-              target: targetName,
-              idx,
-              pointerId: e.pointerId,
-              startNx: nx,
-              startNy: ny,
-              origX1: mark.x1,
-              origY1: mark.y1,
-              origX2: mark.x2,
-              origY2: mark.y2,
-              moved: false,
-            };
-            svgEl.setPointerCapture(e.pointerId);
-            renderAnnotations();
-          }
-          return;
-        }
-        if (activeTool === 't') {
-          e.preventDefault();
-          e.stopPropagation();
-          const { nx, ny } = pointerToNorm(e);
-          openTextEditor({
-            mode: 'new',
-            editIdx: -1,
-            target: targetName,
-            x1: Math.min(940, Math.max(20, nx)),
-            y1: Math.min(960, Math.max(30, ny)),
-            color: activeColor,
-            initialText: '',
-          });
-          return;
-        }
+    const openTextEditForIdx = (idx) => {
+      const mark = annotations[idx];
+      if (!mark || mark.type !== 't') return false;
+      selectedAnnotIdx = idx;
+      activeColor = mark.color || activeColor;
+      container.querySelectorAll('[data-annot-color]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.annotColor === activeColor);
+      });
+      openTextEditor({
+        mode: 'edit',
+        editIdx: idx,
+        target: mark.target === 'ocr' ? 'ocr' : 'scan',
+        x1: mark.x1,
+        y1: mark.y1,
+        color: mark.color || activeColor,
+        initialText: mark.text || '',
+      });
+      return true;
+    };
+
+    const tryStartMarkInteraction = (captureEl, captureKey, e) => {
+      const handleEl = e.target.closest('.annot-handle');
+      if (handleEl && handleEl.dataset.annotIdx !== undefined) {
         e.preventDefault();
         e.stopPropagation();
-        const { nx, ny } = pointerToNorm(e);
-        draftAnnot = {
-          page: currentPageNum(),
-          type: activeTool,
-          x1: nx,
-          y1: ny,
-          x2: nx,
-          y2: ny,
-          color: activeColor,
+        lastTextTap = null;
+        const idx = Number(handleEl.dataset.annotIdx);
+        const mark = annotations[idx];
+        if (!mark) return true;
+        const selChanged = selectedAnnotIdx !== idx;
+        selectedAnnotIdx = idx;
+        const origT1 = getMarkTarget1(mark);
+        const origT2 = getMarkTarget2(mark);
+        const origP1 = targetNormToClient(mark.x1, mark.y1, origT1);
+        const origP2 = targetNormToClient(mark.x2, mark.y2, origT2);
+        markDragState = {
+          mode: 'handle',
+          captureKey,
+          handle: handleEl.dataset.handle,
+          idx,
+          pointerId: e.pointerId,
+          startClientX: e.clientX,
+          startClientY: e.clientY,
+          origT1,
+          origT2,
+          origP1,
+          origP2,
+          origLeft: Math.min(origP1.x, origP2.x),
+          origRight: Math.max(origP1.x, origP2.x),
+          origTop: Math.min(origP1.y, origP2.y),
+          origBottom: Math.max(origP1.y, origP2.y),
+          moved: false,
         };
-        if (isOcrTarget) draftAnnot.target = 'ocr';
-        svgEl.setPointerCapture(e.pointerId);
-        renderAnnotations();
-      });
-
-      svgEl.addEventListener('dblclick', (e) => {
-        if (activeTool !== 'pan') return;
-        const markG = e.target.closest('.annot-text-mark');
-        if (!markG || markG.dataset.annotIdx === undefined) return;
+        if (captureEl.setPointerCapture) captureEl.setPointerCapture(e.pointerId);
+        if (selChanged) renderAnnotations();
+        return true;
+      }
+      const markG = e.target.closest('.annot-mark');
+      if (markG && markG.dataset.annotIdx !== undefined) {
         e.preventDefault();
         e.stopPropagation();
         const idx = Number(markG.dataset.annotIdx);
         const mark = annotations[idx];
-        if (!mark || mark.type !== 't') return;
+        if (!mark) return true;
+        const now = Date.now();
+        if (mark.type === 't' && lastTextTap && lastTextTap.idx === idx && now - lastTextTap.time < 420) {
+          lastTextTap = null;
+          markDragState = null;
+          openTextEditForIdx(idx);
+          return true;
+        }
+        lastTextTap = mark.type === 't' ? { idx, time: now } : null;
+        const selChanged = selectedAnnotIdx !== idx;
         selectedAnnotIdx = idx;
         activeColor = mark.color || activeColor;
         container.querySelectorAll('[data-annot-color]').forEach((b) => {
           b.classList.toggle('is-active', b.dataset.annotColor === activeColor);
         });
+        const origT1 = getMarkTarget1(mark);
+        const origT2 = getMarkTarget2(mark);
+        const origP1 = targetNormToClient(mark.x1, mark.y1, origT1);
+        const origP2 = mark.type === 't' ? origP1 : targetNormToClient(mark.x2, mark.y2, origT2);
+        markDragState = {
+          mode: 'move',
+          captureKey,
+          idx,
+          pointerId: e.pointerId,
+          startClientX: e.clientX,
+          startClientY: e.clientY,
+          origT1,
+          origT2,
+          origP1,
+          origP2,
+          moved: false,
+        };
+        if (captureEl.setPointerCapture) captureEl.setPointerCapture(e.pointerId);
+        if (selChanged) renderAnnotations();
+        return true;
+      }
+      return false;
+    };
+
+    const handleMarkInteractionMove = (captureKey, e) => {
+      if (!markDragState || markDragState.captureKey !== captureKey) return false;
+      e.preventDefault();
+      const dxPx = e.clientX - markDragState.startClientX;
+      const dyPx = e.clientY - markDragState.startClientY;
+      if (Math.hypot(dxPx, dyPx) >= 2) {
+        markDragState.moved = true;
+        lastTextTap = null;
+      }
+      const mark = annotations[markDragState.idx];
+      if (!mark || !markDragState.moved) return true;
+
+      const ocrReady = isOcrAnnotReady();
+      const boundsEl = ocrReady ? stageRowEl : surfaceElForTarget(markDragState.origT1);
+      const bounds = boundsEl ? boundsEl.getBoundingClientRect() : null;
+
+      if (markDragState.mode === 'move') {
+        if (mark.type === 't') {
+          let tx = markDragState.origP1.x + dxPx;
+          let ty = markDragState.origP1.y + dyPx;
+          if (bounds) {
+            tx = Math.max(bounds.left + 8, Math.min(bounds.right - 16, tx));
+            ty = Math.max(bounds.top + 16, Math.min(bounds.bottom - 12, ty));
+          }
+          const pt = resolvePanePoint(tx, ty, markDragState.origT1);
+          mark.x1 = pt.nx;
+          mark.y1 = pt.ny;
+          delete mark.target2;
+          if (pt.target === 'ocr') mark.target = 'ocr';
+          else delete mark.target;
+        } else {
+          const minX = Math.min(markDragState.origP1.x, markDragState.origP2.x);
+          const maxX = Math.max(markDragState.origP1.x, markDragState.origP2.x);
+          const minY = Math.min(markDragState.origP1.y, markDragState.origP2.y);
+          const maxY = Math.max(markDragState.origP1.y, markDragState.origP2.y);
+          let cdx = dxPx;
+          let cdy = dyPx;
+          if (bounds) {
+            cdx = Math.max(bounds.left - minX, Math.min(bounds.right - maxX, dxPx));
+            cdy = Math.max(bounds.top - minY, Math.min(bounds.bottom - maxY, dyPx));
+          }
+          const pt1 = resolvePanePoint(
+            markDragState.origP1.x + cdx,
+            markDragState.origP1.y + cdy,
+            markDragState.origT1
+          );
+          const pt2 = resolvePanePoint(
+            markDragState.origP2.x + cdx,
+            markDragState.origP2.y + cdy,
+            markDragState.origT2
+          );
+          mark.x1 = pt1.nx;
+          mark.y1 = pt1.ny;
+          mark.x2 = pt2.nx;
+          mark.y2 = pt2.ny;
+          normalizeSpanTargets(mark, pt1.target, pt2.target);
+        }
+        renderAnnotations();
+        return true;
+      }
+
+      if (markDragState.mode === 'handle') {
+        const h = markDragState.handle;
+        if (mark.type === 'b') {
+          let left = markDragState.origLeft;
+          let right = markDragState.origRight;
+          let top = markDragState.origTop;
+          let bottom = markDragState.origBottom;
+          if (h === 'nw' || h === 'sw') left = Math.min(right - 12, e.clientX);
+          if (h === 'ne' || h === 'se') right = Math.max(left + 12, e.clientX);
+          if (h === 'nw' || h === 'ne') top = Math.min(bottom - 12, e.clientY);
+          if (h === 'sw' || h === 'se') bottom = Math.max(top + 12, e.clientY);
+          const pt1 = resolvePanePoint(left, top, markDragState.origT1);
+          const pt2 = resolvePanePoint(right, bottom, markDragState.origT2);
+          mark.x1 = pt1.nx;
+          mark.y1 = pt1.ny;
+          mark.x2 = pt2.nx;
+          mark.y2 = pt2.ny;
+          normalizeSpanTargets(mark, pt1.target, pt2.target);
+        } else if (h === 'p1') {
+          const otherT = getMarkTarget2(mark);
+          const otherPt = targetNormToClient(mark.x2, mark.y2, otherT);
+          const snapFlat = mark.type === 'u' && !e.shiftKey && Math.abs(e.clientY - otherPt.y) < 14;
+          const pt = resolvePanePoint(e.clientX, snapFlat ? otherPt.y : e.clientY, getMarkTarget1(mark));
+          mark.x1 = pt.nx;
+          mark.y1 = snapFlat && pt.target === otherT ? mark.y2 : pt.ny;
+          normalizeSpanTargets(mark, pt.target, otherT);
+        } else if (h === 'p2') {
+          const otherT = getMarkTarget1(mark);
+          const otherPt = targetNormToClient(mark.x1, mark.y1, otherT);
+          const snapFlat = mark.type === 'u' && !e.shiftKey && Math.abs(e.clientY - otherPt.y) < 14;
+          const pt = resolvePanePoint(e.clientX, snapFlat ? otherPt.y : e.clientY, getMarkTarget2(mark));
+          mark.x2 = pt.nx;
+          mark.y2 = snapFlat && pt.target === otherT ? mark.y1 : pt.ny;
+          normalizeSpanTargets(mark, otherT, pt.target);
+        }
+        renderAnnotations();
+        return true;
+      }
+      return true;
+    };
+
+    const handleMarkInteractionEnd = (captureKey) => {
+      if (!markDragState || markDragState.captureKey !== captureKey) return false;
+      const moved = markDragState.moved;
+      markDragState = null;
+      if (moved) syncBrowserPermalinkIfAnnotated();
+      return true;
+    };
+
+    const tryOpenTextMarkEdit = (e) => {
+      const markG = e.target.closest('.annot-text-mark');
+      if (!markG || markG.dataset.annotIdx === undefined) return false;
+      const idx = Number(markG.dataset.annotIdx);
+      if (!annotations[idx] || annotations[idx].type !== 't') return false;
+      e.preventDefault();
+      e.stopPropagation();
+      lastTextTap = null;
+      return openTextEditForIdx(idx);
+    };
+
+    const startNewMarkAtPoint = (captureEl, captureKey, e, fallbackTarget) => {
+      e.preventDefault();
+      e.stopPropagation();
+      selectedAnnotIdx = -1;
+      const pt = resolvePanePoint(e.clientX, e.clientY, fallbackTarget);
+      const ocrReady = isOcrAnnotReady();
+      if (activeTool === 't') {
+        const x1 = ocrReady
+          ? pt.target === 'scan'
+            ? Math.min(1000, Math.max(10, pt.nx))
+            : Math.min(960, Math.max(0, pt.nx))
+          : Math.min(940, Math.max(20, pt.nx));
+        const y1 = Math.min(970, Math.max(25, pt.ny));
         openTextEditor({
-          mode: 'edit',
-          editIdx: idx,
-          target: mark.target === 'ocr' ? 'ocr' : 'scan',
-          x1: mark.x1,
-          y1: mark.y1,
-          color: mark.color || activeColor,
-          initialText: mark.text || '',
+          mode: 'new',
+          editIdx: -1,
+          target: pt.target,
+          x1,
+          y1,
+          color: activeColor,
+          initialText: '',
         });
-      });
-
-      svgEl.addEventListener('pointermove', (e) => {
-        const surfAspect = getSurfAspect();
-        if (markDragState && markDragState.target === targetName) {
-          e.preventDefault();
-          const { nx, ny } = pointerToNorm(e);
-          const dx = nx - markDragState.startNx;
-          const dy = ny - markDragState.startNy;
-          if (Math.hypot(dx, dy) >= 2) markDragState.moved = true;
-          const mark = annotations[markDragState.idx];
-          if (!mark || !markDragState.moved) return;
-
-          if (markDragState.mode === 'move') {
-            if (mark.type === 't') {
-              mark.x1 = Math.max(10, Math.min(950, markDragState.origX1 + dx));
-              mark.y1 = Math.max(25, Math.min(975, markDragState.origY1 + dy));
-            } else {
-              const minX = Math.min(markDragState.origX1, markDragState.origX2);
-              const maxX = Math.max(markDragState.origX1, markDragState.origX2);
-              const minY = Math.min(markDragState.origY1, markDragState.origY2);
-              const maxY = Math.max(markDragState.origY1, markDragState.origY2);
-              const cdx = Math.max(-minX, Math.min(1000 - maxX, dx));
-              const cdy = Math.max(-minY, Math.min(1000 - maxY, dy));
-              mark.x1 = markDragState.origX1 + cdx;
-              mark.y1 = markDragState.origY1 + cdy;
-              mark.x2 = markDragState.origX2 + cdx;
-              mark.y2 = markDragState.origY2 + cdy;
-            }
-            renderAnnotations();
-            return;
-          }
-
-          if (markDragState.mode === 'handle') {
-            const h = markDragState.handle;
-            if (mark.type === 'b') {
-              let x1 = markDragState.origX1;
-              let y1 = markDragState.origY1;
-              let x2 = markDragState.origX2;
-              let y2 = markDragState.origY2;
-              if (h === 'nw' || h === 'sw') x1 = Math.min(x2 - 8, nx);
-              if (h === 'ne' || h === 'se') x2 = Math.max(x1 + 8, nx);
-              if (h === 'nw' || h === 'ne') y1 = Math.min(y2 - 8, ny);
-              if (h === 'sw' || h === 'se') y2 = Math.max(y1 + 8, ny);
-              mark.x1 = x1;
-              mark.y1 = y1;
-              mark.x2 = x2;
-              mark.y2 = y2;
-            } else if (h === 'p1') {
-              if (mark.type === 'a') {
-                const pt = resolveArrowPoint(e.clientX, e.clientY, getMarkTarget1(mark));
-                mark.x1 = pt.nx;
-                mark.y1 = pt.ny;
-                normalizeArrowTargets(mark, pt.target, getMarkTarget2(mark));
-              } else {
-                mark.x1 = nx;
-                mark.y1 =
-                  mark.type === 'u' &&
-                  !e.shiftKey &&
-                  Math.abs(((ny - mark.y2) * surfAspect) / 1000) < 18
-                    ? mark.y2
-                    : ny;
-              }
-            } else if (h === 'p2') {
-              if (mark.type === 'a') {
-                const pt = resolveArrowPoint(e.clientX, e.clientY, getMarkTarget2(mark));
-                mark.x2 = pt.nx;
-                mark.y2 = pt.ny;
-                normalizeArrowTargets(mark, getMarkTarget1(mark), pt.target);
-              } else {
-                mark.x2 = nx;
-                mark.y2 =
-                  mark.type === 'u' &&
-                  !e.shiftKey &&
-                  Math.abs(((ny - mark.y1) * surfAspect) / 1000) < 18
-                    ? mark.y1
-                    : ny;
-              }
-            }
-            renderAnnotations();
-          }
-          return;
-        }
-        if (!draftAnnot || (isOcrTarget ? draftAnnot.target !== 'ocr' : draftAnnot.target === 'ocr')) return;
-        e.preventDefault();
-        if (draftAnnot.type === 'a') {
-          const pt = resolveArrowPoint(e.clientX, e.clientY, targetName);
-          draftAnnot.x2 = pt.nx;
-          draftAnnot.y2 = pt.ny;
-          normalizeArrowTargets(draftAnnot, targetName, pt.target);
-          renderAnnotations();
-          return;
-        }
-        const { nx, ny } = pointerToNorm(e);
-        let endY = ny;
-        // Gently snap underlines horizontal when dragged nearly flat (hold Shift to allow angle)
-        if (
-          draftAnnot.type === 'u' &&
-          !e.shiftKey &&
-          Math.abs(((ny - draftAnnot.y1) * surfAspect) / 1000) < 18
-        ) {
-          endY = draftAnnot.y1;
-        }
-        draftAnnot.x2 = nx;
-        draftAnnot.y2 = endY;
-        renderAnnotations();
-      });
-
-      const finishDraft = () => {
-        if (markDragState && markDragState.target === targetName) {
-          const moved = markDragState.moved;
-          markDragState = null;
-          if (moved) syncBrowserPermalinkIfAnnotated();
-          return;
-        }
-        if (!draftAnnot || (isOcrTarget ? draftAnnot.target !== 'ocr' : draftAnnot.target === 'ocr')) return;
-        const done = draftAnnot;
-        draftAnnot = null;
-        if (isCrossPaneMark(done) || Math.hypot(done.x2 - done.x1, done.y2 - done.y1) >= 8) {
-          annotations.push(done);
-          syncBrowserPermalinkIfAnnotated();
-        }
-        renderAnnotations();
+        return;
+      }
+      draftAnnot = {
+        page: currentPageNum(),
+        type: activeTool,
+        x1: pt.nx,
+        y1: pt.ny,
+        x2: pt.nx,
+        y2: pt.ny,
+        color: activeColor,
+        _captureKey: captureKey,
+        _startTarget: pt.target,
+        _startClientY: e.clientY,
       };
-      svgEl.addEventListener('pointerup', finishDraft);
-      svgEl.addEventListener('pointercancel', finishDraft);
+      if (pt.target === 'ocr') draftAnnot.target = 'ocr';
+      if (captureEl.setPointerCapture) captureEl.setPointerCapture(e.pointerId);
+      renderAnnotations();
+    };
+
+    const handleDraftMove = (captureKey, e) => {
+      if (!draftAnnot || draftAnnot._captureKey !== captureKey) return false;
+      e.preventDefault();
+      const snapFlat =
+        draftAnnot.type === 'u' && !e.shiftKey && Math.abs(e.clientY - draftAnnot._startClientY) < 14;
+      const pt = resolvePanePoint(
+        e.clientX,
+        snapFlat ? draftAnnot._startClientY : e.clientY,
+        draftAnnot._startTarget
+      );
+      draftAnnot.x2 = pt.nx;
+      draftAnnot.y2 = snapFlat && pt.target === draftAnnot._startTarget ? draftAnnot.y1 : pt.ny;
+      normalizeSpanTargets(draftAnnot, draftAnnot._startTarget, pt.target);
+      renderAnnotations();
+      return true;
+    };
+
+    const handleDraftEnd = (captureKey) => {
+      if (!draftAnnot || draftAnnot._captureKey !== captureKey) return false;
+      const raw = draftAnnot;
+      draftAnnot = null;
+      const done = {
+        page: raw.page,
+        type: raw.type,
+        x1: raw.x1,
+        y1: raw.y1,
+        x2: raw.x2,
+        y2: raw.y2,
+        color: raw.color,
+      };
+      if (raw.target) done.target = raw.target;
+      if (raw.target2) done.target2 = raw.target2;
+      if (isCrossPaneMark(done) || Math.hypot(done.x2 - done.x1, done.y2 - done.y1) >= 8) {
+        annotations.push(done);
+        renderAnnotations();
+        syncBrowserPermalinkIfAnnotated();
+      } else {
+        renderAnnotations();
+      }
+      return true;
+    };
+
+    const bindAnnotSvg = (svgEl, targetName) => {
+      if (!svgEl) return;
+      const isOcrTarget = targetName === 'ocr';
+      svgEl.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (isOcrTarget && !isOcrAnnotReady()) return;
+        if (tryStartMarkInteraction(svgEl, targetName, e)) return;
+        if (activeTool === 'pan') return;
+        startNewMarkAtPoint(svgEl, targetName, e, targetName);
+      });
+      svgEl.addEventListener('dblclick', (e) => {
+        tryOpenTextMarkEdit(e);
+      });
+      svgEl.addEventListener('pointermove', (e) => {
+        if (handleMarkInteractionMove(targetName, e)) return;
+        handleDraftMove(targetName, e);
+      });
+      const finish = () => {
+        if (handleMarkInteractionEnd(targetName)) return;
+        handleDraftEnd(targetName);
+      };
+      svgEl.addEventListener('pointerup', finish);
+      svgEl.addEventListener('pointercancel', finish);
     };
 
     bindAnnotSvg(annotSvg, 'scan');
     bindAnnotSvg(ocrAnnotSvg, 'ocr');
 
-    // Cross-pane arrow interaction in Pan mode (select, endpoint drag across either pane, or move)
+    // Cross-pane & Text annotation interaction in ALL tool modes
     if (bridgeAnnotSvg) {
       bridgeAnnotSvg.addEventListener('pointerdown', (e) => {
-        if (activeTool !== 'pan') return;
         if (e.button !== 0 && e.pointerType === 'mouse') return;
-        const handleEl = e.target.closest('.annot-handle');
-        if (handleEl && handleEl.dataset.annotIdx !== undefined) {
-          e.preventDefault();
-          e.stopPropagation();
-          const idx = Number(handleEl.dataset.annotIdx);
-          const mark = annotations[idx];
-          if (!mark) return;
-          selectedAnnotIdx = idx;
-          markDragState = {
-            mode: 'handle',
-            target: 'bridge',
-            handle: handleEl.dataset.handle,
-            idx,
-            pointerId: e.pointerId,
-            startClientX: e.clientX,
-            startClientY: e.clientY,
-            origX1: mark.x1,
-            origY1: mark.y1,
-            origX2: mark.x2,
-            origY2: mark.y2,
-            moved: false,
-          };
-          bridgeAnnotSvg.setPointerCapture(e.pointerId);
-          renderAnnotations();
-          return;
-        }
-        const markG = e.target.closest('.annot-mark');
-        if (markG && markG.dataset.annotIdx !== undefined) {
-          e.preventDefault();
-          e.stopPropagation();
-          const idx = Number(markG.dataset.annotIdx);
-          const mark = annotations[idx];
-          if (!mark) return;
-          selectedAnnotIdx = idx;
-          activeColor = mark.color || activeColor;
-          container.querySelectorAll('[data-annot-color]').forEach((b) => {
-            b.classList.toggle('is-active', b.dataset.annotColor === activeColor);
-          });
-          markDragState = {
-            mode: 'move',
-            target: 'bridge',
-            idx,
-            pointerId: e.pointerId,
-            startClientX: e.clientX,
-            startClientY: e.clientY,
-            origX1: mark.x1,
-            origY1: mark.y1,
-            origX2: mark.x2,
-            origY2: mark.y2,
-            origT1: getMarkTarget1(mark),
-            origT2: getMarkTarget2(mark),
-            moved: false,
-          };
-          bridgeAnnotSvg.setPointerCapture(e.pointerId);
-          renderAnnotations();
-        }
+        tryStartMarkInteraction(bridgeAnnotSvg, 'bridge', e);
       });
-
+      bridgeAnnotSvg.addEventListener('dblclick', (e) => {
+        tryOpenTextMarkEdit(e);
+      });
       bridgeAnnotSvg.addEventListener('pointermove', (e) => {
-        if (!markDragState || markDragState.target !== 'bridge') return;
-        e.preventDefault();
-        const mark = annotations[markDragState.idx];
-        if (!mark) return;
-        const dxPx = e.clientX - markDragState.startClientX;
-        const dyPx = e.clientY - markDragState.startClientY;
-        if (Math.hypot(dxPx, dyPx) >= 2) markDragState.moved = true;
-        if (!markDragState.moved) return;
-        if (markDragState.mode === 'handle') {
-          if (markDragState.handle === 'p1') {
-            const pt = resolveArrowPoint(e.clientX, e.clientY, getMarkTarget1(mark));
-            mark.x1 = pt.nx;
-            mark.y1 = pt.ny;
-            normalizeArrowTargets(mark, pt.target, getMarkTarget2(mark));
-          } else if (markDragState.handle === 'p2') {
-            const pt = resolveArrowPoint(e.clientX, e.clientY, getMarkTarget2(mark));
-            mark.x2 = pt.nx;
-            mark.y2 = pt.ny;
-            normalizeArrowTargets(mark, getMarkTarget1(mark), pt.target);
-          }
-          renderAnnotations();
-        } else if (markDragState.mode === 'move') {
-          const s1 = surfaceElForTarget(markDragState.origT1).getBoundingClientRect();
-          const s2 = surfaceElForTarget(markDragState.origT2).getBoundingClientRect();
-          mark.x1 = Math.max(0, Math.min(1000, Math.round(markDragState.origX1 + (dxPx / Math.max(1, s1.width)) * 1000)));
-          mark.y1 = Math.max(0, Math.min(1000, Math.round(markDragState.origY1 + (dyPx / Math.max(1, s1.height)) * 1000)));
-          mark.x2 = Math.max(0, Math.min(1000, Math.round(markDragState.origX2 + (dxPx / Math.max(1, s2.width)) * 1000)));
-          mark.y2 = Math.max(0, Math.min(1000, Math.round(markDragState.origY2 + (dyPx / Math.max(1, s2.height)) * 1000)));
-          renderAnnotations();
-        }
+        handleMarkInteractionMove('bridge', e);
       });
-
-      const finishBridgeDrag = () => {
-        if (!markDragState || markDragState.target !== 'bridge') return;
-        const moved = markDragState.moved;
-        markDragState = null;
-        if (moved) syncBrowserPermalinkIfAnnotated();
+      const finishBridge = () => {
+        handleMarkInteractionEnd('bridge');
       };
-      bridgeAnnotSvg.addEventListener('pointerup', finishBridgeDrag);
-      bridgeAnnotSvg.addEventListener('pointercancel', finishBridgeDrag);
+      bridgeAnnotSvg.addEventListener('pointerup', finishBridge);
+      bridgeAnnotSvg.addEventListener('pointercancel', finishBridge);
+    }
+
+    // Fallback on .doc-stage-row so clicking directly on the divider seam (or empty margin) in draw/text mode works too
+    if (stageRowEl) {
+      stageRowEl.addEventListener('pointerdown', (e) => {
+        if (activeTool === 'pan') return;
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (e.target.closest && e.target.closest('#doc-text-editor, .annot-mark, .annot-handle')) return;
+        startNewMarkAtPoint(stageRowEl, 'row', e, 'scan');
+      });
+      stageRowEl.addEventListener('pointermove', (e) => {
+        handleDraftMove('row', e);
+      });
+      const finishRow = () => {
+        handleDraftEnd('row');
+      };
+      stageRowEl.addEventListener('pointerup', finishRow);
+      stageRowEl.addEventListener('pointercancel', finishRow);
     }
 
     stageEl.addEventListener('scroll', scheduleBridgeRender, { passive: true });
