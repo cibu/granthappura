@@ -13786,6 +13786,19 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         : null;
     let viewportRestoreInFlight = false;
     let maybeApplyPendingDeepOcrState = () => {};
+    let ignoreNextScroll = { scan: null, ocr: null };
+    let suppressScrollSyncUntil = 0;
+    let programmaticScroll = null; // { target: 'scan'|'ocr', destTop: number, expiresAt: number }
+    const markIgnoredScroll = (pane, destTop) => {
+      ignoreNextScroll[pane] = { top: Math.round(destTop), expiresAt: Date.now() + 90 };
+    };
+    const markProgrammaticScroll = (target, destTop, maxMs = 1200) => {
+      programmaticScroll = { target, destTop: Math.round(destTop), expiresAt: Date.now() + maxMs };
+    };
+    const suppressScrollSyncFor = (ms = 260) => {
+      suppressScrollSyncUntil = Math.max(suppressScrollSyncUntil, Date.now() + ms);
+    };
+    let syncPaneScroll = () => {};
     let activeTool = 'pan'; // 'pan' | 'b' | 'u' | 'a' | 't'
     let activeColor = 'r';
     let selectedAnnotIdx = -1;
@@ -14094,6 +14107,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           0,
           Math.round(surfLeftInScroll + targetPageX - stageEl.clientWidth / 2)
         );
+        suppressScrollSyncFor(260);
         stageEl.scrollTop = Math.max(
           0,
           Math.round(surfTopInScroll + targetPageY - stageEl.clientHeight / 2)
@@ -15179,7 +15193,14 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       stageRowEl.addEventListener('pointercancel', finishRow);
     }
 
-    stageEl.addEventListener('scroll', scheduleBridgeRender, { passive: true });
+    stageEl.addEventListener(
+      'scroll',
+      () => {
+        syncPaneScroll('scan');
+        scheduleBridgeRender();
+      },
+      { passive: true }
+    );
 
     // ---- Expand, Fullscreen & Permalink header controls ----
 
@@ -15698,6 +15719,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           requestAnimationFrame(() => {
             if (destroyed || ocrPageCanvas !== idx + 1) return;
             syncOcrFontSize();
+            suppressScrollSyncFor(260);
             setOcrAlignPads(restore.padTop, restore.padBottom);
             ocrScrollEl.scrollTop = restore.scrollTop;
             renderAnnotations();
@@ -15707,6 +15729,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           consumePendingViewportRestore(maybeApplyPendingDeepOcrState);
         } else {
           if (resetScrollOnFinish) {
+            suppressScrollSyncFor(200);
             stageEl.scrollTop = 0;
             stageEl.scrollLeft = 0;
           }
@@ -16292,6 +16315,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         target.left = Math.max(0, stageEl.scrollLeft + lineLeft - 16);
       }
       if (target.top === undefined && target.left === undefined) return;
+      if (target.top !== undefined) markProgrammaticScroll('scan', target.top);
       target.behavior = ocrScrollBehavior;
       stageEl.scrollTo(target);
       scheduleBridgeRender();
@@ -16305,6 +16329,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const cRect = ocrScrollEl.getBoundingClientRect();
       const eRect = el.getBoundingClientRect();
       const runOcrScroll = (topVal, useSmooth) => {
+        markProgrammaticScroll('ocr', topVal, useSmooth && ocrScrollBehavior === 'smooth' ? 1200 : 180);
         if (instant) {
           suppressPopoverHideOnScroll = true;
           ocrScrollEl.scrollTop = topVal;
@@ -16641,7 +16666,174 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       clearTimeout(charPopTimer);
       charPopTimer = setTimeout(inspectOcrSelection, 70);
     };
+    // Bidirectional synchronized scrolling between Scan and OCR panes.
+    // When a line is selected, scrolling either side keeps the selected scan and
+    // OCR lines horizontally locked together; otherwise both scroll proportionally.
+    syncPaneScroll = (source) => {
+      if (
+        destroyed ||
+        viewportRestoreInFlight ||
+        pendingViewport ||
+        pendingOcrRestore ||
+        Date.now() < suppressScrollSyncUntil ||
+        !ocrBoxesUsable() ||
+        !ocrIsSideBySide()
+      ) {
+        return;
+      }
+      const srcEl = source === 'scan' ? stageEl : ocrScrollEl;
+      if (programmaticScroll && programmaticScroll.target === source) {
+        if (Date.now() < programmaticScroll.expiresAt) {
+          if (Math.abs(srcEl.scrollTop - programmaticScroll.destTop) <= 2) {
+            programmaticScroll = null;
+          }
+          return;
+        }
+        programmaticScroll = null;
+      }
+      const ign = ignoreNextScroll[source];
+      if (ign) {
+        ignoreNextScroll[source] = null;
+        if (Date.now() < ign.expiresAt && Math.abs(srcEl.scrollTop - ign.top) <= 2) {
+          return;
+        }
+      }
+
+      const selLine = ocrSelectedLineId ? ocrLineById(ocrSelectedLineId) : null;
+      const selEl = selLine ? ocrLineEl(ocrSelectedLineId) : null;
+
+      if (source === 'scan') {
+        if (selLine && selLine.bbox && selEl) {
+          const pRect = surfaceEl.getBoundingClientRect();
+          const cRect = ocrScrollEl.getBoundingClientRect();
+          const eRect = selEl.getBoundingClientRect();
+          if (!pRect.width || !pRect.height || !cRect.height) return;
+          const scanClientY =
+            pRect.top +
+            ((selLine.bbox[1] + selLine.bbox[3] / 2) / ocrPageData.height) * pRect.height;
+          const ocrClientY = eRect.top + eRect.height / 2;
+          const naturalCenterY = ocrScrollEl.scrollTop + (ocrClientY - cRect.top) - ocrAlignPadTop;
+          const naturalScrollH = Math.max(
+            0,
+            ocrScrollEl.scrollHeight - ocrAlignPadTop - ocrAlignPadBottom
+          );
+          const naturalMaxScroll = Math.max(0, naturalScrollH - ocrScrollEl.clientHeight);
+          const desiredNaturalScroll = naturalCenterY - (scanClientY - cRect.top);
+          const lineVisible = scanClientY >= cRect.top - 24 && scanClientY <= cRect.bottom + 24;
+          const maxPad = Math.max(0, Math.round(cRect.height));
+
+          let nextPadTop = ocrAlignPadTop;
+          let nextPadBottom = ocrAlignPadBottom;
+          let nextScrollTop = Math.round(desiredNaturalScroll + ocrAlignPadTop);
+
+          if (desiredNaturalScroll < -ocrAlignPadTop) {
+            if (lineVisible) {
+              nextPadTop = Math.min(maxPad, Math.round(-desiredNaturalScroll));
+              nextScrollTop = 0;
+            } else {
+              nextScrollTop = 0;
+            }
+          } else if (desiredNaturalScroll > naturalMaxScroll + ocrAlignPadBottom) {
+            if (lineVisible) {
+              nextPadBottom = Math.min(
+                maxPad,
+                Math.round(desiredNaturalScroll - naturalMaxScroll)
+              );
+              nextScrollTop = Math.round(desiredNaturalScroll + nextPadTop);
+            } else {
+              nextScrollTop = Math.max(0, ocrScrollEl.scrollHeight - ocrScrollEl.clientHeight);
+            }
+          }
+
+          const padsChanged = nextPadTop !== ocrAlignPadTop || nextPadBottom !== ocrAlignPadBottom;
+          const curMax = Math.max(
+            0,
+            naturalScrollH + nextPadTop + nextPadBottom - ocrScrollEl.clientHeight
+          );
+          nextScrollTop = Math.max(0, Math.min(curMax, nextScrollTop));
+          if (padsChanged || Math.abs(ocrScrollEl.scrollTop - nextScrollTop) >= 2) {
+            if (padsChanged) setOcrAlignPads(nextPadTop, nextPadBottom);
+            ocrScrollEl.scrollTop = nextScrollTop;
+            markIgnoredScroll('ocr', ocrScrollEl.scrollTop);
+            scheduleBridgeRender();
+          }
+          return;
+        }
+
+        const srcMax = stageEl.scrollHeight - stageEl.clientHeight;
+        const dstMax = ocrScrollEl.scrollHeight - ocrScrollEl.clientHeight;
+        if (srcMax > 0 && dstMax > 0) {
+          const nextTop = Math.max(
+            0,
+            Math.min(dstMax, Math.round((stageEl.scrollTop / srcMax) * dstMax))
+          );
+          if (Math.abs(ocrScrollEl.scrollTop - nextTop) >= 2) {
+            ocrScrollEl.scrollTop = nextTop;
+            markIgnoredScroll('ocr', ocrScrollEl.scrollTop);
+            scheduleBridgeRender();
+          }
+        }
+        return;
+      }
+
+      if (selLine && selLine.bbox && selEl) {
+        const pRect = surfaceEl.getBoundingClientRect();
+        const eRect = selEl.getBoundingClientRect();
+        if (!pRect.width || !pRect.height) return;
+        const scanClientY =
+          pRect.top +
+          ((selLine.bbox[1] + selLine.bbox[3] / 2) / ocrPageData.height) * pRect.height;
+        const ocrClientY = eRect.top + eRect.height / 2;
+        const maxStageScroll = Math.max(0, stageEl.scrollHeight - stageEl.clientHeight);
+        const nextStageTop = Math.max(
+          0,
+          Math.min(maxStageScroll, Math.round(stageEl.scrollTop + (scanClientY - ocrClientY)))
+        );
+        if (Math.abs(stageEl.scrollTop - nextStageTop) >= 2) {
+          stageEl.scrollTop = nextStageTop;
+          markIgnoredScroll('scan', stageEl.scrollTop);
+          scheduleBridgeRender();
+        }
+        return;
+      }
+
+      const srcMax = ocrScrollEl.scrollHeight - ocrScrollEl.clientHeight;
+      const dstMax = stageEl.scrollHeight - stageEl.clientHeight;
+      if (srcMax > 0 && dstMax > 0) {
+        const nextTop = Math.max(
+          0,
+          Math.min(dstMax, Math.round((ocrScrollEl.scrollTop / srcMax) * dstMax))
+        );
+        if (Math.abs(stageEl.scrollTop - nextTop) >= 2) {
+          stageEl.scrollTop = nextTop;
+          markIgnoredScroll('scan', stageEl.scrollTop);
+          scheduleBridgeRender();
+        }
+      }
+    };
+
+    const handoffScrollSyncTo = (pane) => {
+      if (programmaticScroll && programmaticScroll.target === pane) {
+        programmaticScroll = null;
+      }
+      ignoreNextScroll[pane] = null;
+    };
+    const clearProgrammaticIfTarget = (pane) => {
+      if (programmaticScroll && programmaticScroll.target === pane) {
+        programmaticScroll = null;
+      }
+    };
+    stageEl.addEventListener('scrollend', () => clearProgrammaticIfTarget('scan'), { passive: true });
+    ocrScrollEl.addEventListener('scrollend', () => clearProgrammaticIfTarget('ocr'), { passive: true });
+    stageEl.addEventListener('wheel', () => handoffScrollSyncTo('scan'), { passive: true });
+    stageEl.addEventListener('pointerdown', () => handoffScrollSyncTo('scan'), { passive: true });
+    stageEl.addEventListener('touchstart', () => handoffScrollSyncTo('scan'), { passive: true });
+    ocrScrollEl.addEventListener('wheel', () => handoffScrollSyncTo('ocr'), { passive: true });
+    ocrScrollEl.addEventListener('pointerdown', () => handoffScrollSyncTo('ocr'), { passive: true });
+    ocrScrollEl.addEventListener('touchstart', () => handoffScrollSyncTo('ocr'), { passive: true });
+
     const onOcrScroll = () => {
+      syncPaneScroll('ocr');
       scheduleBridgeRender();
       if (!suppressPopoverHideOnScroll) hideCharPopover();
     };
@@ -16868,6 +17060,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
       ocrLinesEl.innerHTML =
         html || `<div class="doc-ocr-note"><p>No text lines on page ${canvas}.</p></div>`;
+      suppressScrollSyncFor(200);
       ocrScrollEl.scrollTop = 0;
       ocrCopyBtn.disabled = data.lines.length === 0;
       syncOcrFontSize();
@@ -16879,6 +17072,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           requestAnimationFrame(() => {
             if (destroyed || ocrPageCanvas !== canvas) return;
             syncOcrFontSize();
+            suppressScrollSyncFor(260);
             setOcrAlignPads(restore.padTop, restore.padBottom);
             ocrScrollEl.scrollTop = restore.scrollTop;
             renderAnnotations();
