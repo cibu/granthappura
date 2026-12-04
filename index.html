@@ -194,44 +194,27 @@ a:hover {
 
 .header-top-row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.header-kicker {
+.header-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
   min-width: 0;
   flex: 1 1 auto;
 }
 
-.saffron-rule {
-  width: 32px;
-  height: 3.5px;
-  background: var(--saff);
-  margin-bottom: 7px;
-}
-
-.eyebrow {
-  margin: 0 0 3px;
-  color: var(--teal);
-  font-family: var(--font-body);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.4;
-}
-
-.eyebrow-link {
-  color: var(--teal-d);
-}
-
-.eyebrow-link:hover {
-  color: var(--ink);
-}
-
 .catalog-meta-inline {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: var(--soft);
-  font-weight: 400;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .catalog-meta-inline.is-syncing::before {
@@ -452,18 +435,15 @@ html[data-theme="dark"] .search-input-row:focus-within {
   font-size: 19px;
   border-radius: var(--radius);
   cursor: pointer;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease;
-  flex-shrink: 0;
-  display: inline-flex;
+  display: none;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.12s ease, color 0.12s ease;
+  flex-shrink: 0;
 }
 
 .btn-clear.is-visible {
-  visibility: visible;
-  opacity: 1;
+  display: inline-flex;
 }
 
 .btn-clear:hover {
@@ -512,7 +492,33 @@ html[data-theme="dark"] .search-input-row:focus-within {
   line-height: 1;
 }
 
-/* Sample Queries — always single line with smooth horizontal scroll */
+/* Unified zero-shift search sub-slot (Try: pills OR active chips + Reset, plus Charts toggle above charts) */
+.search-sub-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  min-height: 30px;
+}
+
+.search-sub-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.charts-slot-toggle {
+  flex-shrink: 0;
+  height: 27px;
+  padding: 0 9px;
+  font-size: 12px;
+  border-color: var(--line);
+  background: var(--paper);
+}
+
+/* Sample Queries: single line with smooth horizontal scroll */
 .examples-row {
   display: flex;
   align-items: center;
@@ -521,9 +527,14 @@ html[data-theme="dark"] .search-input-row:focus-within {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  margin-top: 10px;
-  padding-bottom: 2px;
+  width: 100%;
+  min-height: 30px;
   font-family: var(--font-body);
+}
+
+.examples-row.is-hidden,
+.parsed-bar.is-hidden {
+  display: none;
 }
 
 .examples-row::-webkit-scrollbar {
@@ -562,7 +573,7 @@ html[data-theme="dark"] .search-input-row:focus-within {
   background: var(--teal-l);
 }
 
-/* Compact select (used only for Sort in Covers view or mobile) */
+/* Compact sort dropdown */
 .ctrl-select {
   height: 30px;
   border: 1px solid var(--line-strong);
@@ -581,10 +592,11 @@ html[data-theme="dark"] .search-input-row:focus-within {
   box-shadow: 0 0 0 2px rgba(31, 122, 140, 0.14);
 }
 
-/* Active Parsed Filter Chips (locked min-height prevents vertical jitter) */
+/* Active Parsed Filter Chips (shares locked min-height slot with Try: pills for CLS = 0) */
 .parsed-bar {
-  margin-top: 9px;
-  min-height: 26px;
+  margin-top: 0;
+  min-height: 30px;
+  width: 100%;
   display: flex;
   align-items: center;
 }
@@ -595,6 +607,29 @@ html[data-theme="dark"] .search-input-row:focus-within {
   gap: 6px;
   flex-wrap: wrap;
   min-height: 26px;
+}
+
+.chip-reset {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--soft);
+  border: 1px dashed var(--line-strong);
+  cursor: pointer;
+  transition: color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.chip-reset:hover {
+  color: var(--red);
+  border-color: var(--red);
+  background: var(--red-l);
 }
 
 .chip {
@@ -689,11 +724,48 @@ html[data-theme="dark"] .search-input-row:focus-within {
   border-top: 2px solid var(--teal);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
-  padding: 10px 13px 10px;
+  padding: 8px 12px 8px;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  height: 178px;
+  height: 158px;
+}
+
+.charts-mobile-tabs {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  grid-column: 1 / -1;
+}
+
+.charts-mob-tab {
+  appearance: none;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--soft);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.charts-mob-tab.is-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
+.charts-mob-tab.is-hidden {
+  display: none;
 }
 
 .chart-head {
@@ -701,8 +773,8 @@ html[data-theme="dark"] .search-input-row:focus-within {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 7px;
-  min-height: 22px;
+  margin-bottom: 5px;
+  min-height: 20px;
   flex-shrink: 0;
 }
 
@@ -745,6 +817,12 @@ html[data-theme="dark"] .search-input-row:focus-within {
 .chart-lens-wrap:hover .chart-lens-text,
 .chart-lens-wrap:hover .chart-lens-caret {
   color: var(--teal-d);
+}
+
+.chart-lens-wrap:focus-within {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 
 .chart-lens-select {
@@ -817,7 +895,7 @@ html[data-theme="dark"] .search-input-row:focus-within {
 
 .timeline-svg {
   width: 100%;
-  height: 92px;
+  height: 76px;
   display: block;
   cursor: crosshair;
 }
@@ -833,7 +911,7 @@ html[data-theme="dark"] .search-input-row:focus-within {
 /* Distortion-free geometric diamond milestones seated along the timeline baseline */
 .timeline-milestones {
   position: relative;
-  height: 10px;
+  height: 11px;
   margin-top: -1px;
   pointer-events: none;
 }
@@ -841,10 +919,10 @@ html[data-theme="dark"] .search-input-row:focus-within {
 .tl-milestone {
   appearance: none;
   position: absolute;
-  top: 0;
+  top: -5px;
   transform: translateX(-50%);
-  width: 14px;
-  height: 12px;
+  width: 24px;
+  height: 22px;
   padding: 0;
   border: none;
   background: transparent;
@@ -956,8 +1034,8 @@ html[data-theme="dark"] .search-input-row:focus-within {
 }
 
 .donut-svg {
-  width: 118px;
-  height: 118px;
+  width: 102px;
+  height: 102px;
   overflow: visible;
   display: block;
 }
@@ -1005,15 +1083,21 @@ html[data-theme="dark"] .search-input-row:focus-within {
 .donut-legend {
   flex: 1;
   min-width: 0;
-  max-height: 128px;
+  max-height: 110px;
   overflow-y: auto;
   overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding-right: 3px;
+  padding: 0 3px 6px 0;
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
+}
+
+.donut-legend.has-overflow,
+.bar-chart-wrap.has-overflow {
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
 }
 
 .donut-legend::-webkit-scrollbar {
@@ -1160,7 +1244,7 @@ html[data-theme="dark"] .search-input-row:focus-within {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px 6px;
-  max-height: 106px;
+  max-height: 96px;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-right: 3px;
@@ -1265,13 +1349,13 @@ html[data-theme="dark"] .search-input-row:focus-within {
 .bar-chart-wrap {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2.5px;
   flex: 1;
   justify-content: flex-start;
-  max-height: 132px;
+  max-height: 112px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding-right: 4px;
+  padding: 0 4px 6px 0;
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
 }
@@ -1291,12 +1375,12 @@ html[data-theme="dark"] .search-input-row:focus-within {
 
 .hbar-row {
   display: grid;
-  grid-template-columns: 114px 1fr 38px;
+  grid-template-columns: minmax(130px, 1.35fr) 1fr 34px;
   align-items: center;
   gap: 7px;
   border: 1px solid transparent;
   background: transparent;
-  padding: 2.5px 5px;
+  padding: 2px 5px;
   border-radius: var(--radius);
   cursor: pointer;
   text-align: left;
@@ -1307,8 +1391,19 @@ html[data-theme="dark"] .search-input-row:focus-within {
 }
 
 .hbar-row.has-span {
-  grid-template-columns: minmax(90px, 1.15fr) 0.7fr 58px 30px;
-  gap: 6px;
+  grid-template-columns: minmax(108px, 1.28fr) 0.62fr 54px 28px;
+  gap: 5px;
+}
+
+/* Subtle active-state exclude hint on 3-state facet items */
+.facet-is-3state .donut-leg-row.is-selected .donut-leg-label::after,
+.facet-is-3state .mosaic-tile.is-selected .mosaic-tile-label::after,
+.facet-is-3state .hbar-row.is-selected .hbar-label::after {
+  content: ' · −';
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--soft);
+  opacity: 0.8;
 }
 
 .hbar-row:hover {
@@ -1478,22 +1573,18 @@ html[data-theme="dark"] .search-input-row:focus-within {
   flex-wrap: wrap;
 }
 
-/* Sort pulldown is hidden on desktop List view (column headers handle sorting);
-   shown automatically in Covers view or on mobile where table headers aren't visible. */
+/* Unified Sort control (always accessible in both List and Covers views so Pages/Added sort stays 1 click away) */
 .results-sort-wrap {
-  display: none;
-  align-items: center;
-}
-
-.results-sort-wrap.is-shown {
   display: inline-flex;
+  align-items: center;
 }
 
 .ctrl-sort-compact {
   height: 30px;
   font-size: 12.5px;
   padding: 0 8px;
-  width: auto;
+  width: 158px;
+  max-width: 100%;
 }
 
 /* Quiet inline toolbar toggles (Group series, Hide/Show charts) */
@@ -1847,9 +1938,14 @@ html[data-theme="dark"] mark.match-hl {
   color: var(--teal);
   text-decoration: none;
   border-radius: 2px;
-  opacity: 0.78;
+  opacity: 0.34;
   vertical-align: baseline;
   transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.results-table tbody tr:hover .title-ext-link,
+.title-ext-link:focus-visible {
+  opacity: 0.92;
 }
 
 .title-ext-link:hover {
@@ -1857,6 +1953,10 @@ html[data-theme="dark"] mark.match-hl {
   color: var(--teal-d);
   background: var(--teal-l);
   text-decoration: none;
+}
+
+.row-title-text {
+  display: inline;
 }
 
 .inferred-tag {
@@ -1911,6 +2011,29 @@ html[data-theme="dark"] .series-row.is-expanded {
   display: flex;
   align-items: flex-start;
   gap: 8px;
+}
+
+.series-toggle-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.series-toggle-btn:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 
 .series-title-text {
@@ -4941,33 +5064,28 @@ html[data-theme="dark"] .blog-card {
   }
 
   .site-header {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .header-top-row {
     gap: 8px;
   }
 
-  .eyebrow {
-    font-size: 11.5px;
-  }
-
-  .eyebrow-sep {
-    display: none;
+  .header-brand {
+    gap: 2px 8px;
   }
 
   .catalog-meta-inline {
-    display: block;
-    margin-top: 1px;
+    font-size: 11px;
   }
 
   .site-title {
-    font-size: 22px;
-    gap: 7px;
+    font-size: 20px;
+    gap: 6px;
   }
 
   .brand-ml {
-    font-size: 15px;
+    font-size: 14.5px;
   }
 
   .header-actions .btn-label,
@@ -4977,22 +5095,86 @@ html[data-theme="dark"] .blog-card {
 
   .header-actions .btn-compact,
   .btn-theme-toggle {
-    width: 32px;
-    min-width: 32px;
-    height: 32px;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
     padding: 0;
   }
 
   .search-panel-body {
-    padding: 12px 12px 10px;
+    padding: 10px 10px 8px;
+  }
+
+  .btn-mozhi-toggle {
+    min-width: 36px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+
+  .btn-mozhi-label {
+    display: none;
+  }
+
+  .search-sub-slot {
+    gap: 6px;
+  }
+
+  .examples-row {
+    padding-right: 14px;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 18px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 18px), transparent 100%);
   }
 
   .charts-grid {
     grid-template-columns: 1fr;
+    gap: 8px;
   }
 
-  .chart-card:not(.chart-card-wide) {
+  .charts-mobile-tabs {
+    display: flex;
+  }
+
+  .charts-mob-tab {
+    transition: none;
+  }
+
+  .charts-grid .chart-card {
+    display: none;
     height: auto;
+  }
+
+  .charts-grid[data-mobile-tab="0"] .chart-card[data-mobile-panel="0"],
+  .charts-grid[data-mobile-tab="1"] .chart-card[data-mobile-panel="1"],
+  .charts-grid[data-mobile-tab="2"] .chart-card[data-mobile-panel="2"] {
+    display: flex;
+  }
+
+  .charts-grid[data-mobile-tab="0"] .chart-card[data-mobile-panel="0"] {
+    height: 158px;
+  }
+
+  .mosaic-grid {
+    max-height: 156px;
+  }
+
+  .donut-legend,
+  .bar-chart-wrap {
+    max-height: 156px;
+  }
+
+  .mosaic-tile-bar {
+    display: none;
+  }
+
+  .mosaic-tile {
+    min-height: 32px;
+    padding: 4px 7px;
+  }
+
+  .results-controls {
+    gap: 6px;
+    flex-wrap: nowrap;
   }
 
   .results-sort-wrap {
@@ -5000,8 +5182,23 @@ html[data-theme="dark"] .blog-card {
   }
 
   .ctrl-sort-compact {
-    height: 32px;
-    font-size: 13px;
+    height: 30px;
+    font-size: 12px;
+    padding: 0 5px;
+    width: 126px;
+  }
+
+  .results-controls .toolbar-toggle {
+    padding: 0 6px;
+    font-size: 12px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .results-controls .view-btn {
+    padding: 0 7px;
+    font-size: 11.5px;
+    gap: 3px;
   }
 
   /* Dynamic Table -> Editorial Touch Card transformation on Mobile (zero horizontal scroll!) */
@@ -5069,8 +5266,26 @@ html[data-theme="dark"] .blog-card {
   .results-table tbody tr.series-child-row td.col-year {
     padding-left: 6px;
   }
-  .results-table tbody tr.series-child-row td.col-year::before {
+  .results-table tbody tr.series-child-row td.col-year::before,
+  .results-table tbody tr.series-run-row td::before {
     display: none;
+  }
+  .results-table tbody tr.series-run-row {
+    margin-left: 12px;
+    margin-top: -3px;
+    margin-bottom: 7px;
+    border-left: 3px solid var(--teal);
+    padding: 9px 10px;
+  }
+  .results-table tbody tr.series-run-row td {
+    width: 100%;
+    padding: 0;
+  }
+  .run-cell {
+    height: 32px;
+    min-width: 44px;
+    padding: 0 7px;
+    font-size: 12px;
   }
   .results-table td.col-type {
     width: auto;
@@ -6134,15 +6349,14 @@ html[data-theme="dark"] .blog-card {
 </head>
 <body>
   <div class="page-shell">
-    <!-- 1. Editorial Masthead -->
+    <!-- 1. Editorial Masthead (single compact row) -->
     <header class="site-header">
       <div class="header-top-row">
-        <div class="header-kicker">
-          <div class="saffron-rule" aria-hidden="true"></div>
-          <p class="eyebrow">
-            Kerala Digital Archive ·
-            <a class="eyebrow-link" href="https://gpura.org" target="_blank" rel="noopener noreferrer">gpura.org ↗</a><span class="eyebrow-sep" aria-hidden="true"> · </span><span id="catalog-meta-line" class="catalog-meta-inline">Loading archive catalog…</span>
-          </p>
+        <div class="header-brand">
+          <h1 class="site-title">
+            Granthappura <span class="brand-ml">ഗ്രന്ഥപ്പുര</span>
+          </h1>
+          <span id="catalog-meta-line" class="catalog-meta-inline">Loading archive…</span>
         </div>
 
         <div class="header-actions">
@@ -6150,6 +6364,7 @@ html[data-theme="dark"] .blog-card {
             type="button"
             id="btn-guide"
             class="btn-secondary btn-compact"
+            aria-label="Open interactive user guide"
             title="Open interactive user guide (?)"
           >
             <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -6162,6 +6377,7 @@ html[data-theme="dark"] .blog-card {
             type="button"
             id="btn-share"
             class="btn-secondary btn-compact"
+            aria-label="Copy shareable link to this search"
             title="Copy shareable link to this search"
           >
             <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -6183,10 +6399,6 @@ html[data-theme="dark"] .blog-card {
           </button>
         </div>
       </div>
-
-      <h1 class="site-title">
-        Granthappura <span class="brand-ml">ഗ്രന്ഥപ്പുര</span>
-      </h1>
     </header>
 
     <main>
@@ -6207,7 +6419,8 @@ html[data-theme="dark"] .blog-card {
               autocorrect="off"
               spellcheck="false"
               enterkeyhint="search"
-              placeholder="Search in English, Malayalam, or Manglish — e.g. pathmanabha, books from 1896 for 10 years…"
+              aria-label="Search archive in English, Malayalam, or Manglish"
+              placeholder="Search English, Malayalam, or Manglish (e.g. pathmanabha, books 1896 to 1905)…"
             />
             <button
               type="button"
@@ -6231,14 +6444,19 @@ html[data-theme="dark"] .blog-card {
             </button>
           </div>
 
-          <!-- Single-Line Sample Queries (4 to 5 random picks; auto-retires after repeated use) -->
-          <div class="examples-row" id="examples-row" aria-label="Sample searches">
-            <span class="examples-label">Try:</span>
-          </div>
-
-          <!-- Active Filter Chips (locked height prevents vertical jitter) -->
-          <div class="parsed-bar" id="parsed-bar" aria-live="polite">
-            <div id="chips-wrap" class="chips-wrap"></div>
+          <!-- Unified Zero-Shift Slot: Sample Queries (when unfiltered) OR Active Filter Chips + Reset, plus Charts toggle above charts -->
+          <div class="search-sub-slot" id="search-sub-slot">
+            <div class="search-sub-main">
+              <div class="examples-row" id="examples-row" aria-label="Sample searches">
+                <span class="examples-label">Try:</span>
+              </div>
+              <div class="parsed-bar is-hidden" id="parsed-bar" aria-live="polite">
+                <div id="chips-wrap" class="chips-wrap"></div>
+              </div>
+            </div>
+            <button type="button" id="btn-toggle-charts" class="toolbar-toggle charts-slot-toggle" aria-expanded="true">
+              <span id="charts-toggle-label">Hide charts</span>
+            </button>
           </div>
         </div>
       </section>
@@ -6251,9 +6469,14 @@ html[data-theme="dark"] .blog-card {
         aria-live="polite"
       ></section>
 
-      <!-- 3. Interactive Charts (directly on canvas — no nested wrapper box) -->
-      <section class="charts-grid" id="charts-grid" aria-label="Archive Charts">
-        <div class="chart-card chart-card-wide" title="Drag across bars to zoom years, click a bar or historical diamond milestone to focus">
+      <!-- 3. Interactive Charts (directly on canvas; tabbed single card on mobile) -->
+      <section class="charts-grid" id="charts-grid" data-mobile-tab="0" aria-label="Archive Charts">
+        <div class="charts-mobile-tabs" id="charts-mobile-tabs" role="tablist" aria-label="Switch archive chart">
+          <button type="button" class="charts-mob-tab is-active" role="tab" aria-selected="true" data-mobile-chart-tab="0">Timeline</button>
+          <button type="button" class="charts-mob-tab" role="tab" aria-selected="false" data-mobile-chart-tab="1" id="mob-chart-tab-1">Media Types</button>
+          <button type="button" class="charts-mob-tab" role="tab" aria-selected="false" data-mobile-chart-tab="2" id="mob-chart-tab-2">Languages</button>
+        </div>
+        <div class="chart-card chart-card-wide" data-mobile-panel="0" title="Drag across bars to zoom years, click a bar or historical diamond milestone to focus">
           <div class="chart-head">
             <span class="chart-title">Publication Timeline</span>
             <div class="timeline-head-right">
@@ -6272,7 +6495,7 @@ html[data-theme="dark"] .blog-card {
           </div>
         </div>
 
-        <div class="chart-card" id="facet-card-0" title="Click once to filter, twice to exclude, third time to reset">
+        <div class="chart-card" id="facet-card-0" data-mobile-panel="1" title="Click once to filter, twice to exclude, third time to reset">
           <div class="chart-head">
             <div class="chart-lens-wrap">
               <span class="chart-lens-text" id="facet-title-0">Media Types</span>
@@ -6284,7 +6507,7 @@ html[data-theme="dark"] .blog-card {
           <div id="facet-body-0" class="facet-body"></div>
         </div>
 
-        <div class="chart-card" id="facet-card-1" title="Click once to filter, twice to exclude, third time to reset">
+        <div class="chart-card" id="facet-card-1" data-mobile-panel="2" title="Click once to filter, twice to exclude, third time to reset">
           <div class="chart-head">
             <div class="chart-lens-wrap">
               <span class="chart-lens-text" id="facet-title-1">Languages</span>
@@ -6316,7 +6539,7 @@ html[data-theme="dark"] .blog-card {
         </div>
 
         <div class="results-controls">
-          <label class="results-sort-wrap" id="results-sort-wrap" aria-label="Sort results">
+          <label class="results-sort-wrap is-shown" id="results-sort-wrap" aria-label="Sort results">
             <select id="sel-sort" class="ctrl-select ctrl-sort-compact">
               <option value="year:asc">Year: Oldest first</option>
               <option value="year:desc">Year: Newest first</option>
@@ -6334,10 +6557,6 @@ html[data-theme="dark"] .blog-card {
           >
             <span class="toggle-check" aria-hidden="true">✓</span>
             <span>Group series</span>
-          </button>
-
-          <button type="button" id="btn-toggle-charts" class="toolbar-toggle" aria-expanded="true">
-            <span id="charts-toggle-label">Hide charts</span>
           </button>
 
           <div class="view-switcher" role="group" aria-label="Result layout">
@@ -6373,14 +6592,6 @@ html[data-theme="dark"] .blog-card {
           <button type="button" id="btn-load-more" class="btn-secondary">
             Show more results
           </button>
-          <button
-            type="button"
-            id="btn-show-all-bottom"
-            class="btn-subtle"
-            title="Load all matching rows into the page so browser Find (Ctrl/⌘+F) searches every row"
-          >
-            Show all
-          </button>
         </div>
       </section>
     </main>
@@ -6391,15 +6602,6 @@ html[data-theme="dark"] .blog-card {
       </span>
       <span class="footer-right">
         <span id="footer-sync-note">Kerala Digital Archive</span>
-        <span aria-hidden="true">·</span>
-        <button
-          type="button"
-          id="btn-footer-guide"
-          class="footer-action-link"
-          title="Open interactive user guide (?)"
-        >
-          User guide
-        </button>
         <span aria-hidden="true">·</span>
         <button
           type="button"
@@ -7233,6 +7435,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       scripts: [],
       excludeScripts: [],
       seriesMode: '',
+      seriesKey: '',
+      seriesLabel: '',
       keywords: [],
       sortBy: 'year',
       sortOrder: 'asc',
@@ -9466,11 +9670,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
   const PAGE_SIZE = 80;
   const SERIES_CHILD_PREVIEW = 18;
-  const DEFAULT_QUERY =
-    'all the books from 1896 onwards for 10 years in the increasing time order';
+  const DEFAULT_QUERY = '';
   const STORAGE_KEY_STATE = 'gpura_last_search_v2';
   const STORAGE_KEY_THEME = 'gpura_theme';
-  const STORAGE_KEY_TRY_USES = 'gpura_try_uses_v2';
   const STORAGE_KEY_OCR_PANE = 'gpura_ocr_pane_v1';
   const STORAGE_KEY_OCR_SPLIT = 'gpura_ocr_split_v1';
   const STORAGE_KEY_BOOK_VIEWS = 'gpura_book_views_v1';
@@ -9480,13 +9682,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   const MOZHI2_BUNDLE_URL = 'https://cibu.github.io/varamozhi/api/mozhi_v2_bundle.mjs';
   const IDB_KEY_MOZHI2_SRC = 'mozhi2_bundle_src_v1';
   const BOOK_VIEWS_MAX = 80;
-  const TRY_RETIRE_THRESHOLD = 5;
+  const isMobileViewport = () => window.innerWidth <= 720;
 
   // Curated pool of verified, rich, multi-clause queries organized into 5
   // distinct capability buckets. pickRandomExamples() draws strictly 1 query
-  // per bucket so no two displayed examples ever share the same pattern,
-  // guarantees both new-feature buckets (pages_length & collections_recent)
-  // appear on every load, and retires the row after TRY_RETIRE_THRESHOLD uses.
+  // per bucket so no two displayed examples ever share the same pattern.
   const TRY_EXAMPLES_POOL = [
     // Bucket 1: Page-count bounds, ranges & length superlatives
     { bucket: 'pages_length', q: 'books over 300 pages before 1900 oldest first' },
@@ -9763,7 +9963,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     filter: P.emptyFilter(),
     view: 'table', // 'table' | 'grid'
     grouped: true,
+    chartsOpenDesktop: true,
+    chartsOpenMobile: false,
     chartsOpen: window.innerWidth > 720,
+    mobileChartTab: 0,
     visibleLimit: PAGE_SIZE,
     renderedCount: 0,
     renderEpoch: 0,
@@ -9801,12 +10004,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   const elBtnClear = document.getElementById('btn-clear-query');
   const elBtnSearchMozhi = document.getElementById('btn-search-mozhi');
   const elExamplesRow = document.getElementById('examples-row');
+  const elParsedBar = document.getElementById('parsed-bar');
   const elChipsWrap = document.getElementById('chips-wrap');
   const elResultsSortWrap = document.getElementById('results-sort-wrap');
   const elSelSort = document.getElementById('sel-sort');
   const elBtnToggleCharts = document.getElementById('btn-toggle-charts');
   const elChartsToggleLabel = document.getElementById('charts-toggle-label');
   const elChartsGrid = document.getElementById('charts-grid');
+  const elChartsMobileTabs = document.getElementById('charts-mobile-tabs');
+  const elMobChartTab1 = document.getElementById('mob-chart-tab-1');
+  const elMobChartTab2 = document.getElementById('mob-chart-tab-2');
   const elTimelineSvg = document.getElementById('timeline-svg');
   const elTimelineMilestones = document.getElementById('timeline-milestones');
   const elTimelineAxis = document.getElementById('timeline-axis');
@@ -9841,7 +10048,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   const elTbody = document.getElementById('results-tbody');
   const elLoadMoreRow = document.getElementById('load-more-row');
   const elBtnLoadMore = document.getElementById('btn-load-more');
-  const elBtnShowAllBottom = document.getElementById('btn-show-all-bottom');
+  let resetSearchMozhi = null;
   const elModalBackdrop = document.getElementById('item-modal-backdrop');
   const elModalEyebrow = document.getElementById('modal-eyebrow');
   const elModalNav = document.getElementById('modal-nav');
@@ -10645,8 +10852,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       elMetaLine.textContent = `${countStr} · ${syncNote}`;
       elMetaLine.classList.add('is-syncing');
     } else {
-      const dateStr = CATALOG.syncedAt ? CATALOG.syncedAt : 'Kerala Digital Archive';
-      elMetaLine.textContent = `${countStr} · ${dateStr}`;
+      elMetaLine.textContent = countStr;
       elMetaLine.classList.remove('is-syncing');
     }
     if (elFooterSync) {
@@ -10822,6 +11028,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     if (!Array.isArray(f.scripts)) f.scripts = f.script ? [f.script] : [];
     if (!Array.isArray(f.excludeScripts)) f.excludeScripts = [];
     if (!Array.isArray(f.keywords)) f.keywords = [];
+    if (typeof f.seriesKey !== 'string') f.seriesKey = '';
+    if (typeof f.seriesLabel !== 'string') f.seriesLabel = '';
     f.script = f.scripts.length === 1 ? f.scripts[0] : '';
     return f;
   }
@@ -10832,7 +11040,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       query: state.query,
       view: state.view,
       grouped: state.grouped,
-      chartsOpen: state.chartsOpen,
+      chartsOpen: state.chartsOpenDesktop,
+      chartsOpenDesktop: state.chartsOpenDesktop,
+      chartsOpenMobile: state.chartsOpenMobile,
       filter: {
         types: f.types,
         excludeTypes: f.excludeTypes,
@@ -10852,6 +11062,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         scripts: f.scripts,
         excludeScripts: f.excludeScripts,
         seriesMode: f.seriesMode || '',
+        seriesKey: f.seriesKey || '',
+        seriesLabel: f.seriesLabel || '',
         keywords: f.keywords,
         sortBy: f.sortBy,
         sortOrder: f.sortOrder,
@@ -10880,6 +11092,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     'script',
     'xscript',
     'series',
+    'skey',
+    'sname',
     'kw',
     'limit',
     'sort',
@@ -10966,6 +11180,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
     if ((f.seriesMode || '') !== (base.seriesMode || '')) {
       params.set('series', f.seriesMode || 'all');
+    }
+    if (f.seriesKey) {
+      params.set('skey', f.seriesKey);
+      if (f.seriesLabel) params.set('sname', f.seriesLabel);
     }
 
     if (f.keywords.join('\u0000') !== base.keywords.join('\u0000')) {
@@ -11127,6 +11345,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const v = params.get('series').trim();
       f.seriesMode = v === 'series' || v === 'standalone' ? v : '';
     }
+    if (params.has('skey')) {
+      f.seriesKey = params.get('skey').trim();
+      f.seriesLabel = (params.get('sname') || '').trim() || f.seriesKey;
+    }
     if (params.has('kw')) {
       const kws = params.getAll('kw').map((s) => s.trim()).filter(Boolean);
       f.keywords = kws.length === 1 && kws[0] === 'none' ? [] : kws;
@@ -11211,6 +11433,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       const sibCount = (SERIES_MAP_ALL.get(item.seriesInfo.key) || []).length;
       if (f.seriesMode === 'series' && sibCount < 2) return false;
       if (f.seriesMode === 'standalone' && sibCount >= 2) return false;
+    }
+    if (ignoreFacet !== 'series' && f.seriesKey) {
+      if (item.seriesInfo.key !== f.seriesKey) return false;
     }
     if (ignoreFacet !== 'author') {
       if (ctx.normAuthor) {
@@ -11428,8 +11653,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       ];
     }
 
-    const distinctTypes = new Set();
-    const distinctLangs = new Set();
+    const typeCounts = new Map();
+    const langCounts = new Map();
     const distinctAuthors = new Set();
     const distinctScripts = new Set();
     let itemsWithAuthor = 0;
@@ -11437,8 +11662,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     for (let i = 0; i < matched.length; i++) {
       const it = matched[i];
-      distinctTypes.add(it.type);
-      distinctLangs.add(it.lang);
+      typeCounts.set(it.type, (typeCounts.get(it.type) || 0) + 1);
+      langCounts.set(it.lang, (langCounts.get(it.lang) || 0) + 1);
       distinctScripts.add(detectTitleScript(it.title));
       if (it.pageCount !== null) itemsWithPages++;
       if (it.authors.length > 0) {
@@ -11456,8 +11681,21 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
 
     const f = state.filter;
-    const showType = distinctTypes.size >= 2;
-    const showLang = distinctLangs.size >= 2;
+    let maxTypeCount = 0;
+    typeCounts.forEach((c) => {
+      if (c > maxTypeCount) maxTypeCount = c;
+    });
+    let maxLangCount = 0;
+    langCounts.forEach((c) => {
+      if (c > maxLangCount) maxLangCount = c;
+    });
+    // Hide near-uniform (>=97% dominant) Type/Language columns unless actively sorted by them
+    const showType =
+      f.sortBy === 'type' ||
+      (typeCounts.size >= 2 && maxTypeCount / Math.max(1, matched.length) < 0.97);
+    const showLang =
+      f.sortBy === 'lang' ||
+      (langCounts.size >= 2 && maxLangCount / Math.max(1, matched.length) < 0.97);
     const forcePages =
       itemsWithPages > 0 &&
       (f.sortBy === 'pages' || f.pagesMin !== null || f.pagesMax !== null);
@@ -11595,15 +11833,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   // Controls, Progressive "Try:" Row & Active Chips Rendering
   // -------------------------------------------------------------------------
 
-  function getTryUses() {
-    const raw = parseInt(safeReadStorage(STORAGE_KEY_TRY_USES) || '0', 10);
-    return isNaN(raw) ? 0 : raw;
-  }
-
-  function recordSearchUse() {
-    safeWriteStorage(STORAGE_KEY_TRY_USES, String(getTryUses() + 1));
-  }
-
   function pickRandomExamples() {
     const shuffle = (arr) => {
       const copy = arr.slice();
@@ -11615,10 +11844,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
       return copy;
     };
-    // Strictly 1 random example per distinct capability bucket so no two pills
-    // ever illustrate the same query pattern in a single view. Always include
-    // both new-feature buckets (pages_length & collections_recent) in the
-    // visible set, then shuffle display order.
     const requiredBuckets = ['pages_length', 'collections_recent'];
     const otherBuckets = shuffle(['span_multilang', 'superlative_author', 'phonetic']);
     const pickFrom = (b) => {
@@ -11628,20 +11853,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const chosen = [...requiredBuckets, otherBuckets[0], otherBuckets[1]]
       .map(pickFrom)
       .filter(Boolean);
-    const fifth = pickFrom(otherBuckets[2]);
-    const totalChars = chosen.reduce((s, x) => s + (x.label || x.q).length, 0);
-    if (fifth && totalChars + (fifth.label || fifth.q).length <= 195) {
-      chosen.push(fifth);
-    }
     return shuffle(chosen);
   }
 
   function initTryExamples() {
     if (!elExamplesRow) return;
-    if (getTryUses() >= TRY_RETIRE_THRESHOLD) {
-      elExamplesRow.classList.add('is-hidden');
-      return;
-    }
     const chosen = pickRandomExamples();
     const pillsHtml = chosen
       .map(
@@ -11650,13 +11866,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       )
       .join('');
     elExamplesRow.innerHTML = `<span class="examples-label">Try:</span>${pillsHtml}`;
-    elExamplesRow.classList.remove('is-hidden');
   }
 
   function syncManualControls() {
     const f = state.filter;
 
-    // Rebuild compact Sort dropdown (visible only in Covers view or on mobile)
+    // Rebuild unified Sort dropdown (always accessible in both List and Covers views)
     const sortableCols = state.activeColumns.filter((c) => c.sortable);
     const extraSortCols = [
       { key: 'pages', label: 'Pages', defaultOrder: 'desc' },
@@ -11680,12 +11895,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       .join('');
     elSelSort.innerHTML = optsHtml;
     elSelSort.value = `${f.sortBy}:${f.sortOrder}`;
-    elResultsSortWrap.classList.toggle('is-shown', state.view === 'grid');
 
     elBtnGroupToggle.classList.toggle('is-active', state.grouped);
     elBtnGroupToggle.setAttribute('aria-pressed', String(state.grouped));
     elChartsGrid.classList.toggle('is-hidden', !state.chartsOpen);
-    elChartsToggleLabel.textContent = state.chartsOpen ? 'Hide charts' : 'Show charts';
+    elChartsToggleLabel.textContent = state.chartsOpen ? 'Hide charts ▴' : 'Show charts ▾';
     elBtnToggleCharts.setAttribute('aria-expanded', String(state.chartsOpen));
   }
 
@@ -11899,6 +12113,15 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       });
     }
 
+    if (f.seriesKey) {
+      addChip('Series', f.seriesLabel || f.seriesKey, () => {
+        f.seriesKey = '';
+        f.seriesLabel = '';
+        state.chartAnchoredFacets.delete('series');
+        executeFilter(true);
+      });
+    }
+
     for (const kw of f.keywords) {
       addChip('Match', kw, () => {
         f.keywords = f.keywords.filter((x) => x !== kw);
@@ -11918,6 +12141,33 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         executeFilter(true);
       });
     }
+
+    const hasActiveChips = elChipsWrap.children.length > 0;
+    if (hasActiveChips) {
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'chip-reset';
+      resetBtn.id = 'btn-reset-filters';
+      resetBtn.textContent = 'Reset';
+      resetBtn.title = 'Clear search and all active filters';
+      resetBtn.addEventListener('click', () => {
+        if (resetSearchMozhi) resetSearchMozhi();
+        elQueryInput.value = '';
+        state.query = '';
+        elBtnClear.classList.remove('is-visible');
+        state.filter = normalizeFilterState(P.emptyFilter());
+        state.timelineZoom = null;
+        state.chartAnchoredFacets.clear();
+        state.expandedSeries.clear();
+        state.seriesYearFilter.clear();
+        executeFilter(true);
+      });
+      elChipsWrap.appendChild(resetBtn);
+    }
+
+    // Unified zero-shift slot: show Try: pills when unfiltered, or active chips + Reset when filtered
+    if (elExamplesRow) elExamplesRow.classList.toggle('is-hidden', hasActiveChips);
+    if (elParsedBar) elParsedBar.classList.toggle('is-hidden', !hasActiveChips);
   }
 
   // -------------------------------------------------------------------------
@@ -12143,7 +12393,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         widget: 'donut',
         unitLabel: 'langs',
         priority: hasLangInteract ? 0 : 2,
-        hint: langSorted.length > 4 ? `${langSorted.length} langs` : '',
+        hint: '',
         total: langSource.length,
         entries: langSorted.map(([k, arr]) => ({
           key: k,
@@ -12368,32 +12618,45 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       });
     }
 
-    // 4. Top Series & Periodicals -> Scrollable Brushed Horizontal Bars
-    const multiSeries = groupedRows
+    // 4. Top Series & Periodicals -> Scrollable Brushed Horizontal Bars (non-destructive filter)
+    const hasSeriesInteract = state.chartAnchoredFacets.has('series') || Boolean(f.seriesKey);
+    const seriesSourceGroups = hasSeriesInteract
+      ? P.groupSimilarItems(computePeerItems('series'))
+      : groupedRows;
+    const multiSeries = seriesSourceGroups
       .filter((g) => g.items.length >= 2)
       .sort((a, b) => b.items.length - a.items.length);
-    if (multiSeries.length >= 2) {
+    if (multiSeries.length >= 2 || (hasSeriesInteract && multiSeries.length >= 1)) {
       const shown = multiSeries.slice(0, 60);
       const coverage = multiSeries.reduce((s, g) => s + g.items.length, 0) / Math.max(1, matched.length);
       specs.push({
         facetKey: 'series',
         title: 'Top Series',
         widget: 'author',
-        priority: coverage >= 0.35 ? 4 : 7,
+        priority: hasSeriesInteract ? 0 : coverage >= 0.35 ? 4 : 7,
         hint: multiSeries.length > 5 ? String(shown.length) : '',
         total: matched.length,
         entries: shown.map((g, idx) => ({
-          key: g.title,
+          key: g.key,
           label: g.title,
           value: g.items.length,
           span: formatCompactSpan(g.minYear, g.maxYear),
           items: g.items,
           color: FACET_PALETTE[(idx + 1) % FACET_PALETTE.length],
-          state: 'neutral',
+          state: f.seriesKey === g.key ? 'selected' : 'neutral',
         })),
-        onClick: (seriesTitle) => {
-          elQueryInput.value = seriesTitle;
-          runRealtimeParse(seriesTitle);
+        onClick: (seriesKey) => {
+          const hit = shown.find((g) => g.key === seriesKey);
+          if (f.seriesKey === seriesKey) {
+            f.seriesKey = '';
+            f.seriesLabel = '';
+            state.chartAnchoredFacets.delete('series');
+          } else {
+            f.seriesKey = seriesKey;
+            f.seriesLabel = (hit && hit.title) || seriesKey;
+            state.chartAnchoredFacets.add('series');
+          }
+          executeFilter(true);
         },
       });
     }
@@ -12502,6 +12765,48 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     return specs;
   }
 
+  const THREE_STATE_FACETS = new Set(['type', 'lang', 'collection', 'author', 'script']);
+
+  function formatFacetActionCue(itemState, isThreeState) {
+    if (!isThreeState) {
+      return itemState === 'selected' ? 'click to clear filter' : 'click to filter';
+    }
+    if (itemState === 'selected') return 'click again to exclude';
+    if (itemState === 'excluded') return 'click to clear exclusion';
+    return 'click to filter, click twice to exclude';
+  }
+
+  function bindScrollOverflowFade(el) {
+    if (!el) return;
+    const sync = () => {
+      const hasMore = el.scrollHeight - el.clientHeight - el.scrollTop > 4;
+      el.classList.toggle('has-overflow', hasMore);
+    };
+    requestAnimationFrame(sync);
+    el.addEventListener('scroll', sync, { passive: true });
+  }
+
+  function syncMobileChartTabs(chosen) {
+    if (!elChartsGrid || !elChartsMobileTabs) return;
+    const tabs = [
+      { idx: 0, el: elChartsMobileTabs.querySelector('[data-mobile-chart-tab="0"]'), label: 'Timeline', available: true },
+      { idx: 1, el: elMobChartTab1, label: chosen[0] ? chosen[0].title : '', available: Boolean(chosen[0]) },
+      { idx: 2, el: elMobChartTab2, label: chosen[1] ? chosen[1].title : '', available: Boolean(chosen[1]) },
+    ];
+    if (state.mobileChartTab === 1 && !tabs[1].available) state.mobileChartTab = 0;
+    if (state.mobileChartTab === 2 && !tabs[2].available) state.mobileChartTab = tabs[1].available ? 1 : 0;
+    elChartsGrid.setAttribute('data-mobile-tab', String(state.mobileChartTab));
+    for (let i = 0; i < tabs.length; i++) {
+      const t = tabs[i];
+      if (!t.el) continue;
+      t.el.classList.toggle('is-hidden', !t.available);
+      if (t.label) t.el.textContent = t.label;
+      const active = state.mobileChartTab === t.idx;
+      t.el.classList.toggle('is-active', active);
+      t.el.setAttribute('aria-selected', String(active));
+    }
+  }
+
   function renderInsightsAndCharts() {
     if (!state.chartsOpen) return;
 
@@ -12546,6 +12851,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     const activeCount = chosen.filter(Boolean).length;
     elChartsGrid.setAttribute('data-facets', String(activeCount));
+    syncMobileChartTabs(chosen);
 
     for (let s = 0; s < elFacetSlots.length; s++) {
       const slot = elFacetSlots[s];
@@ -12555,6 +12861,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         continue;
       }
       slot.card.classList.remove('is-hidden');
+      const isThreeState = THREE_STATE_FACETS.has(spec.facetKey);
+      spec.isThreeState = isThreeState;
+      slot.card.classList.toggle('facet-is-3state', isThreeState);
+      slot.card.title = isThreeState
+        ? 'Click once to filter, twice to exclude, third time to reset'
+        : 'Click to filter or reset';
 
       // Populate quiet editorial lens switcher hugging exact visible title width
       slot.titleText.textContent = spec.title;
@@ -12981,8 +13293,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           .filter(Boolean)
           .join(' ');
         const pct = formatPct(e.value, total);
+        const cue = formatFacetActionCue(e.state, spec.isThreeState !== false);
         return `
-          <button type="button" class="${cls}" data-key="${escapeHtml(e.key)}" title="${escapeHtml(e.label)}: ${e.value.toLocaleString()} (${pct}) — click to filter, click again to exclude">
+          <button type="button" class="${cls}" data-key="${escapeHtml(e.key)}" title="${escapeHtml(e.label)}: ${e.value.toLocaleString()} (${pct}) · ${cue}">
             <span class="donut-dot" style="background:${e.color}"></span>
             <span class="donut-leg-label">${formatScriptHtml(e.label)}</span>
             <span class="donut-leg-val">${e.value.toLocaleString()}</span>
@@ -13005,6 +13318,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         <div class="donut-legend">${legendHtml}</div>
       </div>
     `;
+    bindScrollOverflowFade(container.querySelector('.donut-legend'));
 
     const centerValEl = container.querySelector('.donut-center-val');
     const centerSubEl = container.querySelector('.donut-center-sub');
@@ -13091,7 +13405,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const hasAnySelected = entries.some((e) => e.state === 'selected');
     const entryByKey = new Map(entries.map((e) => [e.key, e]));
 
-    const ribbonHtml = entries
+    const ribbonEntries = entries.filter(
+      (e) => e.state !== 'neutral' || e.value / total >= 0.012
+    );
+    const ribbonHtml = (ribbonEntries.length ? ribbonEntries : entries)
       .map((e) => {
         const cls = [
           'mosaic-seg',
@@ -13102,7 +13419,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           .filter(Boolean)
           .join(' ');
         const pct = formatPct(e.value, total);
-        return `<button type="button" class="${cls}" style="flex:${Math.max(e.value, total * 0.015)} 1 0%;background:${e.color}" data-key="${escapeHtml(e.key)}" title="${escapeHtml(e.label)}: ${e.value.toLocaleString()} (${pct})"></button>`;
+        const cue = formatFacetActionCue(e.state, spec.isThreeState !== false);
+        return `<button type="button" class="${cls}" style="flex:${Math.max(e.value, total * 0.025)} 1 0%;background:${e.color}" data-key="${escapeHtml(e.key)}" title="${escapeHtml(e.label)}: ${e.value.toLocaleString()} (${pct}) · ${cue}"></button>`;
       })
       .join('');
 
@@ -13117,8 +13435,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           .join(' ');
         const barPct = Math.max(4, Math.round((e.value / maxVal) * 100));
         const pct = formatPct(e.value, total);
+        const cue = formatFacetActionCue(e.state, spec.isThreeState !== false);
         return `
-          <button type="button" class="${cls}" data-key="${escapeHtml(e.key)}" title="${escapeHtml(e.label)}: ${e.value.toLocaleString()} (${pct}) — click to filter, click again to exclude">
+          <button type="button" class="${cls}" data-key="${escapeHtml(e.key)}" title="${escapeHtml(e.label)}: ${e.value.toLocaleString()} (${pct}) · ${cue}">
             <span class="mosaic-tile-accent" style="background:${e.color}"></span>
             <span class="mosaic-tile-bar" style="width:${barPct}%;background:${e.color}"></span>
             <span class="mosaic-tile-label">${formatScriptHtml(e.label)}</span>
@@ -13201,8 +13520,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const spanCol = hasSpans
           ? `<span class="hbar-span">${escapeHtml(e.span || '')}</span>`
           : '';
+        const cue = formatFacetActionCue(e.state, Boolean(spec.isThreeState));
         return `
-          <button type="button" class="${cls}" data-key="${escapeHtml(e.key)}" title="${escapeHtml(e.label)} (${e.value.toLocaleString()} items${e.span ? ', ' + e.span : ''})">
+          <button type="button" class="${cls}" data-key="${escapeHtml(e.key)}" title="${escapeHtml(e.label)} (${e.value.toLocaleString()} items${e.span ? ', ' + e.span : ''}) · ${cue}">
             <span class="hbar-label">${formatScriptHtml(e.label)}</span>
             <span class="hbar-track"><span class="hbar-fill" style="width:${pct}%;background:${e.color}"></span></span>
             ${spanCol}
@@ -13213,6 +13533,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       .join('');
 
     container.innerHTML = `<div class="bar-chart-wrap">${rowsHtml}</div>`;
+    bindScrollOverflowFade(container.querySelector('.bar-chart-wrap'));
 
     container.querySelectorAll('.hbar-row').forEach((btn) => {
       const key = btn.dataset.key;
@@ -13309,7 +13630,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           case 'year':
             return `<td class="col-year">${yrHtml}</td>`;
           case 'title':
-            return `<td class="col-title"><div class="row-title" data-peek-id="${it.id}">${formatHighlightedScriptHtml(it.displayTitle, hlTerms)}${renderTitleExtArrow(it.itemUrl)}</div>${
+            return `<td class="col-title"><div class="row-title"><span class="row-title-text" data-peek-id="${it.id}">${formatHighlightedScriptHtml(it.displayTitle, hlTerms)}</span>${renderTitleExtArrow(it.itemUrl)}</div>${
               !colFlags.hasAuthor && authorsHtml
                 ? `<div class="row-authors">${authorsHtml}</div>`
                 : ''
@@ -13374,7 +13695,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           const lvl = cnt >= Math.max(4, maxCnt * 0.65) ? 'lvl-3' : cnt >= 2 ? 'lvl-2' : '';
           const act = activeYr === y ? ' is-active' : '';
           cells.push(
-            `<button type="button" class="run-cell ${lvl}${act}" data-series-year-key="${escapeHtml(group.key)}" data-series-year="${y}" title="${y}: ${cnt} ${cnt === 1 ? 'record' : 'records'} — click to filter">${y}</button>`
+            `<button type="button" class="run-cell ${lvl}${act}" data-series-year-key="${escapeHtml(group.key)}" data-series-year="${y}" title="${y}: ${cnt} ${cnt === 1 ? 'record' : 'records'} (click to filter)">${y}</button>`
           );
         } else {
           cells.push(
@@ -13395,7 +13716,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const lvl = cnt >= Math.max(4, maxCnt * 0.65) ? 'lvl-3' : cnt >= 2 ? 'lvl-2' : '';
         const act = activeYr === y ? ' is-active' : '';
         cells.push(
-          `<button type="button" class="run-cell ${lvl}${act}" data-series-year-key="${escapeHtml(group.key)}" data-series-year="${y}" title="${y}: ${cnt} ${cnt === 1 ? 'record' : 'records'} — click to filter">${y}</button>`
+          `<button type="button" class="run-cell ${lvl}${act}" data-series-year-key="${escapeHtml(group.key)}" data-series-year="${y}" title="${y}: ${cnt} ${cnt === 1 ? 'record' : 'records'} (click to filter)">${y}</button>`
         );
       }
     }
@@ -13440,11 +13761,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           case 'title':
             return `<td class="col-title">
               <div class="series-title-line">
-                <span class="series-chevron" aria-hidden="true">▸</span>
-                <span class="series-title-text">
-                  <span class="row-title" data-peek-id="${leadItem.id}">${formatHighlightedScriptHtml(group.title, hlTerms)}</span>
-                  ${!colFlags.hasCount ? `<span class="series-count-pill">${escapeHtml(countText)}</span>` : ''}
-                </span>
+                <button type="button" class="series-toggle-btn" data-series-toggle="${escapeHtml(group.key)}" aria-expanded="${isExpanded}">
+                  <span class="series-chevron" aria-hidden="true">▸</span>
+                  <span class="series-title-text">
+                    <span class="row-title"><span class="row-title-text" data-peek-id="${leadItem.id}">${formatHighlightedScriptHtml(group.title, hlTerms)}</span></span>
+                    ${!colFlags.hasCount ? `<span class="series-count-pill">${escapeHtml(countText)}</span>` : ''}
+                  </span>
+                </button>
               </div>
               ${!colFlags.hasAuthor && authorsHtml ? `<div class="row-authors">${authorsHtml}</div>` : ''}
             </td>`;
@@ -13480,7 +13803,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       })
       .join('');
 
-    let html = `<tr class="series-row${isExpanded ? ' is-expanded' : ''}" data-series-key="${escapeHtml(group.key)}" aria-expanded="${isExpanded}">${parentCells}</tr>`;
+    let html = `<tr class="series-row${isExpanded ? ' is-expanded' : ''}" data-series-key="${escapeHtml(group.key)}">${parentCells}</tr>`;
 
     if (isExpanded) {
       html += renderSeriesRunStripHtml(group, cols.length);
@@ -13509,7 +13832,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                 return `<td class="col-year">${yrHtml}</td>`;
               case 'title':
                 return `<td class="col-title">
-                  <div class="series-child-title" data-peek-id="${it.id}">${formatHighlightedScriptHtml(subTitle, hlTerms)}${renderTitleExtArrow(it.itemUrl)}</div>
+                  <div class="series-child-title"><span class="row-title-text" data-peek-id="${it.id}">${formatHighlightedScriptHtml(subTitle, hlTerms)}</span>${renderTitleExtArrow(it.itemUrl)}</div>
                   ${!colFlags.hasAuthor && childAuthorsHtml ? `<div class="row-authors">${childAuthorsHtml}</div>` : ''}
                 </td>`;
               case 'author':
@@ -13674,10 +13997,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const prog = `Loading ${state.renderedCount.toLocaleString()} of ${total.toLocaleString()}…`;
         elBtnLoadMore.textContent = prog;
         elBtnLoadMore.disabled = true;
-        if (elBtnShowAllBottom) {
-          elBtnShowAllBottom.textContent = prog;
-          elBtnShowAllBottom.disabled = true;
-        }
         if (elBtnShowAllTop) {
           elBtnShowAllTop.classList.remove('is-hidden');
           elBtnShowAllTop.textContent = prog;
@@ -13686,10 +14005,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       } else {
         elBtnLoadMore.disabled = false;
         elBtnLoadMore.textContent = `Show next ${Math.min(PAGE_SIZE, rem)} of ${rem.toLocaleString()} remaining`;
-        if (elBtnShowAllBottom) {
-          elBtnShowAllBottom.disabled = false;
-          elBtnShowAllBottom.textContent = `Show all ${total.toLocaleString()}`;
-        }
         if (elBtnShowAllTop) {
           elBtnShowAllTop.classList.remove('is-hidden');
           elBtnShowAllTop.disabled = false;
@@ -13790,54 +14105,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     observer.observe(elLoadMoreRow);
   }
 
-  function renderResults() {
-    state.renderEpoch++;
-    state.showAllStreaming = false;
-
-    const totalItems = state.matchedItems.length;
-    const totalGroups = state.groupedRows.length;
-    elResultsCount.textContent = totalItems.toLocaleString();
-
-    const f = state.filter;
-    let typeDesc =
-      f.types.length === 1
-        ? (P.MEDIA_TYPE_LABELS[f.types[0]] || 'items').toLowerCase()
-        : 'items';
-    if (totalItems === 1 && typeDesc.endsWith('s')) {
-      typeDesc = typeDesc.slice(0, -1);
-    }
-    const rangeDesc =
-      f.yearMin !== null && f.yearMax !== null
-        ? f.yearMin === f.yearMax
-          ? ` in ${f.yearMin}`
-          : ` from ${f.yearMin} to ${f.yearMax}`
-        : f.yearMin !== null
-          ? ` from ${f.yearMin} onwards`
-          : f.yearMax !== null
-            ? ` up to ${f.yearMax}`
-            : '';
-    const groupNote =
-      state.grouped && totalGroups < totalItems
-        ? ` · grouped into ${totalGroups.toLocaleString()} titles & series`
-        : '';
-    elResultsDesc.textContent = `${typeDesc}${rangeDesc}${groupNote}`;
-
-    if (f.types.length > 0 && state.untypedMatchesCount > 0) {
-      elBtnUntyped.classList.remove('is-hidden');
-      elBtnUntyped.textContent = f.includeUntyped
-        ? `✓ Including ${state.untypedMatchesCount} uncategorized (hide)`
-        : `+${state.untypedMatchesCount} uncategorized in range`;
-    } else {
-      elBtnUntyped.classList.add('is-hidden');
-    }
-
-    const cols = state.activeColumns;
-    const colFlags = getCurrentColFlags(cols);
+  function rebuildModalNavList() {
     const displayList = getDisplayList();
-    const slice = displayList.slice(0, state.visibleLimit);
-    const hlTerms = getActiveHighlightTerms();
-
-    // Maintain ordered list of navigable item IDs for Prev / Next modal stepping
     const navIds = [];
     if (state.grouped) {
       for (let i = 0; i < displayList.length && navIds.length < 400; i++) {
@@ -13862,6 +14131,127 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     }
     state.modalNavList = navIds;
+  }
+
+  /**
+   * Patches a single expanded or collapsed series group directly in place so
+   * sibling rows stay intact, scroll position never jumps, and keyboard focus
+   * remains anchored on the toggled control.
+   */
+  function patchSeriesGroupInPlace(seriesKey, focusOptions) {
+    if (state.view !== 'table' || !state.grouped) {
+      renderResults();
+      return;
+    }
+    const group = state.groupedRows.find((g) => g.key === seriesKey);
+    const parentRows = elTbody.querySelectorAll('tr.series-row[data-series-key]');
+    let parentTr = null;
+    for (let i = 0; i < parentRows.length; i++) {
+      if (parentRows[i].dataset.seriesKey === seriesKey) {
+        parentTr = parentRows[i];
+        break;
+      }
+    }
+    if (!group || !parentTr) {
+      renderResults();
+      return;
+    }
+
+    let next = parentTr.nextElementSibling;
+    while (
+      next &&
+      (next.classList.contains('series-run-row') ||
+        next.classList.contains('series-child-row') ||
+        next.classList.contains('series-more-row'))
+    ) {
+      const toRemove = next;
+      next = next.nextElementSibling;
+      toRemove.remove();
+    }
+
+    const cols = state.activeColumns;
+    const colFlags = getCurrentColFlags(cols);
+    const hlTerms = getActiveHighlightTerms();
+    const tmp = document.createElement('tbody');
+    tmp.innerHTML = renderSeriesRowsHtml(group, cols, colFlags, hlTerms);
+    const newParent = tmp.firstElementChild;
+    const frag = document.createDocumentFragment();
+    while (tmp.firstChild) {
+      frag.appendChild(tmp.firstChild);
+    }
+    parentTr.replaceWith(frag);
+    rebuildModalNavList();
+
+    if (newParent && focusOptions) {
+      let focusTarget = null;
+      if (focusOptions.type === 'run-year' && focusOptions.year !== undefined) {
+        const runRow =
+          newParent.nextElementSibling &&
+          newParent.nextElementSibling.classList.contains('series-run-row')
+            ? newParent.nextElementSibling
+            : null;
+        if (runRow) {
+          focusTarget = runRow.querySelector(
+            `.run-cell[data-series-year="${focusOptions.year}"]`
+          );
+        }
+      } else if (focusOptions.type === 'run-clear') {
+        const runRow =
+          newParent.nextElementSibling &&
+          newParent.nextElementSibling.classList.contains('series-run-row')
+            ? newParent.nextElementSibling
+            : null;
+        if (runRow) {
+          focusTarget = runRow.querySelector('.run-cell');
+        }
+      }
+      if (!focusTarget) {
+        focusTarget = newParent.querySelector('.series-toggle-btn');
+      }
+      if (focusTarget && typeof focusTarget.focus === 'function') {
+        focusTarget.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function renderResults() {
+    state.renderEpoch++;
+    state.showAllStreaming = false;
+
+    const totalItems = state.matchedItems.length;
+    const totalGroups = state.groupedRows.length;
+    elResultsCount.textContent = totalItems.toLocaleString();
+
+    const f = state.filter;
+    let typeDesc =
+      f.types.length === 1
+        ? (P.MEDIA_TYPE_LABELS[f.types[0]] || 'items').toLowerCase()
+        : 'items';
+    if (totalItems === 1 && typeDesc.endsWith('s')) {
+      typeDesc = typeDesc.slice(0, -1);
+    }
+    const groupNote =
+      state.grouped && totalGroups < totalItems
+        ? ` · ${totalGroups.toLocaleString()} ${totalGroups === 1 ? 'group' : 'groups'}`
+        : '';
+    elResultsDesc.textContent = `${typeDesc}${groupNote}`;
+
+    if (f.types.length > 0 && state.untypedMatchesCount > 0) {
+      elBtnUntyped.classList.remove('is-hidden');
+      elBtnUntyped.textContent = f.includeUntyped
+        ? `✓ Including ${state.untypedMatchesCount} uncategorized (hide)`
+        : `+${state.untypedMatchesCount} uncategorized in range`;
+    } else {
+      elBtnUntyped.classList.add('is-hidden');
+    }
+
+    const cols = state.activeColumns;
+    const colFlags = getCurrentColFlags(cols);
+    const displayList = getDisplayList();
+    const slice = displayList.slice(0, state.visibleLimit);
+    const hlTerms = getActiveHighlightTerms();
+
+    rebuildModalNavList();
 
     if (state.view === 'table') {
       elTableWrap.classList.remove('is-hidden');
@@ -21106,6 +21496,18 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const margin = 12;
 
     let left = rect.right + 14;
+    const tr = anchorEl.closest('tr');
+    const authorTd = tr ? tr.querySelector('.col-author:not(.is-empty)') : null;
+    if (authorTd) {
+      const aRect = authorTd.getBoundingClientRect();
+      if (left < aRect.right && left + peekW > aRect.left) {
+        if (aRect.right + 12 + peekW + margin <= window.innerWidth) {
+          left = aRect.right + 12;
+        } else if (rect.left - peekW - 14 >= margin) {
+          left = rect.left - peekW - 14;
+        }
+      }
+    }
     if (left + peekW + margin > window.innerWidth) {
       left = Math.max(margin, rect.left - peekW - 14);
     }
@@ -21169,7 +21571,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (activeAnchor === titleEl) {
           showCoverPeekForElement(titleEl, id);
         }
-      }, 150);
+      }, 280);
     });
 
     elTbody.addEventListener('pointerout', (e) => {
@@ -21445,16 +21847,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     // Malayalam IMEs, browser transliteration extensions (e.g. Google Input
     // Tools, Keyman, PramukhIME) that mutate input.value without firing
     // `input`, paste/drop replacements, Enter, blur, and bfcache restore.
-    let typedUseTimer = null;
     let querySyncPoll = null;
     const syncQueryFromInput = (force) => {
       const val = elQueryInput.value;
       if (!force && val === state.query) return;
       runRealtimeParse(val);
-      clearTimeout(typedUseTimer);
-      if (val.trim().length >= 3) {
-        typedUseTimer = setTimeout(recordSearchUse, 1200);
-      }
     };
     const scheduleQuerySync = () => {
       syncQueryFromInput(false);
@@ -21493,20 +21890,31 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     });
     const defaultSearchPlaceholder = elQueryInput.placeholder;
+    const syncSearchPlaceholder = (mozhiOn) => {
+      if (isMobileViewport()) {
+        elQueryInput.placeholder = mozhiOn
+          ? 'Mozhi 2 ON (malayaaLam → മലയാളം)…'
+          : 'Search titles, authors, years…';
+      } else {
+        elQueryInput.placeholder = mozhiOn
+          ? 'Mozhi 2 Malayalam typing ON (e.g. malayaaLam → മലയാളം, \\word for English)…'
+          : defaultSearchPlaceholder;
+      }
+    };
     const searchMozhi = bindMozhiToggle({
       input: elQueryInput,
       btn: elBtnSearchMozhi,
       storageKey: STORAGE_KEY_MOZHI_SEARCH,
       eagerIfEnabled: false,
       onToggle: (on) => {
-        elQueryInput.placeholder = on
-          ? 'Mozhi 2 Malayalam typing ON (e.g. malayaaLam → മലയാളം, \\word for English)…'
-          : defaultSearchPlaceholder;
+        syncSearchPlaceholder(on);
       },
       onError: (err) => {
         showToast((err && err.message) || 'Could not load Mozhi 2 typing');
       },
     });
+    resetSearchMozhi = () => searchMozhi.reset();
+    syncSearchPlaceholder(searchMozhi.isEnabled());
     elQueryInput.addEventListener('focus', () => {
       if (searchMozhi.isEnabled()) searchMozhi.ensureLoaded();
       syncQueryFromInput(false);
@@ -21539,7 +21947,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         const btn = e.target.closest('.example-pill');
         if (!btn) return;
         const q = btn.dataset.query || '';
-        recordSearchUse();
         elQueryInput.value = q;
         runRealtimeParse(q);
       });
@@ -21552,13 +21959,55 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       executeFilter(true);
     });
 
-    // Charts collapse/expand toggle
+    // Viewport-scoped charts collapse/expand toggle
     elBtnToggleCharts.addEventListener('click', () => {
-      state.chartsOpen = !state.chartsOpen;
+      const next = !state.chartsOpen;
+      state.chartsOpen = next;
+      if (isMobileViewport()) {
+        state.chartsOpenMobile = next;
+      } else {
+        state.chartsOpenDesktop = next;
+      }
       syncManualControls();
       renderInsightsAndCharts();
       saveSessionState();
     });
+
+    // Mobile single-card chart tab switcher
+    if (elChartsMobileTabs) {
+      elChartsMobileTabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-mobile-chart-tab]');
+        if (!tab) return;
+        const idx = parseInt(tab.dataset.mobileChartTab, 10);
+        if (isNaN(idx)) return;
+        state.mobileChartTab = idx;
+        elChartsGrid.setAttribute('data-mobile-tab', String(idx));
+        elChartsMobileTabs.querySelectorAll('[data-mobile-chart-tab]').forEach((btn) => {
+          const active = parseInt(btn.dataset.mobileChartTab, 10) === idx;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+      });
+    }
+
+    let lastMobileViewport = isMobileViewport();
+    window.addEventListener(
+      'resize',
+      () => {
+        const nowMobile = isMobileViewport();
+        if (nowMobile !== lastMobileViewport) {
+          lastMobileViewport = nowMobile;
+          const nextOpen = nowMobile ? state.chartsOpenMobile : state.chartsOpenDesktop;
+          if (state.chartsOpen !== nextOpen) {
+            state.chartsOpen = nextOpen;
+            syncManualControls();
+            if (state.chartsOpen) renderInsightsAndCharts();
+          }
+          syncSearchPlaceholder(searchMozhi.isEnabled());
+        }
+      },
+      { passive: true }
+    );
 
     bindTimelineInteractions();
     bindCoverPeek();
@@ -21609,12 +22058,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       executeFilter(true);
     });
 
-    // View switcher (syncs compact sort dropdown visibility: shown only in Covers view on desktop)
+    // View switcher (sort dropdown stays visible in both Table and Covers views)
     elViewTable.addEventListener('click', () => {
       state.view = 'table';
       elViewTable.classList.add('is-active');
       elViewGrid.classList.remove('is-active');
-      elResultsSortWrap.classList.remove('is-shown');
       renderResults();
       saveSessionState();
       updateUrlState();
@@ -21623,7 +22071,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       state.view = 'grid';
       elViewGrid.classList.add('is-active');
       elViewTable.classList.remove('is-active');
-      elResultsSortWrap.classList.add('is-shown');
       renderResults();
       saveSessionState();
       updateUrlState();
@@ -21634,9 +22081,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     });
     if (elBtnShowAllTop) {
       elBtnShowAllTop.addEventListener('click', showAllResults);
-    }
-    if (elBtnShowAllBottom) {
-      elBtnShowAllBottom.addEventListener('click', showAllResults);
     }
 
     // Row, inline author, run-strip & series accordion click delegation
@@ -21660,6 +22104,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         e.stopPropagation();
         const sk = runCell.dataset.seriesYearKey;
         const yrRaw = runCell.dataset.seriesYear;
+        let focusOpts = { type: 'run-clear' };
         if (yrRaw === 'all') {
           state.seriesYearFilter.delete(sk);
         } else {
@@ -21669,14 +22114,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           } else {
             state.seriesYearFilter.set(sk, yr);
           }
+          focusOpts = { type: 'run-year', year: yr };
         }
-        renderResults();
+        patchSeriesGroupInPlace(sk, focusOpts);
         return;
       }
       const moreBtn = e.target.closest('[data-series-more]');
       if (moreBtn) {
-        state.expandedSeriesFull.add(moreBtn.dataset.seriesMore);
-        renderResults();
+        const sk = moreBtn.dataset.seriesMore;
+        state.expandedSeriesFull.add(sk);
+        patchSeriesGroupInPlace(sk, { type: 'toggle' });
         return;
       }
       const seriesTr = e.target.closest('tr[data-series-key]');
@@ -21688,7 +22135,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         } else {
           state.expandedSeries.add(sk);
         }
-        renderResults();
+        patchSeriesGroupInPlace(sk, { type: 'toggle' });
         return;
       }
       const itemTr = e.target.closest('tr[data-item-id]');
@@ -21817,11 +22264,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     });
 
-    // Topbar & footer guide actions
+    // Topbar guide action
     const elBtnGuide = document.getElementById('btn-guide');
     if (elBtnGuide) elBtnGuide.addEventListener('click', openUserGuide);
-    const elBtnFooterGuide = document.getElementById('btn-footer-guide');
-    if (elBtnFooterGuide) elBtnFooterGuide.addEventListener('click', openUserGuide);
 
     document.getElementById('btn-share').addEventListener('click', async () => {
       updateUrlState();
@@ -21897,9 +22342,20 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             state.query = typeof saved.query === 'string' ? saved.query : '';
             state.view = saved.view === 'grid' ? 'grid' : 'table';
             state.grouped = saved.grouped !== false;
-            if (typeof saved.chartsOpen === 'boolean') {
-              state.chartsOpen = saved.chartsOpen;
+            if (typeof saved.chartsOpenDesktop === 'boolean') {
+              state.chartsOpenDesktop = saved.chartsOpenDesktop;
+            } else if (typeof saved.chartsOpen === 'boolean') {
+              // Legacy boolean applies only to desktop; mobile always defaults closed.
+              state.chartsOpenDesktop = saved.chartsOpen;
             }
+            if (typeof saved.chartsOpenMobile === 'boolean') {
+              state.chartsOpenMobile = saved.chartsOpenMobile;
+            } else {
+              state.chartsOpenMobile = false;
+            }
+            state.chartsOpen = isMobileViewport()
+              ? state.chartsOpenMobile
+              : state.chartsOpenDesktop;
             if (saved.filter && typeof saved.filter === 'object') {
               state.filter = normalizeFilterState(Object.assign(P.emptyFilter(), saved.filter));
             } else {
@@ -21913,7 +22369,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     if (!restored) {
       state.query = DEFAULT_QUERY;
-      state.filter = P.parseWithGrammar(DEFAULT_QUERY);
+      state.filter = DEFAULT_QUERY
+        ? normalizeFilterState(P.parseWithGrammar(DEFAULT_QUERY))
+        : normalizeFilterState(P.emptyFilter());
+      state.chartsOpen = isMobileViewport()
+        ? state.chartsOpenMobile
+        : state.chartsOpenDesktop;
     }
 
     if (state.view === 'grid') {
