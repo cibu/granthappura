@@ -4218,7 +4218,237 @@ html[data-theme="dark"] .modal-abstract {
 .iiif-zoom-actions {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
+}
+
+/* Whole-document OCR search bar (inline inside .iiif-zoom-bar, zero extra vertical row on desktop) */
+.doc-ocr-search-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 240px;
+  max-width: 440px;
+  min-width: 190px;
+}
+
+.doc-ocr-search-wrap.is-hidden {
+  display: none;
+}
+
+.doc-ocr-search-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 28px;
+  padding: 0 3px 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--white);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.doc-ocr-search-box:focus-within {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 18%, transparent);
+}
+
+.doc-ocr-search-ico {
+  width: 13px;
+  height: 13px;
+  color: var(--mute);
+  flex-shrink: 0;
+}
+
+.doc-ocr-search-input {
+  flex: 1 1 80px;
+  min-width: 0;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.25;
+  padding: 0 2px;
+}
+
+.doc-ocr-search-input::placeholder {
+  color: var(--mute);
+}
+
+.doc-ocr-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.doc-ocr-search-clear {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--soft);
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.doc-ocr-search-clear:hover {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.doc-ocr-search-clear.is-hidden {
+  display: none;
+}
+
+.doc-ocr-search-mozhi {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  color: var(--soft);
+  height: 21px;
+  padding: 0 6px;
+  border-radius: 3px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.doc-ocr-search-mozhi:hover {
+  border-color: var(--teal);
+  color: var(--teal-d);
+}
+
+.doc-ocr-search-mozhi.is-active {
+  background: var(--teal);
+  border-color: var(--teal-d);
+  color: #ffffff;
+}
+
+.doc-ocr-search-mozhi.is-loading {
+  opacity: 0.72;
+  cursor: progress;
+}
+
+.doc-ocr-search-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--soft);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.doc-ocr-search-meta.is-empty {
+  color: var(--red);
+}
+
+.doc-ocr-search-meta.is-hidden,
+.doc-ocr-search-nav.is-hidden {
+  display: none;
+}
+
+.doc-ocr-search-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.doc-ocr-match-btn {
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+}
+
+/* Highlighted search matches inside OCR text lines */
+.ocr-line .ocr-search-hit {
+  background: color-mix(in srgb, var(--saff) 42%, transparent);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+  box-shadow: inset 0 -1.5px 0 var(--saff-d);
+}
+
+[data-theme='dark'] .ocr-line .ocr-search-hit {
+  background: color-mix(in srgb, var(--saff) 34%, transparent);
+  box-shadow: inset 0 -1.5px 0 var(--saff);
+}
+
+/* Filtered thumbnail carousel badges and zero-match empty state */
+.iiif-thumb-btn.is-search-match::before {
+  display: none;
+}
+
+.iiif-thumb-hits {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--teal-d);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(14, 21, 34, 0.32);
+  pointer-events: none;
+}
+
+.iiif-thumb-btn.is-active .iiif-thumb-hits {
+  background: var(--saff-d);
+}
+
+.iiif-strip-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
+  width: 100%;
+  min-height: 92px;
+  padding: 10px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--tint);
+  color: var(--soft);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.iiif-strip-clear-btn {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--teal-d);
+  border-radius: var(--radius);
+  padding: 4px 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.iiif-strip-clear-btn:hover {
+  border-color: var(--teal);
+  background: var(--teal-l);
 }
 
 .iiif-full-link {
@@ -4927,6 +5157,11 @@ html[data-theme="dark"] .blog-card {
   }
   .doc-expand-btn {
     display: none;
+  }
+  .doc-ocr-search-wrap {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: 100%;
   }
   .modal-actions {
     flex-direction: column;
@@ -8864,12 +9099,324 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     return out;
   }
 
+  // -------------------------------------------------------------------------
+  // Whole-Document OCR Text Search (TEI XML parser + line-wrap matcher)
+  // -------------------------------------------------------------------------
+
+  const XML_NAMED_ENTITIES = {
+    amp: '&',
+    lt: '<',
+    gt: '>',
+    quot: '"',
+    apos: "'",
+  };
+
+  function decodeXmlEntities(str) {
+    if (!str || str.indexOf('&') < 0) return String(str || '');
+    return str.replace(/&(?:#x([0-9a-fA-F]+)|#(\d+)|(amp|lt|gt|quot|apos));/g, (m, hex, dec, named) => {
+      if (named) return XML_NAMED_ENTITIES[named];
+      const cp = hex ? parseInt(hex, 16) : parseInt(dec, 10);
+      if (!Number.isFinite(cp) || cp < 0 || cp > 0x10ffff) return m;
+      try {
+        return String.fromCodePoint(cp);
+      } catch (_) {
+        return m;
+      }
+    });
+  }
+
+  /**
+   * Parses a Gpura Corpus TEI XML document (`tei-source.txt`) into per-canvas
+   * searchable page records matching the rendered `data/pNNN.json` OCR text.
+   *
+   * Key invariants:
+   *   - Restricts parsing to `<body>...</body>` (ignoring `<teiHeader>`).
+   *   - Drops pipeline/caption metadata (`<note type="unplaced|holding">`, `<figDesc>`).
+   *   - Keeps `<orig>` and drops `<reg>` inside `<choice>` so Malayalam orthographic
+   *     searches (e.g. `പാർലമെൻറുമമ്പർ` vs `പാർലമെന്റുമമ്പർ`) match the rendered OCR verbatim.
+   *   - Joins `<lb break="no"/>` lines without space so words broken across printed
+   *     line wraps (e.g. `പരി<lb break="no"/>ജ്ഞാനം` -> `പരിജ്ഞാനം`) are found.
+   */
+  function parseOcrTeiPages(teiXml, pagesByCanvas) {
+    if (!teiXml || typeof teiXml !== 'string') return [];
+    const bodyMatch = teiXml.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+    let body = bodyMatch ? bodyMatch[1] : teiXml;
+    body = body
+      .replace(/<note\b[^>]*type=["'](?:unplaced|holding)["'][^>]*>[\s\S]*?<\/note>/gi, '')
+      .replace(/<figDesc\b[^>]*>[\s\S]*?<\/figDesc>/gi, '')
+      .replace(/<reg\b[^>]*>[\s\S]*?<\/reg>/gi, '');
+
+    const idToCanvas = new Map();
+    if (pagesByCanvas && typeof pagesByCanvas.forEach === 'function') {
+      pagesByCanvas.forEach((info, canvas) => {
+        if (info && info.id) idToCanvas.set(String(info.id), Number(canvas));
+      });
+    }
+
+    const pbRe = /<pb\b([^>]*)\/?>/gi;
+    const markers = [];
+    let match;
+    while ((match = pbRe.exec(body)) !== null) {
+      markers.push({
+        attrs: match[1] || '',
+        contentStart: match.index + match[0].length,
+        tagStart: match.index,
+      });
+    }
+    if (!markers.length) return [];
+
+    const byCanvas = new Map();
+    for (let i = 0; i < markers.length; i++) {
+      const mk = markers[i];
+      const nextStart = i + 1 < markers.length ? markers[i + 1].tagStart : body.length;
+      const facsMatch = mk.attrs.match(/\bfacs=["']#?([^"'\s]+)["']/i);
+      const pageId = facsMatch ? facsMatch[1] : '';
+      let canvas = pageId && idToCanvas.has(pageId) ? idToCanvas.get(pageId) : 0;
+      if (!canvas && pageId) {
+        const digits = pageId.match(/(\d+)/);
+        if (digits) canvas = parseInt(digits[1], 10);
+      }
+      if (!canvas) canvas = i + 1;
+
+      const chunk = body.slice(mk.contentStart, nextStart);
+      const lbRe = /<lb\b([^>]*)\/?>/gi;
+      const rawLines = [];
+      let prevEnd = 0;
+      let prevBreakNo = false;
+      let lbMatch;
+      const pushSegment = (rawSeg, breakNo) => {
+        const cleaned = decodeXmlEntities(
+          rawSeg
+            .replace(/<\/(?:p|head|fw|item|note|div|label)>/gi, ' ')
+            .replace(/<[^>]+>/g, '')
+        )
+          .replace(/[ \t\r\n]+/g, ' ')
+          .trim();
+        if (cleaned) rawLines.push({ text: cleaned, breakNo });
+      };
+      while ((lbMatch = lbRe.exec(chunk)) !== null) {
+        pushSegment(chunk.slice(prevEnd, lbMatch.index), prevBreakNo);
+        prevBreakNo = /\bbreak=["']no["']/i.test(lbMatch[1] || '');
+        prevEnd = lbMatch.index + lbMatch[0].length;
+      }
+      pushSegment(chunk.slice(prevEnd), prevBreakNo);
+
+      let joined = '';
+      for (let l = 0; l < rawLines.length; l++) {
+        const seg = rawLines[l];
+        if (!joined) joined = seg.text;
+        else joined += (seg.breakNo ? '' : ' ') + seg.text;
+      }
+      const existing = byCanvas.get(canvas);
+      if (existing) {
+        if (joined) {
+          existing.text = existing.text ? `${existing.text} ${joined}` : joined;
+          existing.lower = existing.text.toLowerCase();
+          existing.lines = existing.lines.concat(rawLines);
+        }
+      } else {
+        byCanvas.set(canvas, {
+          pageId: pageId || `p${String(canvas).padStart(3, '0')}`,
+          canvas,
+          text: joined,
+          lower: joined.toLowerCase(),
+          lines: rawLines,
+        });
+      }
+    }
+    return [...byCanvas.values()].sort((a, b) => a.canvas - b.canvas);
+  }
+
+  /**
+   * Builds the same searchable page records from normalized `data/pNNN.json`
+   * pages when a book does not provide a combined TEI file.
+   */
+  function buildOcrSearchPagesFromJson(entries) {
+    const out = [];
+    if (!Array.isArray(entries)) return out;
+    for (let i = 0; i < entries.length; i++) {
+      const entry = entries[i];
+      if (!entry || !entry.canvas) continue;
+      const lines = ((entry.pageData && entry.pageData.lines) || [])
+        .map((ln) => ({ text: String((ln && ln.text) || '').trim(), breakNo: false }))
+        .filter((ln) => ln.text);
+      const text = lines.map((ln) => ln.text).join(' ');
+      out.push({
+        pageId: String(entry.pageId || `p${String(entry.canvas).padStart(3, '0')}`),
+        canvas: Number(entry.canvas),
+        text,
+        lower: text.toLowerCase(),
+        lines,
+      });
+    }
+    out.sort((a, b) => a.canvas - b.canvas);
+    return out;
+  }
+
+  /**
+   * Searches parsed whole-book OCR pages for `rawQuery` (exact Unicode codepoints
+   * for Indic scripts, case-insensitive for Latin, whitespace-normalized).
+   * Returns `{ query, matches: [{ canvas, pageId, hits, snippet }], totalHits, pageMap }`.
+   */
+  function searchOcrBookPages(pages, rawQuery) {
+    const query = String(rawQuery || '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const pageMap = new Map();
+    if (!query || !Array.isArray(pages) || !pages.length) {
+      return { query, matches: [], totalHits: 0, pageMap };
+    }
+    const qLower = query.toLowerCase();
+    const qLen = qLower.length;
+    const matches = [];
+    let totalHits = 0;
+    for (let i = 0; i < pages.length; i++) {
+      const pg = pages[i];
+      if (!pg || !pg.lower) continue;
+      let pos = 0;
+      let hits = 0;
+      let firstIdx = -1;
+      while ((pos = pg.lower.indexOf(qLower, pos)) !== -1) {
+        if (firstIdx < 0) firstIdx = pos;
+        hits++;
+        pos += qLen;
+      }
+      if (hits > 0) {
+        const start = Math.max(0, firstIdx - 24);
+        const end = Math.min(pg.text.length, firstIdx + qLen + 36);
+        const snippet =
+          (start > 0 ? '…' : '') + pg.text.slice(start, end).trim() + (end < pg.text.length ? '…' : '');
+        const rec = {
+          canvas: pg.canvas,
+          pageId: pg.pageId,
+          hits,
+          snippet,
+        };
+        matches.push(rec);
+        pageMap.set(pg.canvas, rec);
+        totalHits += hits;
+      }
+    }
+    return { query, matches, totalHits, pageMap };
+  }
+
+  /**
+   * Locates exact character highlight intervals `[start, end]` on each rendered
+   * OCR line for `rawQuery`, covering both intra-line hits and words/phrases that
+   * wrap across adjacent lines (either hyphen-less `break="no"` or space-joined).
+   */
+  function findOcrLineMatchRanges(lines, rawQuery) {
+    const byLineId = new Map();
+    const query = String(rawQuery || '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!query || !Array.isArray(lines) || !lines.length) {
+      return { byLineId, firstLineId: '', hitCount: 0 };
+    }
+    const qLower = query.toLowerCase();
+    const qLen = qLower.length;
+    const addRange = (lineId, start, end) => {
+      if (!(end > start)) return;
+      let arr = byLineId.get(lineId);
+      if (!arr) {
+        arr = [];
+        byLineId.set(lineId, arr);
+      }
+      arr.push([start, end]);
+    };
+
+    let hitCount = 0;
+    let firstLineId = '';
+    const recordHit = (lineId) => {
+      hitCount++;
+      if (!firstLineId) firstLineId = lineId;
+    };
+
+    // Pass 1: direct intra-line matches
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i];
+      if (!ln || !ln.text) continue;
+      const lower = ln.text.toLowerCase();
+      let pos = 0;
+      while ((pos = lower.indexOf(qLower, pos)) !== -1) {
+        addRange(ln.id, pos, pos + qLen);
+        recordHit(ln.id);
+        pos += qLen;
+      }
+    }
+
+    // Pass 2: cross-line boundary matches (no-space word wrap and single-space phrase wrap)
+    for (let i = 0; i + 1 < lines.length; i++) {
+      const a = lines[i];
+      const b = lines[i + 1];
+      if (!a || !b || !a.text || !b.text) continue;
+      const aLow = a.text.toLowerCase();
+      const bLow = b.text.toLowerCase();
+      const aLen = aLow.length;
+
+      // Zero-gap wrap (e.g. `പരി` + `ജ്ഞാനം` matching `പരിജ്ഞാനം`)
+      const noGap = aLow + bLow;
+      let pos = Math.max(0, aLen - qLen + 1);
+      while ((pos = noGap.indexOf(qLower, pos)) !== -1 && pos < aLen) {
+        const end = pos + qLen;
+        if (end > aLen) {
+          addRange(a.id, pos, aLen);
+          addRange(b.id, 0, Math.min(bLenSafe(b.text), end - aLen));
+          recordHit(a.id);
+          pos = end;
+        } else {
+          pos += 1;
+        }
+      }
+
+      // Single-space phrase wrap (only needed when query contains whitespace)
+      if (qLower.indexOf(' ') >= 0) {
+        const spJoin = `${aLow} ${bLow}`;
+        let spPos = Math.max(0, aLen - qLen + 1);
+        while ((spPos = spJoin.indexOf(qLower, spPos)) !== -1 && spPos < aLen) {
+          const end = spPos + qLen;
+          if (end > aLen + 1) {
+            addRange(a.id, spPos, aLen);
+            addRange(b.id, 0, Math.min(bLenSafe(b.text), end - aLen - 1));
+            recordHit(a.id);
+            spPos = end;
+          } else {
+            spPos += 1;
+          }
+        }
+      }
+    }
+
+    // Sort and merge overlapping ranges per line
+    byLineId.forEach((ranges, lineId) => {
+      ranges.sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+      const merged = [ranges[0]];
+      for (let j = 1; j < ranges.length; j++) {
+        const prev = merged[merged.length - 1];
+        const cur = ranges[j];
+        if (cur[0] <= prev[1]) prev[1] = Math.max(prev[1], cur[1]);
+        else merged.push(cur);
+      }
+      byLineId.set(lineId, merged);
+    });
+
+    return { byLineId, firstLineId, hitCount };
+  }
+
+  function bLenSafe(s) {
+    return typeof s === 'string' ? s.length : 0;
+  }
+
   return {
     indexOcrBookPages,
     normalizeOcrPage,
     findOcrLineAt,
     estimateOcrTypography,
     describeUnicodeChars,
+    parseOcrTeiPages,
+    buildOcrSearchPagesFromJson,
+    searchOcrBookPages,
+    findOcrLineMatchRanges,
     MEDIA_TYPE_LABELS,
     LANGUAGE_LABELS,
     normalizeSearchText,
@@ -8929,6 +9476,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   const STORAGE_KEY_BOOK_VIEWS = 'gpura_book_views_v1';
   const STORAGE_KEY_MOZHI_ANNOT = 'gpura_mozhi_annot_v1';
   const STORAGE_KEY_MOZHI_SEARCH = 'gpura_mozhi_search_v1';
+  const STORAGE_KEY_MOZHI_OCR_SEARCH = 'gpura_mozhi_ocr_search_v1';
   const MOZHI2_BUNDLE_URL = 'https://cibu.github.io/varamozhi/api/mozhi_v2_bundle.mjs';
   const IDB_KEY_MOZHI2_SRC = 'mozhi2_bundle_src_v1';
   const BOOK_VIEWS_MAX = 80;
@@ -14080,6 +14628,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   let ocrIndexReady = null; // { bySlug: Map<gpura.org slug, corpus book id> } once loaded
   const ocrBookCache = new Map(); // corpus book id -> Promise<book page index>
   const ocrPageCache = new Map(); // "<book id>/<page id>" -> Promise<normalized page>
+  const ocrBookFullTextCache = new Map(); // corpus book id -> Promise<Array<searchable page>>
 
   // Fetches corpus JSON, rejecting with an Error that carries a readable
   // `message` (e.g. "HTTP 404 Not Found") and the failing `url`.
@@ -14130,11 +14679,61 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         gpuraSlug: gpuraSlugFromItemUrl(raw && raw.gpura_item),
         titleEn: String((raw && (raw.title_en || raw.title)) || corpusItem),
         status: String((raw && raw.summary && raw.summary.status) || ''),
+        tei: String((raw && raw.tei) || '').trim(),
       };
     });
     // A failed load is not kept, so a later retry fetches again
     promise.catch(() => ocrBookCache.delete(corpusItem));
     ocrBookCache.set(corpusItem, promise);
+    return promise;
+  }
+
+  /**
+   * Loads searchable OCR text for every text-bearing page of a corpus book.
+   * Uses the single combined TEI XML file (`book.tei`, typically `tei-source.txt`)
+   * in one HTTP fetch, falling back to batched `data/pNNN.json` loads if absent.
+   */
+  function loadOcrBookFullText(corpusItem, book) {
+    if (!corpusItem) return Promise.resolve([]);
+    if (ocrBookFullTextCache.has(corpusItem)) return ocrBookFullTextCache.get(corpusItem);
+    const promise = (async () => {
+      const resolvedBook = book || (await loadOcrBook(corpusItem));
+      const teiRel = resolvedBook && resolvedBook.tei ? resolvedBook.tei.replace(/^\/+/, '') : '';
+      if (teiRel) {
+        const teiUrl = /^https?:\/\//i.test(teiRel)
+          ? teiRel
+          : `${OCR_CORPUS_DATA}${encodeURIComponent(corpusItem)}/${teiRel}`;
+        try {
+          const resp = await fetch(teiUrl);
+          if (resp.ok) {
+            const xmlText = await resp.text();
+            const parsed = P.parseOcrTeiPages(xmlText, resolvedBook.pagesByCanvas);
+            if (parsed.length > 0) return parsed;
+          }
+        } catch (_) {}
+      }
+      // Fallback: batch-load per-page JSONs when TEI file is missing or unreachable
+      const canvases = (resolvedBook && resolvedBook.textCanvases) || [];
+      const entries = [];
+      const concurrency = 8;
+      let cursor = 0;
+      const worker = async () => {
+        while (cursor < canvases.length) {
+          const idx = cursor++;
+          const canvas = canvases[idx];
+          const info = resolvedBook.pagesByCanvas.get(canvas);
+          if (!info || !info.id) continue;
+          try {
+            const pageData = await loadOcrPage(corpusItem, info.id);
+            entries.push({ pageId: info.id, canvas, pageData });
+          } catch (_) {}
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(concurrency, canvases.length) }, worker));
+      return P.buildOcrSearchPagesFromJson(entries);
+    })();
+    promise.catch(() => ocrBookFullTextCache.delete(corpusItem));
+    ocrBookFullTextCache.set(corpusItem, promise);
     return promise;
   }
 
@@ -14449,6 +15048,19 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                 <button type="button" class="modal-nav-btn" id="doc-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
                 <button type="button" class="doc-fit-btn" id="doc-zoom-fit" title="Reset to fit width">Fit</button>
               </div>
+              <div class="doc-ocr-search-wrap is-hidden" id="doc-ocr-search-wrap" role="search" aria-label="Search OCR text across whole document">
+                <div class="doc-ocr-search-box">
+                  <svg class="doc-ocr-search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3" stroke-linecap="round"/></svg>
+                  <input type="search" id="doc-ocr-search-input" class="doc-ocr-search-input" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Search document OCR…" aria-label="Search OCR text across whole document" />
+                  <button type="button" id="doc-ocr-search-clear" class="doc-ocr-search-clear is-hidden" aria-label="Clear OCR search" title="Clear OCR search (Esc)">×</button>
+                  <button type="button" id="doc-ocr-search-mozhi" class="doc-ocr-search-mozhi" aria-pressed="false" title="Mozhi 2 Malayalam typing (e.g. nyuuttan → ന്യൂട്ടൻ, \word for English)">മ Mozhi</button>
+                </div>
+                <span class="doc-ocr-search-meta is-hidden" id="doc-ocr-search-meta" aria-live="polite"></span>
+                <div class="doc-ocr-search-nav is-hidden" id="doc-ocr-search-nav">
+                  <button type="button" class="modal-nav-btn doc-ocr-match-btn" id="doc-ocr-match-prev" disabled aria-label="Previous matching page" title="Previous matching page (Shift+Enter)">‹</button>
+                  <button type="button" class="modal-nav-btn doc-ocr-match-btn" id="doc-ocr-match-next" disabled aria-label="Next matching page" title="Next matching page (Enter)">›</button>
+                </div>
+              </div>
               <div class="iiif-zoom-actions">
                 <button type="button" class="doc-tool-btn doc-ocr-nav" id="doc-ocr-prev" disabled aria-label="Previous page with OCR text">‹</button>
                 <button type="button" class="doc-tool-btn doc-ocr-toggle is-unavailable" id="doc-ocr-toggle" aria-pressed="false" aria-hidden="true" tabindex="-1" title="Show the machine-read (OCR) text of this page beside the scan">OCR text</button>
@@ -14605,6 +15217,14 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const pageLoaderTextEl = container.querySelector('#doc-page-loader-text');
     const stageRowEl = container.querySelector('#doc-stage-row');
     const ocrToggleBtn = container.querySelector('#doc-ocr-toggle');
+    const ocrSearchWrapEl = container.querySelector('#doc-ocr-search-wrap');
+    const ocrSearchInputEl = container.querySelector('#doc-ocr-search-input');
+    const ocrSearchClearEl = container.querySelector('#doc-ocr-search-clear');
+    const ocrSearchMozhiBtn = container.querySelector('#doc-ocr-search-mozhi');
+    const ocrSearchMetaEl = container.querySelector('#doc-ocr-search-meta');
+    const ocrSearchNavEl = container.querySelector('#doc-ocr-search-nav');
+    const ocrMatchPrevBtn = container.querySelector('#doc-ocr-match-prev');
+    const ocrMatchNextBtn = container.querySelector('#doc-ocr-match-next');
     const ocrResizerEl = container.querySelector('#doc-ocr-resizer');
     const ocrPaneEl = container.querySelector('#doc-ocr-pane');
     const ocrPrevBtn = container.querySelector('#doc-ocr-prev');
@@ -16726,7 +17346,19 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (pendingViewport) {
           consumePendingViewportRestore(maybeApplyPendingDeepOcrState);
         } else {
-          if (resetScrollOnFinish) {
+          if (
+            pendingOcrSearchAlignCanvas === idx + 1 &&
+            ocrPaneOpen &&
+            ocrSelectedLineId &&
+            ocrPageCanvas === idx + 1 &&
+            ocrPageData
+          ) {
+            pendingOcrSearchAlignCanvas = 0;
+            const selLine = ocrLineById(ocrSelectedLineId);
+            const selEl = ocrLineEl(ocrSelectedLineId);
+            placeOcrBox(ocrSelectedBox, selLine);
+            if (selLine) scrollScanToOcrLine(selLine, selEl);
+          } else if (resetScrollOnFinish) {
             suppressScrollSyncFor(200);
             stageEl.scrollTop = 0;
             stageEl.scrollLeft = 0;
@@ -16870,7 +17502,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       pageTotalEl.textContent = `/ ${iiifTotal}`;
       prevBtn.disabled = idx === 0;
       nextBtn.disabled = idx === iiifTotal - 1;
-      ensureStripCovers(idx + 12);
+      if (!ocrSearchFilterActive) ensureStripCovers(idx + 12);
       stripEl.querySelectorAll('.iiif-thumb-btn').forEach((b) => {
         const isAct = Number(b.dataset.pageIdx) === idx;
         b.classList.toggle('is-active', isAct);
@@ -16884,44 +17516,71 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           }
         }
       });
+      syncOcrSearchMeta();
       loadIiifPageImage(idx, currentImgRes === Infinity ? 'max' : currentImgRes, !isInitialMount && pageChanged);
     };
 
     let renderedThumbs = 0;
     let stripObserver = null;
     let stripMoreBtn = null;
+    let ocrSearchFilterActive = false;
+    let ocrSearchQuery = '';
+    let ocrSearchState = 'idle'; // 'idle' | 'loading' | 'ready' | 'error'
+    let ocrSearchResult = { query: '', matches: [], totalHits: 0, pageMap: new Map() };
+    let ocrSearchSeq = 0;
+    let ocrSearchTimer = null;
+    let pendingOcrSearchFocusCanvas = 0;
+    let pendingOcrSearchAlignCanvas = 0;
+    let syncOcrSearchMeta = () => {};
+    let clearOcrSearch = () => {};
+
+    const createStripThumbBtn = (i, annotatedPages, matchInfo) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const thumbHasOcr = ocrThumbHasText(i + 1);
+      btn.className = `iiif-thumb-btn${i === activeIdx ? ' is-active' : ''}${
+        annotatedPages.has(i + 1) ? ' has-annot' : ''
+      }${thumbHasOcr ? ' has-ocr' : ''}${matchInfo ? ' is-search-match' : ''}`;
+      btn.dataset.pageIdx = String(i);
+      if (matchInfo) {
+        const hitLbl = matchInfo.hits === 1 ? '1 match' : `${matchInfo.hits} matches`;
+        btn.title = `Page ${i + 1} · ${hitLbl}${matchInfo.snippet ? ': ' + matchInfo.snippet : ''}`;
+      } else {
+        btn.title = thumbHasOcr ? `View page ${i + 1} (OCR text available)` : `View page ${i + 1}`;
+      }
+
+      const img = document.createElement('img');
+      img.className = 'iiif-thumb-img';
+      img.src = iiifUrlForPage(pageBases[i], 180);
+      img.alt = `Page ${i + 1}`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', () => btn.remove());
+
+      const num = document.createElement('span');
+      num.className = 'iiif-thumb-num';
+      num.textContent = `p. ${i + 1}`;
+
+      btn.appendChild(img);
+      if (matchInfo) {
+        const badge = document.createElement('span');
+        badge.className = 'iiif-thumb-hits';
+        badge.textContent = `${matchInfo.hits}×`;
+        badge.setAttribute('aria-label', `${matchInfo.hits} OCR matches`);
+        btn.appendChild(badge);
+      }
+      btn.appendChild(num);
+      return btn;
+    };
 
     const ensureStripCovers = (targetCount) => {
-      if (!hasIiif || !stripEl) return;
+      if (!hasIiif || !stripEl || ocrSearchFilterActive) return;
       const end = Math.min(iiifTotal, Math.max(renderedThumbs, targetCount));
       if (end > renderedThumbs) {
         const annotatedPages = new Set(annotations.map((a) => a.page));
         const frag = document.createDocumentFragment();
         for (let i = renderedThumbs; i < end; i++) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          const thumbHasOcr = ocrThumbHasText(i + 1);
-          btn.className = `iiif-thumb-btn${i === activeIdx ? ' is-active' : ''}${
-            annotatedPages.has(i + 1) ? ' has-annot' : ''
-          }${thumbHasOcr ? ' has-ocr' : ''}`;
-          btn.dataset.pageIdx = String(i);
-          btn.title = thumbHasOcr ? `View page ${i + 1} (OCR text available)` : `View page ${i + 1}`;
-
-          const img = document.createElement('img');
-          img.className = 'iiif-thumb-img';
-          img.src = iiifUrlForPage(pageBases[i], 180);
-          img.alt = `Page ${i + 1}`;
-          img.loading = 'lazy';
-          img.decoding = 'async';
-          img.addEventListener('error', () => btn.remove());
-
-          const num = document.createElement('span');
-          num.className = 'iiif-thumb-num';
-          num.textContent = `p. ${i + 1}`;
-
-          btn.appendChild(img);
-          btn.appendChild(num);
-          frag.appendChild(btn);
+          frag.appendChild(createStripThumbBtn(i, annotatedPages, null));
         }
         if (stripMoreBtn && stripMoreBtn.parentNode === stripEl) {
           stripEl.insertBefore(frag, stripMoreBtn);
@@ -16954,6 +17613,48 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }
     };
 
+    const renderFilteredStrip = (matches, queryStr) => {
+      if (!hasIiif || !stripEl) return;
+      if (stripMoreBtn && stripObserver) stripObserver.unobserve(stripMoreBtn);
+      stripMoreBtn = null;
+      ocrSearchFilterActive = true;
+      stripEl.classList.add('is-filtered');
+      stripEl.innerHTML = '';
+      if (!matches.length) {
+        stripEl.innerHTML = `<div class="iiif-strip-empty"><span>No pages match “${escapeHtml(queryStr)}” in this document's OCR text.</span><button type="button" class="iiif-strip-clear-btn" data-ocr-strip-clear="1">Clear search</button></div>`;
+        return;
+      }
+      const annotatedPages = new Set(annotations.map((a) => a.page));
+      const frag = document.createDocumentFragment();
+      for (let m = 0; m < matches.length; m++) {
+        const rec = matches[m];
+        const idx = rec.canvas - 1;
+        if (idx < 0 || idx >= iiifTotal) continue;
+        frag.appendChild(createStripThumbBtn(idx, annotatedPages, rec));
+      }
+      stripEl.appendChild(frag);
+      const activeBtn = stripEl.querySelector(`.iiif-thumb-btn[data-page-idx="${activeIdx}"]`);
+      if (activeBtn) {
+        stripEl.scrollLeft = Math.max(0, activeBtn.offsetLeft - 8);
+      } else {
+        stripEl.scrollLeft = 0;
+      }
+    };
+
+    const restoreFullStrip = () => {
+      if (!hasIiif || !stripEl || !ocrSearchFilterActive) return;
+      ocrSearchFilterActive = false;
+      stripEl.classList.remove('is-filtered');
+      stripEl.innerHTML = '';
+      renderedThumbs = 0;
+      stripMoreBtn = null;
+      ensureStripCovers(Math.max(shownThumbs, activeIdx + 12));
+      const activeBtn = stripEl.querySelector(`.iiif-thumb-btn[data-page-idx="${activeIdx}"]`);
+      if (activeBtn) {
+        stripEl.scrollLeft = Math.max(0, activeBtn.offsetLeft - 8);
+      }
+    };
+
     const initInfiniteStrip = () => {
       if (!hasIiif || !stripEl) return;
       stripEl.innerHTML = '';
@@ -16961,9 +17662,18 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       stripMoreBtn = null;
 
       stripEl.addEventListener('click', (e) => {
+        if (e.target.closest('[data-ocr-strip-clear]')) {
+          clearOcrSearch({ focusInput: false });
+          return;
+        }
         const thumbBtn = e.target.closest('.iiif-thumb-btn');
         if (thumbBtn) {
-          loadPage(Number(thumbBtn.dataset.pageIdx));
+          const targetIdx = Number(thumbBtn.dataset.pageIdx);
+          if (ocrSearchQuery && ocrSearchResult.pageMap.has(targetIdx + 1)) {
+            pendingOcrSearchFocusCanvas = targetIdx + 1;
+            if (!ocrPaneOpen) setOcrPaneOpen(true, false);
+          }
+          loadPage(targetIdx);
           return;
         }
         if (e.target.closest('#iiif-more-btn')) {
@@ -16986,7 +17696,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
       // Horizontal infinite scroll: auto-append next 24 thumbnails before user hits the end
       const maybeLoadMoreThumbs = () => {
-        if (destroyed || renderedThumbs >= iiifTotal) return;
+        if (destroyed || ocrSearchFilterActive || renderedThumbs >= iiifTotal) return;
         if (stripEl.scrollLeft + stripEl.clientWidth >= stripEl.scrollWidth - 380) {
           ensureStripCovers(renderedThumbs + 24);
         }
@@ -16996,7 +17706,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (typeof IntersectionObserver !== 'undefined') {
         stripObserver = new IntersectionObserver(
           (entries) => {
-            if (destroyed || renderedThumbs >= iiifTotal) return;
+            if (destroyed || ocrSearchFilterActive || renderedThumbs >= iiifTotal) return;
             if (entries.some((en) => en.isIntersecting)) {
               ensureStripCovers(renderedThumbs + 24);
             }
@@ -17442,6 +18152,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           ? 'Show the machine-read (OCR) text of this page beside the scan'
           : 'This page has no OCR text yet. Open the text pane to jump to pages that do.';
       if (ocrCopyBtn) ocrCopyBtn.classList.toggle('is-hidden', !(available && ocrPaneOpen));
+      if (ocrSearchWrapEl) ocrSearchWrapEl.classList.toggle('is-hidden', !available);
       const showPartialNav = available && ocrPaneOpen && ocrIsPartialBook();
       if (ocrPrevBtn) ocrPrevBtn.classList.toggle('is-shown', showPartialNav);
       if (ocrNextBtn) ocrNextBtn.classList.toggle('is-shown', showPartialNav);
@@ -18124,6 +18835,54 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       ocrPaneEl.classList.remove('is-loading');
     };
 
+    const formatOcrLineWithSearch = (lineText, ranges) => {
+      if (!ranges || !ranges.length) return formatScriptHtml(lineText);
+      let out = '';
+      let pos = 0;
+      for (let i = 0; i < ranges.length; i++) {
+        const start = ranges[i][0];
+        const end = ranges[i][1];
+        if (start > pos) out += formatScriptHtml(lineText.slice(pos, start));
+        out += `<mark class="ocr-search-hit">${formatScriptHtml(lineText.slice(start, end))}</mark>`;
+        pos = end;
+      }
+      if (pos < lineText.length) out += formatScriptHtml(lineText.slice(pos));
+      return out;
+    };
+
+    const applyOcrSearchHighlightsToPage = (autoFocusFirst = false) => {
+      if (!ocrPageData || !ocrLinesEl) return;
+      const hitInfo = ocrSearchQuery
+        ? P.findOcrLineMatchRanges(ocrPageData.lines, ocrSearchQuery)
+        : { byLineId: new Map(), firstLineId: '', hitCount: 0 };
+      const lineById = new Map();
+      for (let i = 0; i < ocrPageData.lines.length; i++) {
+        lineById.set(ocrPageData.lines[i].id, ocrPageData.lines[i]);
+      }
+      ocrLinesEl.querySelectorAll('.ocr-line').forEach((el) => {
+        const lid = el.dataset.line || '';
+        const ln = lineById.get(lid);
+        if (!ln) return;
+        const ranges = hitInfo.byLineId.get(lid) || null;
+        el.classList.toggle('has-search-hit', Boolean(ranges && ranges.length));
+        el.innerHTML = formatOcrLineWithSearch(ln.text, ranges);
+      });
+      if (
+        autoFocusFirst &&
+        hitInfo.firstLineId &&
+        pendingDeepOcrLineIdx < 0 &&
+        !(pendingDeepOcrSel && pendingDeepOcrSel.lineIdx >= 0)
+      ) {
+        if (ocrSelectedLineId !== hitInfo.firstLineId) {
+          selectOcrLine(hitInfo.firstLineId, 'text');
+        } else {
+          const selEl = ocrLineEl(hitInfo.firstLineId);
+          const selLn = ocrLineById(hitInfo.firstLineId);
+          if (selEl && selLn) scrollScanToOcrLine(selLn, selEl);
+        }
+      }
+    };
+
     const renderOcrPage = (data, canvas) => {
       endOcrLoading();
       hideCharPopover();
@@ -18132,6 +18891,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       ocrPageData = data;
       ocrPageCanvas = canvas;
       clearRetrievalError({ itemId, source: OCR_ERROR_SOURCE });
+      const searchHits = ocrSearchQuery
+        ? P.findOcrLineMatchRanges(data.lines, ocrSearchQuery)
+        : { byLineId: new Map(), firstLineId: '', hitCount: 0 };
       let html = '';
       for (let r = 0; r < data.regions.length; r++) {
         const reg = data.regions[r];
@@ -18142,7 +18904,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           const tip = `${OCR_SOURCE_LABELS[line.src] || line.src || 'Machine-read text'}${
             line.uncertain ? ' · uncertain reading' : ''
           }`;
-          html += `<span class="ocr-line${line.uncertain ? ' is-uncertain' : ''}" data-line="${escapeHtml(line.id)}" title="${escapeHtml(tip)}">${formatScriptHtml(line.text)}</span>`;
+          const ranges = searchHits.byLineId.get(line.id) || null;
+          html += `<span class="ocr-line${line.uncertain ? ' is-uncertain' : ''}${
+            ranges && ranges.length ? ' has-search-hit' : ''
+          }" data-line="${escapeHtml(line.id)}" title="${escapeHtml(tip)}">${formatOcrLineWithSearch(
+            line.text,
+            ranges
+          )}</span>`;
         }
         html += '</div>';
       }
@@ -18167,10 +18935,25 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           });
         });
       }
+      const shouldFocusSearchHit =
+        Boolean(ocrSearchQuery) &&
+        Boolean(searchHits.firstLineId) &&
+        pendingOcrSearchFocusCanvas === canvas;
+      if (shouldFocusSearchHit) pendingOcrSearchFocusCanvas = 0;
       requestAnimationFrame(() => {
         if (!destroyed) {
           renderAnnotations();
           maybeApplyPendingDeepOcrState();
+          if (
+            shouldFocusSearchHit &&
+            ocrPageCanvas === canvas &&
+            pendingDeepOcrLineIdx < 0 &&
+            !(pendingDeepOcrSel && pendingDeepOcrSel.lineIdx >= 0) &&
+            ocrSelectedLineId !== searchHits.firstLineId
+          ) {
+            if (displayedIdx + 1 !== canvas) pendingOcrSearchAlignCanvas = canvas;
+            selectOcrLine(searchHits.firstLineId, 'text');
+          }
         }
       });
     };
@@ -18437,6 +19220,257 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       showViewerToast(`Text of page ${ocrPageCanvas} copied`);
     });
 
+    // ---- Whole-document OCR search (with Mozhi 2 input + filtered carousel) ----
+    let ocrSearchMozhi = null;
+    const syncOcrSearchPlaceholder = (forcedMozhiOn) => {
+      if (!ocrSearchInputEl) return;
+      const mozhiOn =
+        typeof forcedMozhiOn === 'boolean'
+          ? forcedMozhiOn
+          : Boolean(ocrSearchMozhi && ocrSearchMozhi.isEnabled());
+      ocrSearchInputEl.placeholder = mozhiOn
+        ? 'Search OCR (Mozhi 2: nyuuttan → ന്യൂട്ടൻ)…'
+        : 'Search document OCR…';
+    };
+
+    ocrSearchMozhi = bindMozhiToggle({
+      input: ocrSearchInputEl,
+      btn: ocrSearchMozhiBtn,
+      storageKey: STORAGE_KEY_MOZHI_OCR_SEARCH,
+      eagerIfEnabled: false,
+      onToggle: (on) => syncOcrSearchPlaceholder(on),
+      onError: () => showViewerToast('Could not load Mozhi 2 engine (check internet connection)'),
+    });
+    syncOcrSearchPlaceholder();
+
+    syncOcrSearchMeta = () => {
+      if (!ocrSearchMetaEl || !ocrSearchNavEl) return;
+      if (ocrSearchClearEl) {
+        ocrSearchClearEl.classList.toggle('is-hidden', !(ocrSearchInputEl && ocrSearchInputEl.value));
+      }
+      if (!ocrSearchQuery) {
+        ocrSearchMetaEl.classList.add('is-hidden');
+        ocrSearchMetaEl.classList.remove('is-empty');
+        ocrSearchMetaEl.textContent = '';
+        ocrSearchNavEl.classList.add('is-hidden');
+        if (ocrMatchPrevBtn) ocrMatchPrevBtn.disabled = true;
+        if (ocrMatchNextBtn) ocrMatchNextBtn.disabled = true;
+        return;
+      }
+      if (ocrSearchState === 'loading') {
+        ocrSearchMetaEl.classList.remove('is-hidden', 'is-empty');
+        ocrSearchMetaEl.textContent = 'Searching OCR…';
+        ocrSearchNavEl.classList.add('is-hidden');
+        return;
+      }
+      if (ocrSearchState === 'error') {
+        ocrSearchMetaEl.classList.remove('is-hidden');
+        ocrSearchMetaEl.classList.add('is-empty');
+        ocrSearchMetaEl.textContent = 'OCR search failed';
+        ocrSearchNavEl.classList.add('is-hidden');
+        return;
+      }
+      const matches = ocrSearchResult.matches || [];
+      const curCanvas = activeIdx + 1;
+      const posIdx = matches.findIndex((m) => m.canvas === curCanvas);
+      ocrSearchMetaEl.classList.remove('is-hidden');
+      ocrSearchMetaEl.classList.toggle('is-empty', matches.length === 0);
+      if (!matches.length) {
+        ocrSearchMetaEl.textContent = '0 matches';
+        ocrSearchNavEl.classList.add('is-hidden');
+        if (ocrMatchPrevBtn) ocrMatchPrevBtn.disabled = true;
+        if (ocrMatchNextBtn) ocrMatchNextBtn.disabled = true;
+      } else {
+        const pgLbl = matches.length === 1 ? '1 p' : `${matches.length} pp`;
+        const hitLbl = ocrSearchResult.totalHits === 1 ? '1 hit' : `${ocrSearchResult.totalHits} hits`;
+        ocrSearchMetaEl.textContent =
+          posIdx >= 0 ? `${posIdx + 1}/${matches.length} pp · ${hitLbl}` : `${pgLbl} · ${hitLbl}`;
+        ocrSearchNavEl.classList.toggle('is-hidden', matches.length <= 1);
+        if (ocrMatchPrevBtn) ocrMatchPrevBtn.disabled = matches.length <= 1;
+        if (ocrMatchNextBtn) ocrMatchNextBtn.disabled = matches.length <= 1;
+      }
+    };
+
+    const jumpToOcrMatchCanvas = (canvas) => {
+      if (!(canvas >= 1) || canvas > iiifTotal) return;
+      pendingOcrSearchFocusCanvas = canvas;
+      if (!ocrPaneOpen) setOcrPaneOpen(true, false);
+      if (activeIdx === canvas - 1) {
+        if (ocrPageData && ocrPageCanvas === canvas) {
+          pendingOcrSearchFocusCanvas = 0;
+          applyOcrSearchHighlightsToPage(true);
+        } else {
+          syncOcrPage();
+        }
+      } else {
+        loadPage(canvas - 1);
+      }
+    };
+
+    const stepOcrMatchPage = (delta) => {
+      const matches = ocrSearchResult.matches || [];
+      if (!matches.length) return;
+      const curCanvas = activeIdx + 1;
+      let pos = matches.findIndex((m) => m.canvas === curCanvas);
+      if (pos < 0) {
+        if (delta >= 0) {
+          pos = matches.findIndex((m) => m.canvas > curCanvas);
+          if (pos < 0) pos = 0;
+        } else {
+          for (let i = matches.length - 1; i >= 0; i--) {
+            if (matches[i].canvas < curCanvas) {
+              pos = i;
+              break;
+            }
+          }
+          if (pos < 0) pos = matches.length - 1;
+        }
+      } else {
+        pos = (pos + delta + matches.length) % matches.length;
+      }
+      jumpToOcrMatchCanvas(matches[pos].canvas);
+    };
+
+    clearOcrSearch = ({ focusInput = false } = {}) => {
+      clearTimeout(ocrSearchTimer);
+      ocrSearchSeq++;
+      ocrSearchQuery = '';
+      ocrSearchState = 'idle';
+      ocrSearchResult = { query: '', matches: [], totalHits: 0, pageMap: new Map() };
+      pendingOcrSearchFocusCanvas = 0;
+      pendingOcrSearchAlignCanvas = 0;
+      if (ocrSearchInputEl) ocrSearchInputEl.value = '';
+      if (ocrSearchMozhi) ocrSearchMozhi.reset();
+      restoreFullStrip();
+      applyOcrSearchHighlightsToPage(false);
+      syncOcrSearchMeta();
+      if (focusInput && ocrSearchInputEl) ocrSearchInputEl.focus();
+    };
+
+    const runOcrBookSearch = async (rawVal, { jumpIfOffMatch = true } = {}) => {
+      const cleaned = String(rawVal || '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!cleaned) {
+        clearOcrSearch({ focusInput: false });
+        return;
+      }
+      if (!ocrCorpusItem || mode !== 'iiif') return;
+      const mySeq = ++ocrSearchSeq;
+      ocrSearchQuery = cleaned;
+      if (!ocrBookFullTextCache.has(ocrCorpusItem)) {
+        ocrSearchState = 'loading';
+        syncOcrSearchMeta();
+      }
+      try {
+        const book = ocrBook || (await loadOcrBook(ocrCorpusItem));
+        if (destroyed || mySeq !== ocrSearchSeq) return;
+        if (!ocrBook) {
+          ocrBook = book;
+          syncThumbOcrBadges();
+        }
+        const fullPages = await loadOcrBookFullText(ocrCorpusItem, book);
+        if (destroyed || mySeq !== ocrSearchSeq) return;
+        const rawRes = P.searchOcrBookPages(fullPages, cleaned);
+        // Restrict matches to valid IIIF canvases of this viewer
+        const validMatches = rawRes.matches.filter((m) => m.canvas >= 1 && m.canvas <= iiifTotal);
+        const pageMap = new Map();
+        let totalHits = 0;
+        for (let i = 0; i < validMatches.length; i++) {
+          pageMap.set(validMatches[i].canvas, validMatches[i]);
+          totalHits += validMatches[i].hits;
+        }
+        ocrSearchResult = { query: cleaned, matches: validMatches, totalHits, pageMap };
+        ocrSearchState = 'ready';
+        renderFilteredStrip(validMatches, cleaned);
+        syncOcrSearchMeta();
+
+        const curCanvas = activeIdx + 1;
+        if (validMatches.length > 0) {
+          if (pageMap.has(curCanvas)) {
+            pendingOcrSearchFocusCanvas = curCanvas;
+            if (!ocrPaneOpen) setOcrPaneOpen(true, false);
+            if (ocrPageData && ocrPageCanvas === curCanvas) {
+              pendingOcrSearchFocusCanvas = 0;
+              applyOcrSearchHighlightsToPage(true);
+            }
+          } else if (jumpIfOffMatch) {
+            const nextMatch = validMatches.find((m) => m.canvas >= curCanvas) || validMatches[0];
+            jumpToOcrMatchCanvas(nextMatch.canvas);
+          }
+        } else {
+          applyOcrSearchHighlightsToPage(false);
+        }
+      } catch (_) {
+        if (destroyed || mySeq !== ocrSearchSeq) return;
+        ocrSearchState = 'error';
+        syncOcrSearchMeta();
+      }
+    };
+
+    if (ocrSearchInputEl) {
+      const scheduleOcrSearch = () => {
+        if (ocrSearchClearEl) {
+          ocrSearchClearEl.classList.toggle('is-hidden', !ocrSearchInputEl.value);
+        }
+        clearTimeout(ocrSearchTimer);
+        const rawVal = ocrSearchInputEl.value;
+        if (!String(rawVal || '').trim()) {
+          clearOcrSearch({ focusInput: false });
+          return;
+        }
+        // Pre-warm Mozhi engine if enabled on first focus/typing
+        if (ocrSearchMozhi && ocrSearchMozhi.isEnabled()) ocrSearchMozhi.ensureLoaded();
+        ocrSearchTimer = setTimeout(() => {
+          if (!destroyed) runOcrBookSearch(ocrSearchInputEl.value, { jumpIfOffMatch: true });
+        }, 180);
+      };
+      ocrSearchInputEl.addEventListener('focus', () => {
+        if (ocrSearchMozhi && ocrSearchMozhi.isEnabled()) ocrSearchMozhi.ensureLoaded();
+        // Pre-warm book TEI cache on focus so first search feels instantaneous
+        if (ocrCorpusItem && !ocrBookFullTextCache.has(ocrCorpusItem)) {
+          loadOcrBookFullText(ocrCorpusItem, ocrBook).catch(() => {});
+        }
+      });
+      ocrSearchInputEl.addEventListener('input', scheduleOcrSearch);
+      ocrSearchInputEl.addEventListener('compositionend', scheduleOcrSearch);
+      ocrSearchInputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          e.stopPropagation();
+          clearTimeout(ocrSearchTimer);
+          const curVal = String(ocrSearchInputEl.value || '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (!curVal) {
+            clearOcrSearch({ focusInput: false });
+            return;
+          }
+          if (ocrSearchState === 'ready' && ocrSearchQuery === curVal && ocrSearchResult.matches.length) {
+            stepOcrMatchPage(e.shiftKey ? -1 : 1);
+          } else {
+            runOcrBookSearch(curVal, { jumpIfOffMatch: true });
+          }
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          if (ocrSearchInputEl.value || ocrSearchQuery) {
+            clearOcrSearch({ focusInput: false });
+          }
+          ocrSearchInputEl.blur();
+        }
+      });
+    }
+    if (ocrSearchClearEl) {
+      ocrSearchClearEl.addEventListener('click', () => clearOcrSearch({ focusInput: true }));
+    }
+    if (ocrMatchPrevBtn) {
+      ocrMatchPrevBtn.addEventListener('click', () => stepOcrMatchPage(-1));
+    }
+    if (ocrMatchNextBtn) {
+      ocrMatchNextBtn.addEventListener('click', () => stepOcrMatchPage(1));
+    }
+
     ocrBodyEl.addEventListener('pointerdown', (e) => {
       if (activeTool !== 'pan') return;
       if (selectedAnnotIdx >= 0 && !(e.target.closest && e.target.closest('.annot-mark, .annot-handle'))) {
@@ -18551,6 +19585,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           hideCharPopover();
           return true;
         }
+        if (ocrSearchQuery) {
+          clearOcrSearch({ focusInput: false });
+          return true;
+        }
         if (activeTool !== 'pan') {
           setActiveTool('pan');
           return true;
@@ -18569,6 +19607,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (popDragCancel) popDragCancel();
         closeTextEditor();
         annotMozhi.detach();
+        if (ocrSearchMozhi) ocrSearchMozhi.detach();
+        clearTimeout(ocrSearchTimer);
         window.removeEventListener('pagehide', persistBookView);
         document.removeEventListener('selectionchange', onSelectionChange);
         if (modalScrollEl) modalScrollEl.removeEventListener('scroll', onModalScroll);
