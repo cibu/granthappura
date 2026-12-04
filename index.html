@@ -2455,7 +2455,7 @@ html[data-theme="dark"] .series-run-row:hover {
 
 .item-modal {
   width: min(860px, 100%);
-  max-height: 92vh;
+  max-height: 94vh;
   background: var(--white);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
@@ -2463,12 +2463,11 @@ html[data-theme="dark"] .series-run-row:hover {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: width 0.16s ease, max-height 0.16s ease;
 }
 
 .item-modal.is-expanded {
   width: min(1280px, 96vw);
-  max-height: 95vh;
+  max-height: 96vh;
 }
 
 .modal-full-span {
@@ -2480,23 +2479,51 @@ html[data-theme="dark"] .series-run-row:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 16px;
+  gap: 12px;
+  padding: 8px 14px;
   border-bottom: 1px solid var(--line);
   background: var(--tint);
   flex-shrink: 0;
 }
 
+.modal-bar-left {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
 .modal-eyebrow {
   font-family: var(--font-title);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--teal-d);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.modal-bar-sep {
+  color: var(--mute);
+  flex-shrink: 0;
+}
+
+.modal-bar-title {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .modal-bar-right {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .modal-nav {
@@ -2564,49 +2591,186 @@ html[data-theme="dark"] .series-run-row:hover {
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  padding: 18px 20px 22px;
+  padding: 12px 16px 18px;
 }
 
 .modal-layout {
-  display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .modal-layout > * {
   min-width: 0;
 }
 
-.modal-cover-wrap {
+.modal-hero-strip {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-cover-wrap {
+  flex: 0 0 56px;
+  width: 56px;
+}
+
+.modal-cover-link {
+  display: block;
 }
 
 .modal-cover {
-  width: 100%;
+  width: 56px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--tint);
   display: block;
 }
 
+.modal-cover-fallback {
+  width: 56px;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--tint);
+  color: var(--soft);
+  font-size: 9.5px;
+  line-height: 1.25;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.modal-header-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
 .modal-title {
-  margin: 0 0 6px;
+  margin: 0;
   font-family: var(--font-title);
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 600;
-  line-height: 1.28;
+  line-height: 1.25;
   color: var(--ink);
 }
 
 .modal-alt-title {
-  margin: -2px 0 10px;
+  margin: 0;
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 13px;
   font-style: italic;
-  line-height: 1.4;
+  line-height: 1.35;
+  color: var(--soft);
+}
+
+.modal-hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 7px;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.modal-hero-year {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.modal-hero-dot {
+  color: var(--mute);
+}
+
+.modal-hero-authors {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.modal-hero-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 2px;
+}
+
+.modal-details-toggle {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.modal-details-toggle.is-open {
+  border-color: var(--teal);
+  background: var(--teal-l);
+  color: var(--teal-d);
+}
+
+.modal-details-dot {
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  vertical-align: 1px;
+  border-radius: 50%;
+  background: var(--saff);
+  display: inline-block;
+}
+
+#modal-viewer-slot .doc-viewer-section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.modal-details-panel {
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--tint) 36%, var(--white));
+}
+
+html[data-theme="dark"] .modal-details-panel {
+  background: #121c2c;
+}
+
+.modal-details-panel .modal-meta-grid {
+  border-top: none;
+  padding-top: 2px;
+}
+
+.modal-details-panel.is-hidden {
+  display: none;
+}
+
+.modal-viewer-skeleton {
+  min-height: 360px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--tint) 42%, var(--paper));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
   color: var(--soft);
 }
 
@@ -2848,40 +3012,46 @@ html[data-theme="dark"] .modal-abstract {
   overflow: hidden;
 }
 
-.doc-viewer-head {
-  display: flex;
+.doc-fs-head {
+  display: none;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
 }
 
-.doc-viewer-head .modal-section-title {
-  margin: 0;
-}
-
-.doc-head-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.doc-fs-head-title {
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .doc-mode-switch {
   display: inline-flex;
-  background: var(--tint);
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 2px;
+  padding: 1px;
+  height: 26px;
+  align-items: center;
 }
 
 .doc-mode-btn {
   border: 0;
   background: transparent;
   color: var(--soft);
-  padding: 2px 10px;
+  padding: 0 8px;
+  height: 22px;
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   border-radius: 2px;
   cursor: pointer;
@@ -2893,25 +3063,23 @@ html[data-theme="dark"] .modal-abstract {
   box-shadow: 0 1px 2px rgba(27, 42, 65, 0.08);
 }
 
-.doc-expand-btn,
 .doc-fs-btn,
 .doc-link-btn {
   border: 1px solid var(--line);
   background: var(--white);
   color: var(--ink);
   height: 26px;
-  padding: 0 9px;
+  padding: 0 8px;
   border-radius: var(--radius);
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 11.5px;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
-.doc-expand-btn:hover,
 .doc-fs-btn:hover,
 .doc-link-btn:hover {
   border-color: var(--teal);
@@ -2920,7 +3088,7 @@ html[data-theme="dark"] .modal-abstract {
 }
 
 .doc-link-btn {
-  min-width: 108px;
+  min-width: 88px;
   justify-content: center;
 }
 
@@ -2934,7 +3102,7 @@ html[data-theme="dark"] .modal-abstract {
 .doc-link-count {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
+  font-size: 10.5px;
   padding: 0 4px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--red) 14%, transparent);
@@ -2949,11 +3117,106 @@ html[data-theme="dark"] .modal-abstract {
   font-weight: 700;
 }
 
-.doc-fs-title {
+.doc-annot-toggle {
+  position: relative;
+}
+
+.doc-annot-badge {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--saff) 24%, transparent);
+  color: var(--saff-d);
+  line-height: 1.4;
+}
+
+.doc-annot-toggle.is-active .doc-annot-badge {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.doc-annot-badge.is-hidden {
   display: none;
-  font-family: var(--font-body);
-  font-weight: 400;
+}
+
+.doc-more-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.doc-more-btn {
+  position: relative;
+  min-width: 28px;
+  padding: 0 7px;
+  justify-content: center;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.doc-more-btn .suggest-error-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  margin-left: 0;
+  min-width: 15px;
+  height: 15px;
+  font-size: 9.5px;
+  padding: 0 3px;
+}
+
+.doc-more-btn .suggest-error-badge.is-hidden {
+  display: none;
+}
+
+.doc-more-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 40;
+  min-width: 186px;
+  padding: 4px;
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.doc-more-menu.is-hidden {
+  display: none;
+}
+
+.doc-more-item {
+  appearance: none;
+  border: none;
+  background: transparent;
   color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  text-align: left;
+  padding: 6px 9px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.doc-more-item:hover {
+  background: var(--teal-l);
+  color: var(--teal-d);
+}
+
+.doc-more-item.is-hidden {
+  display: none;
 }
 
 /* True Fullscreen Mode for BOTH Pages (IIIF) and PDF Views */
@@ -2969,7 +3232,7 @@ html[data-theme="dark"] .modal-abstract {
   width: 100vw;
   height: 100vh;
   margin: 0;
-  padding: 10px 14px 12px;
+  padding: 8px 14px 10px;
   border: none;
   background: var(--white);
   display: flex;
@@ -2978,21 +3241,9 @@ html[data-theme="dark"] .modal-abstract {
   overflow: hidden;
 }
 
-.doc-viewer-section.is-fullscreen .doc-fs-title,
-.doc-viewer-section:fullscreen .doc-fs-title {
-  display: inline;
-}
-
-.doc-viewer-section.is-fullscreen .doc-expand-btn,
-.doc-viewer-section:fullscreen .doc-expand-btn {
-  display: none;
-}
-
-.doc-viewer-section.is-fullscreen .doc-viewer-head,
-.doc-viewer-section:fullscreen .doc-viewer-head {
-  flex-shrink: 0;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--line);
+.doc-viewer-section.is-fullscreen .doc-fs-head,
+.doc-viewer-section:fullscreen .doc-fs-head {
+  display: flex;
 }
 
 .doc-viewer-section.is-fullscreen .doc-iiif-pane,
@@ -3023,6 +3274,8 @@ html[data-theme="dark"] .modal-abstract {
 
 .doc-viewer-section.is-fullscreen .iiif-zoom-bar,
 .doc-viewer-section:fullscreen .iiif-zoom-bar,
+.doc-viewer-section.is-fullscreen .doc-ocr-search-bar,
+.doc-viewer-section:fullscreen .doc-ocr-search-bar,
 .doc-viewer-section.is-fullscreen .doc-annot-bar,
 .doc-viewer-section:fullscreen .doc-annot-bar {
   flex-shrink: 0;
@@ -3061,7 +3314,7 @@ html[data-theme="dark"] .modal-abstract {
   flex-shrink: 0;
 }
 
-/* Annotation toolbar inside Document Viewer */
+/* Contextual Annotation drawer inside Document Viewer (hidden during passive reading) */
 .doc-annot-bar {
   display: flex;
   align-items: center;
@@ -3071,6 +3324,14 @@ html[data-theme="dark"] .modal-abstract {
   padding: 5px 10px;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
+}
+
+.doc-annot-bar.is-hidden {
+  display: none;
+}
+
+.doc-tool-btn.is-hidden {
+  display: none;
 }
 
 .doc-annot-tools,
@@ -3143,11 +3404,18 @@ html[data-theme="dark"] .modal-abstract {
   box-shadow: 0 0 0 2px var(--ink);
 }
 
+.doc-color-btn[data-annot-color="k"] {
+  --swatch: #1b2a41;
+}
+
+html[data-theme="dark"] .doc-color-btn[data-annot-color="k"] {
+  --swatch: #cbd5e1;
+}
+
 .doc-annot-hint {
   font-size: 11.5px;
   color: var(--mute);
   font-family: var(--font-body);
-  min-width: 110px;
 }
 
 .doc-page-surface {
@@ -3879,10 +4147,18 @@ html[data-theme="dark"] .modal-abstract {
 
 .ocr-char-pop-title {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
   min-width: 0;
   font-size: 12.5px;
+}
+
+.ocr-char-pop-grip {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--mute);
+  letter-spacing: -1px;
+  flex-shrink: 0;
 }
 
 .ocr-char-pop-sample {
@@ -4271,21 +4547,49 @@ html[data-theme="dark"] .modal-abstract {
 }
 
 .iiif-zoom-bar {
+  position: relative;
+  z-index: 6;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px 8px;
   padding: 6px 10px;
   background: var(--tint);
   border-bottom: 1px solid var(--line);
+}
+
+.doc-viewer-section.is-native-pdf .iiif-zoom-nav,
+.doc-viewer-section.is-native-pdf .doc-zoom-controls,
+.doc-viewer-section.is-native-pdf .doc-bar-ocr-group,
+.doc-viewer-section.is-native-pdf .doc-annot-toggle,
+.doc-viewer-section.is-native-pdf .doc-ocr-search-wrap,
+.doc-viewer-section.is-native-pdf .doc-annot-bar {
+  display: none;
+}
+
+.doc-bar-nav-group,
+.doc-bar-tools-group,
+.doc-bar-ocr-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.doc-bar-tools-group {
+  margin-left: auto;
+}
+
+.doc-bar-ocr-group {
+  gap: 4px;
 }
 
 .iiif-zoom-nav,
 .doc-zoom-controls {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .doc-page-jump {
@@ -4344,14 +4648,15 @@ html[data-theme="dark"] .modal-abstract {
   gap: 8px;
 }
 
-/* Whole-document OCR search bar (inline inside .iiif-zoom-bar, zero extra vertical row on desktop) */
+/* Collapsible whole-document OCR search strip (revealed via Find toggle in primary bar) */
 .doc-ocr-search-wrap {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  flex: 1 1 240px;
-  max-width: 440px;
-  min-width: 190px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 5px 10px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
 
 .doc-ocr-search-wrap.is-hidden {
@@ -4362,14 +4667,27 @@ html[data-theme="dark"] .modal-abstract {
   display: flex;
   align-items: center;
   gap: 4px;
-  flex: 1 1 auto;
-  min-width: 0;
+  flex: 1 1 240px;
+  max-width: 460px;
+  min-width: 180px;
   height: 28px;
   padding: 0 3px 0 7px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--white);
   transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.doc-ocr-search-close {
+  margin-left: auto;
+  width: 24px;
+  padding: 0;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.iiif-strip.is-user-hidden {
+  display: none;
 }
 
 .doc-ocr-search-box:focus-within {
@@ -5348,18 +5666,21 @@ html[data-theme="dark"] .blog-card {
     border-bottom: none;
   }
   .modal-scroll {
-    padding: 15px 15px calc(22px + env(safe-area-inset-bottom));
+    padding: 10px 12px calc(18px + env(safe-area-inset-bottom));
   }
-  .modal-layout {
-    grid-template-columns: 1fr;
-    gap: 14px;
+  .modal-hero-strip {
+    gap: 10px;
   }
   .modal-cover-wrap {
-    max-width: 175px;
-    margin: 0 auto;
+    flex: 0 0 46px;
+    width: 46px;
+  }
+  .modal-cover,
+  .modal-cover-fallback {
+    width: 46px;
   }
   .modal-title {
-    font-size: 18px;
+    font-size: 16px;
   }
   .modal-meta-list {
     grid-template-columns: 112px 1fr;
@@ -5370,21 +5691,25 @@ html[data-theme="dark"] .blog-card {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px 12px;
   }
-  .doc-expand-btn {
-    display: none;
-  }
-  .doc-ocr-search-wrap {
-    order: 3;
-    flex: 1 0 100%;
-    max-width: 100%;
-  }
   .modal-actions {
-    flex-direction: column;
+    justify-content: flex-start;
+    margin-left: 0;
   }
-  .btn-primary-link,
+  .modal-actions .btn-primary-link,
   .modal-actions .btn-secondary {
-    width: 100%;
-    height: 40px;
+    height: 30px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .modal-bar-sep,
+  .modal-eyebrow {
+    font-size: 12px;
+  }
+  .modal-bar-title {
+    font-size: 12px;
+  }
+  .doc-bar-tools-group {
+    margin-left: 0;
   }
 }
 
@@ -5424,7 +5749,7 @@ html[data-theme="dark"] .blog-card {
 
 .correction-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: 19px;
   font-weight: 600;
   color: var(--ink);
@@ -5527,8 +5852,25 @@ html[data-theme="dark"] .blog-card {
   user-select: none;
 }
 
+.correction-api-details {
+  margin-top: -4px;
+}
+
+.correction-api-details summary {
+  font-size: 11.5px;
+  color: var(--soft);
+  cursor: pointer;
+  user-select: none;
+  list-style: disclosure-closed;
+}
+
+.correction-api-details[open] summary {
+  list-style: disclosure-open;
+  margin-bottom: 6px;
+}
+
 .correction-api-preview {
-  margin: -6px 0 0;
+  margin: 0;
   padding: 7px 10px;
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -5832,71 +6174,79 @@ html[data-theme="dark"] .blog-card {
 }
 
 .guide-shell {
-  display: grid;
-  grid-template-columns: 205px minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
 }
 
-.guide-nav {
-  border-right: 1px solid var(--line);
-  background: color-mix(in srgb, var(--tint) 42%, var(--paper));
-  padding: 16px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  overflow-y: auto;
-}
-
-.guide-nav-btn {
+.guide-tabs {
   display: flex;
   align-items: center;
-  gap: 9px;
-  width: 100%;
-  text-align: left;
-  padding: 8px 10px;
-  border: 1px solid transparent;
-  border-radius: 6px;
+  gap: 6px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--tint) 42%, var(--paper));
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.guide-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.guide-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: transparent;
   color: var(--soft);
   font-family: var(--font-body);
   font-size: 13px;
-  cursor: pointer;
-  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
-}
-
-.guide-nav-btn:hover {
-  background: var(--white);
-  color: var(--ink);
-}
-
-.guide-nav-btn.is-active {
-  background: var(--white);
-  color: var(--ink);
   font-weight: 600;
-  border-color: var(--line-strong);
-  box-shadow: 0 1px 2px rgba(27, 42, 65, 0.06);
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.guide-nav-num {
+.guide-tab-btn:hover {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.guide-tab-btn.is-active {
+  background: var(--teal);
+  color: #ffffff;
+  border-color: var(--teal);
+}
+
+.guide-tab-num {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--teal-d);
-  min-width: 18px;
+  opacity: 0.8;
 }
 
 .guide-body {
-  padding: 22px 26px 32px;
+  padding: 20px 24px 28px;
   overflow-y: auto;
-  scroll-behavior: smooth;
   position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.guide-tab-panel.is-hidden {
+  display: none;
 }
 
 .guide-hero {
-  padding-bottom: 18px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .guide-hero-kicker {
@@ -5907,9 +6257,9 @@ html[data-theme="dark"] .blog-card {
 }
 
 .guide-hero-title {
-  margin: 0 0 8px;
-  font-family: var(--font-display);
-  font-size: 26px;
+  margin: 0 0 6px;
+  font-family: var(--font-title);
+  font-size: 24px;
   font-weight: 600;
   color: var(--ink);
   line-height: 1.2;
@@ -5917,21 +6267,21 @@ html[data-theme="dark"] .blog-card {
 
 .guide-hero-lead {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 13.5px;
+  line-height: 1.58;
   color: var(--soft);
 }
 
 .guide-section {
-  padding-bottom: 24px;
-  margin-bottom: 24px;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
   border-bottom: 1px solid var(--line);
 }
 
 .guide-section:last-child {
   border-bottom: none;
   margin-bottom: 0;
-  padding-bottom: 6px;
+  padding-bottom: 4px;
 }
 
 .guide-sec-head {
@@ -5960,7 +6310,7 @@ html[data-theme="dark"] .blog-card {
 
 .guide-sec-title {
   margin: 0 0 3px;
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: 18px;
   font-weight: 600;
   color: var(--ink);
@@ -6287,13 +6637,30 @@ html[data-theme="dark"] .blog-card {
 }
 
 .guide-offline-note {
-  padding: 12px 14px;
+  padding: 13px 15px;
   border-radius: 8px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--saff) 11%, var(--paper));
   font-size: 13px;
   line-height: 1.55;
   color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-offline-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.guide-download-btn {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  cursor: pointer;
 }
 
 @media (max-width: 760px) {
@@ -6303,21 +6670,11 @@ html[data-theme="dark"] .blog-card {
   .guide-kbd-hint {
     display: none;
   }
-  .guide-shell {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-  .guide-nav {
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-    flex-direction: row;
-    overflow-x: auto;
+  .guide-tabs {
     padding: 8px 10px;
     gap: 6px;
   }
-  .guide-nav-btn {
-    width: auto;
-    white-space: nowrap;
+  .guide-tab-btn {
     padding: 6px 10px;
     font-size: 12px;
   }
@@ -6620,7 +6977,11 @@ html[data-theme="dark"] .blog-card {
     <div class="item-modal">
       <div class="panel-stripe stripe-teal" aria-hidden="true"></div>
       <div class="modal-bar">
-        <span class="modal-eyebrow" id="modal-eyebrow">Archive Record</span>
+        <div class="modal-bar-left">
+          <span class="modal-eyebrow" id="modal-eyebrow">Archive Record</span>
+          <span class="modal-bar-sep" aria-hidden="true">·</span>
+          <span class="modal-bar-title" id="modal-bar-title"></span>
+        </div>
         <div class="modal-bar-right">
           <div class="modal-nav" id="modal-nav">
             <button type="button" id="modal-prev" class="modal-nav-btn" title="Previous record (←)" aria-label="Previous record">‹</button>
@@ -10051,6 +10412,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
   let resetSearchMozhi = null;
   const elModalBackdrop = document.getElementById('item-modal-backdrop');
   const elModalEyebrow = document.getElementById('modal-eyebrow');
+  const elModalBarTitle = document.getElementById('modal-bar-title');
   const elModalNav = document.getElementById('modal-nav');
   const elModalPrev = document.getElementById('modal-prev');
   const elModalNext = document.getElementById('modal-next');
@@ -10334,11 +10696,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     }
     const viewerBtn = document.getElementById('doc-suggest-btn');
     if (viewerBtn) {
-      viewerBtn.innerHTML = `✎ Suggest correction${badgeHtml}`;
+      viewerBtn.innerHTML = `<span>✎ Suggest correction</span>${badgeHtml}`;
       viewerBtn.title =
         count > 0
           ? `Report ${count} captured retrieval ${count === 1 ? 'error' : 'errors'} or scan issue on gpura.org`
           : 'Report a scan or metadata issue on gpura.org';
+    }
+    const moreBadge = document.getElementById('doc-more-err-badge');
+    if (moreBadge) {
+      moreBadge.textContent = count > 0 ? String(count) : '';
+      moreBadge.classList.toggle('is-hidden', count === 0);
     }
   }
 
@@ -15332,7 +15699,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             padBottom: resumeView.ocrAlignPadBottom || 0,
           }
         : null;
-    let userChoseModalSize = Boolean(resumeView && resumeView.expanded === false);
+    let ocrSearchOpen = false;
+    let annotDrawerOpen = false;
+    let stripUserHidden = false;
 
     // Shared normalized annotations across all pages of this item (scan and OCR text)
     const annotations = Array.isArray(deepLink && deepLink.annotations)
@@ -15390,40 +15759,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     container.innerHTML = `
       <div class="modal-section doc-viewer-section" id="doc-viewer-section">
-        <div class="doc-viewer-head">
-          <h3 class="modal-section-title">
-            Document Viewer
-            <span class="iiif-count-note" id="doc-count-note">${initialCountLabel}</span>
-            <span class="doc-fs-title"> · ${formatScriptHtml(itemTitle)}</span>
-          </h3>
-          <div class="doc-head-controls">
-            ${
-              hasIiif && hasPdf
-                ? `<div class="doc-mode-switch" role="group" aria-label="Viewer mode">
-                     <button type="button" class="doc-mode-btn${mode === 'iiif' ? ' is-active' : ''}" data-doc-mode="iiif">Pages</button>
-                     <button type="button" class="doc-mode-btn${mode === 'pdf' ? ' is-active' : ''}" data-doc-mode="pdf">PDF</button>
-                   </div>`
-                : ''
-            }
-            <button type="button" class="doc-link-btn" id="doc-permalink-btn" title="Copy permalink to this exact page, zoom, view, and annotations">
-              <span id="doc-permalink-label">🔗 Permalink</span>
-              <span class="doc-link-count is-hidden" id="doc-permalink-count"></span>
-            </button>
-            <button type="button" class="doc-link-btn doc-suggest-btn" id="doc-suggest-btn" title="Report a scan or metadata issue on gpura.org">
-              ✎ Suggest correction
-            </button>
-            <button type="button" class="doc-expand-btn" id="doc-expand-btn" title="Toggle wide modal layout">
-              ⤢ Expand
-            </button>
-            <button type="button" class="doc-fs-btn" id="doc-fullscreen-btn" title="Open viewer in fullscreen (Esc to exit)">
-              ⛶ Fullscreen
-            </button>
-          </div>
+        <div class="doc-fs-head">
+          <span class="doc-fs-head-title">${formatScriptHtml(itemTitle)} <span class="iiif-count-note" id="doc-count-note">${initialCountLabel}</span></span>
         </div>
 
-        <div class="doc-iiif-pane" id="doc-canvas-pane">
-          <div class="iiif-zoom-panel">
-            <div class="iiif-zoom-bar">
+        <div class="iiif-zoom-panel">
+          <div class="iiif-zoom-bar">
+            <div class="doc-bar-nav-group">
               <div class="iiif-zoom-nav">
                 <button type="button" class="modal-nav-btn" id="iiif-prev" aria-label="Previous page">‹</button>
                 <span class="doc-page-jump">
@@ -15432,130 +15774,170 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
                 </span>
                 <button type="button" class="modal-nav-btn" id="iiif-next" aria-label="Next page">›</button>
               </div>
+              ${
+                hasIiif && hasPdf
+                  ? `<div class="doc-mode-switch" role="group" aria-label="Viewer mode">
+                       <button type="button" class="doc-mode-btn${mode === 'iiif' ? ' is-active' : ''}" data-doc-mode="iiif">Pages</button>
+                       <button type="button" class="doc-mode-btn${mode === 'pdf' ? ' is-active' : ''}" data-doc-mode="pdf">PDF</button>
+                     </div>`
+                  : ''
+              }
               <div class="doc-zoom-controls">
                 <button type="button" class="modal-nav-btn" id="doc-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
                 <span class="doc-zoom-readout" id="doc-zoom-readout">${zoomPct}%</span>
                 <button type="button" class="modal-nav-btn" id="doc-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
                 <button type="button" class="doc-fit-btn" id="doc-zoom-fit" title="Reset to fit width">Fit</button>
               </div>
-              <div class="doc-ocr-search-wrap is-hidden" id="doc-ocr-search-wrap" role="search" aria-label="Search OCR text across whole document">
-                <div class="doc-ocr-search-box">
-                  <svg class="doc-ocr-search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3" stroke-linecap="round"/></svg>
-                  <input type="search" id="doc-ocr-search-input" class="doc-ocr-search-input" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Search document OCR…" aria-label="Search OCR text across whole document" />
-                  <button type="button" id="doc-ocr-search-clear" class="doc-ocr-search-clear is-hidden" aria-label="Clear OCR search" title="Clear OCR search (Esc)">×</button>
-                  <button type="button" id="doc-ocr-search-mozhi" class="doc-ocr-search-mozhi" aria-pressed="false" title="Mozhi 2 Malayalam typing (e.g. nyuuttan → ന്യൂട്ടൻ, \word for English)">മ Mozhi</button>
-                </div>
-                <span class="doc-ocr-search-meta is-hidden" id="doc-ocr-search-meta" aria-live="polite"></span>
-                <div class="doc-ocr-search-nav is-hidden" id="doc-ocr-search-nav">
-                  <button type="button" class="modal-nav-btn doc-ocr-match-btn" id="doc-ocr-match-prev" disabled aria-label="Previous matching page" title="Previous matching page (Shift+Enter)">‹</button>
-                  <button type="button" class="modal-nav-btn doc-ocr-match-btn" id="doc-ocr-match-next" disabled aria-label="Next matching page" title="Next matching page (Enter)">›</button>
-                </div>
-              </div>
-              <div class="iiif-zoom-actions">
+            </div>
+
+            <div class="doc-bar-tools-group">
+              <div class="doc-bar-ocr-group">
                 <button type="button" class="doc-tool-btn doc-ocr-nav" id="doc-ocr-prev" disabled aria-label="Previous page with OCR text">‹</button>
                 <button type="button" class="doc-tool-btn doc-ocr-toggle is-unavailable" id="doc-ocr-toggle" aria-pressed="false" aria-hidden="true" tabindex="-1" title="Show the machine-read (OCR) text of this page beside the scan">OCR text</button>
                 <button type="button" class="doc-tool-btn doc-ocr-nav" id="doc-ocr-next" disabled aria-label="Next page with OCR text">›</button>
-                <button type="button" class="doc-link-inline-btn is-hidden" id="doc-native-pdf-btn" title="Switch to browser built-in PDF viewer (for PDF text search)">Browser PDF</button>
-              </div>
-            </div>
-
-            <div class="doc-annot-bar" id="doc-annot-bar" role="toolbar" aria-label="Page annotation tools">
-              <div class="doc-annot-group">
-                <div class="doc-annot-tools" role="group" aria-label="Annotation tools">
-                  <button type="button" class="doc-tool-btn" data-annot-tool="b" aria-pressed="false" title="Toggle Box tool on/off (scan, OCR text, or spanning between them)">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="9.6" rx="1.2"/></svg>
-                    Box
-                  </button>
-                  <button type="button" class="doc-tool-btn" data-annot-tool="u" aria-pressed="false" title="Toggle Underline tool on/off (scan, OCR text, or spanning between them; hold Shift for angle)">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.2 12.2h11.6"/><path d="M4.5 3.8v3.6a3.5 3.5 0 0 0 7 0V3.8" stroke-width="1.3"/></svg>
-                    Underline
-                  </button>
-                  <button type="button" class="doc-tool-btn" data-annot-tool="a" aria-pressed="false" title="Toggle Arrow tool on/off (scan, OCR text, or spanning between them)">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 12.5 3.5"/><path d="M6.8 3.5h5.7v5.7"/></svg>
-                    Arrow
-                  </button>
-                  <button type="button" class="doc-tool-btn" data-annot-tool="t" aria-pressed="false" title="Toggle Text tool on/off (click scan, divider, or OCR to add a note; double-click to edit, drag to move)">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3.5h10M8 3.5v9M5.8 12.5h4.4"/></svg>
-                    Text
-                  </button>
-                  <button type="button" class="doc-tool-btn" data-annot-tool="c" aria-pressed="false" title="Toggle Unicode Chars card tool on/off (click scan, divider, or OCR to type text and show characters, codepoints, and short names)">
-                    <span class="doc-tool-mono" aria-hidden="true">U+</span>
-                    Chars
-                  </button>
-                </div>
-                <div class="doc-annot-colors" role="group" aria-label="Annotation color">
-                  <button type="button" class="doc-color-btn is-active" data-annot-color="r" style="--swatch:#d63333" title="Crimson" aria-label="Crimson"></button>
-                  <button type="button" class="doc-color-btn" data-annot-color="s" style="--swatch:#d97706" title="Saffron" aria-label="Saffron"></button>
-                  <button type="button" class="doc-color-btn" data-annot-color="t" style="--swatch:#1f7a8c" title="Teal" aria-label="Teal"></button>
-                  <button type="button" class="doc-color-btn" data-annot-color="k" style="--swatch:#1b2a41" title="Navy ink" aria-label="Navy ink"></button>
-                </div>
-              </div>
-              <div class="doc-annot-actions">
-                <span class="doc-annot-hint" id="doc-annot-hint"></span>
-                <button type="button" class="doc-tool-btn" id="doc-annot-del" disabled title="Delete selected mark (Delete / Backspace)">Remove</button>
-                <button type="button" class="doc-tool-btn" id="doc-annot-undo" disabled title="Undo last mark on this page (Ctrl/⌘+Z)">Undo</button>
-                <button type="button" class="doc-tool-btn" id="doc-annot-clear" disabled title="Clear all marks on this page">Clear</button>
                 <button type="button" class="doc-tool-btn doc-ocr-copy-btn is-hidden" id="doc-ocr-copy" disabled title="Copy the OCR text of this page">Copy OCR</button>
+                <button type="button" class="doc-tool-btn doc-ocr-find-btn is-hidden" id="doc-ocr-find-toggle" aria-expanded="false" aria-controls="doc-ocr-search-wrap" title="Search OCR text across the whole document">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3" stroke-linecap="round"/></svg>
+                  Find
+                </button>
               </div>
-            </div>
-
-            <div class="doc-stage-row" id="doc-stage-row">
-            <div class="doc-stage-wrap">
-              <div class="doc-page-loader is-hidden" id="doc-page-loader" role="status" aria-live="polite">
-                <span class="doc-spinner" aria-hidden="true"></span>
-                <span id="doc-page-loader-text">Loading page…</span>
-              </div>
-              <div class="retrieval-error-banner doc-viewer-error is-hidden" id="doc-viewer-error" role="alert" aria-live="polite"></div>
-              <div class="iiif-zoom-stage" id="iiif-zoom-stage" title="Double-click to zoom, drag to pan when zoomed, Ctrl/⌘+scroll to zoom">
-                <div class="doc-stage-canvas" id="doc-stage-canvas">
-                  <div class="doc-pdf-loading-note is-hidden" id="doc-pdf-loading-note">Loading annotatable PDF page…</div>
-                  <div class="doc-page-surface" id="doc-page-surface">
-                    <img id="iiif-zoom-img" class="iiif-zoom-img${mode === 'iiif' ? '' : ' is-hidden'}" src="" alt="" draggable="false" />
-                    <canvas id="doc-pdf-canvas" class="doc-pdf-canvas${mode === 'pdf' ? '' : ' is-hidden'}"></canvas>
-                    <div class="doc-ocr-layer" aria-hidden="true">
-                      <div class="doc-ocr-box is-hover" id="doc-ocr-box-hover"></div>
-                      <div class="doc-ocr-box is-selected" id="doc-ocr-box-selected"></div>
-                    </div>
-                    <svg id="doc-annot-svg" class="doc-annot-svg" viewBox="0 0 1000 1414" aria-label="Page annotations"></svg>
-                    <div class="doc-text-editor is-hidden" id="doc-text-editor" role="dialog" aria-label="Add text annotation">
-                      <div class="doc-text-editor-head">
-                        <div class="doc-text-head-left">
-                          <button type="button" class="doc-text-mozhi-btn" id="doc-text-mozhi-btn" aria-pressed="false" title="Mozhi 2 Malayalam typing (type Manglish, e.g. ente → എൻ്റെ, \word for English)">മ Mozhi</button>
-                          <span class="doc-text-char-count is-hidden" id="doc-text-char-count"></span>
-                        </div>
-                        <div class="doc-text-head-right">
-                          <button type="button" class="doc-tool-btn is-active doc-text-save-btn" id="doc-text-save" title="Save (Enter)">Add</button>
-                          <button type="button" class="doc-tool-btn doc-text-close-btn" id="doc-text-cancel" aria-label="Cancel" title="Cancel (Esc)">×</button>
-                        </div>
-                      </div>
-                      <textarea class="doc-text-input" id="doc-text-input" rows="2" maxlength="160" placeholder="Add note (English or മലയാളം)…"></textarea>
-                      <div class="doc-text-char-preview is-hidden" id="doc-text-char-preview" aria-live="polite"></div>
-                    </div>
-                  </div>
+              <button type="button" class="doc-tool-btn doc-annot-toggle" id="doc-annot-toggle" aria-expanded="false" aria-controls="doc-annot-bar" title="Open annotation tools (Box, Underline, Arrow, Text, U+ Chars; shortcuts B/U/A/T/C)">
+                ✎ Annotate
+                <span class="doc-annot-badge is-hidden" id="doc-annot-badge"></span>
+              </button>
+              <button type="button" class="doc-link-btn" id="doc-permalink-btn" title="Copy permalink to this exact page, zoom, view, and annotations">
+                <span id="doc-permalink-label">🔗 Permalink</span>
+                <span class="doc-link-count is-hidden" id="doc-permalink-count"></span>
+              </button>
+              <button type="button" class="doc-fs-btn" id="doc-fullscreen-btn" title="Open viewer in fullscreen (Esc to exit)">
+                ⛶ Fullscreen
+              </button>
+              <div class="doc-more-wrap">
+                <button type="button" class="doc-tool-btn doc-more-btn" id="doc-more-btn" aria-haspopup="menu" aria-expanded="false" aria-label="More viewer options" title="More viewer options">
+                  ⋯
+                  <span class="suggest-error-badge is-hidden" id="doc-more-err-badge"></span>
+                </button>
+                <div class="doc-more-menu is-hidden" id="doc-more-menu" role="menu">
+                  <button type="button" class="doc-more-item${hasIiif && mode === 'iiif' ? '' : ' is-hidden'}" id="doc-strip-toggle-btn" role="menuitem">Hide page thumbnails</button>
+                  <button type="button" class="doc-more-item is-hidden" id="doc-native-pdf-btn" role="menuitem">Switch to browser PDF</button>
+                  <button type="button" class="doc-more-item" id="doc-suggest-btn" role="menuitem"><span>✎ Suggest correction</span></button>
                 </div>
               </div>
-            </div>
-            <div class="doc-split-handle is-hidden" id="doc-ocr-resizer" role="separator" aria-orientation="vertical" aria-label="Resize scan and OCR text panes" aria-valuemin="20" aria-valuemax="75" aria-valuenow="46" tabindex="0" title="Drag to resize (double-click to reset)"></div>
-            <aside class="doc-ocr-pane is-hidden" id="doc-ocr-pane" aria-label="OCR text of this page">
-              <div class="doc-ocr-inner">
-                <div class="doc-ocr-scroll" id="doc-ocr-scroll" tabindex="0" role="region" aria-label="Machine-read text of this page">
-                  <div class="doc-ocr-body" id="doc-ocr-body">
-                    <div class="doc-ocr-surface" id="doc-ocr-surface">
-                      <div class="doc-ocr-lines" id="doc-ocr-lines"></div>
-                      <svg id="doc-ocr-annot-svg" class="doc-annot-svg doc-ocr-annot-svg" viewBox="0 0 1000 1000" aria-label="OCR text annotations"></svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </aside>
-            <svg id="doc-bridge-annot-svg" class="doc-bridge-annot-svg" aria-label="Cross-pane annotations"></svg>
             </div>
           </div>
-          <div class="iiif-strip${mode === 'iiif' ? '' : ' is-hidden'}" id="iiif-strip" role="list"></div>
-        </div>
 
-        <div class="doc-pdf-pane is-hidden" id="doc-pdf-pane">
-          <div class="doc-pdf-status" id="doc-pdf-status">Loading embedded PDF viewer…</div>
+          <div class="doc-ocr-search-wrap doc-ocr-search-bar is-hidden" id="doc-ocr-search-wrap" role="search" aria-label="Search OCR text across whole document">
+            <div class="doc-ocr-search-box">
+              <svg class="doc-ocr-search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3" stroke-linecap="round"/></svg>
+              <input type="search" id="doc-ocr-search-input" class="doc-ocr-search-input" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Search document OCR…" aria-label="Search OCR text across whole document" />
+              <button type="button" id="doc-ocr-search-clear" class="doc-ocr-search-clear is-hidden" aria-label="Clear OCR search" title="Clear OCR search (Esc)">×</button>
+              <button type="button" id="doc-ocr-search-mozhi" class="doc-ocr-search-mozhi" aria-pressed="false" title="Mozhi 2 Malayalam typing (e.g. nyuuttan → ന്യൂട്ടൻ, \word for English)">മ Mozhi</button>
+            </div>
+            <span class="doc-ocr-search-meta is-hidden" id="doc-ocr-search-meta" aria-live="polite"></span>
+            <div class="doc-ocr-search-nav is-hidden" id="doc-ocr-search-nav">
+              <button type="button" class="modal-nav-btn doc-ocr-match-btn" id="doc-ocr-match-prev" disabled aria-label="Previous matching page" title="Previous matching page (Shift+Enter)">‹</button>
+              <button type="button" class="modal-nav-btn doc-ocr-match-btn" id="doc-ocr-match-next" disabled aria-label="Next matching page" title="Next matching page (Enter)">›</button>
+            </div>
+            <button type="button" class="doc-tool-btn doc-ocr-search-close" id="doc-ocr-search-close" aria-label="Close document OCR search" title="Close search (Esc)">×</button>
+          </div>
+
+          <div class="doc-annot-bar is-hidden" id="doc-annot-bar" role="toolbar" aria-label="Page annotation tools">
+            <div class="doc-annot-group">
+              <div class="doc-annot-tools" role="group" aria-label="Annotation tools">
+                <button type="button" class="doc-tool-btn" data-annot-tool="b" aria-pressed="false" title="Box tool (B): drag on scan, OCR text, or across both">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="9.6" rx="1.2"/></svg>
+                  Box
+                </button>
+                <button type="button" class="doc-tool-btn" data-annot-tool="u" aria-pressed="false" title="Underline tool (U): hold Shift for angled line">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.2 12.2h11.6"/><path d="M4.5 3.8v3.6a3.5 3.5 0 0 0 7 0V3.8" stroke-width="1.3"/></svg>
+                  Underline
+                </button>
+                <button type="button" class="doc-tool-btn" data-annot-tool="a" aria-pressed="false" title="Arrow tool (A): drag across scan, OCR text, or both">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 12.5 3.5"/><path d="M6.8 3.5h5.7v5.7"/></svg>
+                  Arrow
+                </button>
+                <button type="button" class="doc-tool-btn" data-annot-tool="t" aria-pressed="false" title="Text note tool (T): click to add a note, double-click to edit">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3.5h10M8 3.5v9M5.8 12.5h4.4"/></svg>
+                  Text
+                </button>
+                <button type="button" class="doc-tool-btn" data-annot-tool="c" aria-pressed="false" title="Unicode Chars card tool (C): click to place codepoint &amp; character name card">
+                  <span class="doc-tool-mono" aria-hidden="true">U+</span>
+                  Chars
+                </button>
+              </div>
+              <div class="doc-annot-colors" role="group" aria-label="Annotation color">
+                <button type="button" class="doc-color-btn is-active" data-annot-color="r" style="--swatch:#d63333" title="Crimson" aria-label="Crimson"></button>
+                <button type="button" class="doc-color-btn" data-annot-color="s" style="--swatch:#d97706" title="Saffron" aria-label="Saffron"></button>
+                <button type="button" class="doc-color-btn" data-annot-color="t" style="--swatch:#1f7a8c" title="Teal" aria-label="Teal"></button>
+                <button type="button" class="doc-color-btn" data-annot-color="k" title="Navy ink (light slate in dark mode)" aria-label="Navy ink"></button>
+              </div>
+            </div>
+            <div class="doc-annot-actions">
+              <span class="doc-annot-hint" id="doc-annot-hint"></span>
+              <button type="button" class="doc-tool-btn is-hidden" id="doc-annot-del" disabled title="Delete selected mark (Delete / Backspace)">Remove</button>
+              <button type="button" class="doc-tool-btn is-hidden" id="doc-annot-undo" disabled title="Undo last mark on this page (Ctrl/⌘+Z)">Undo</button>
+              <button type="button" class="doc-tool-btn is-hidden" id="doc-annot-clear" disabled title="Clear all marks on this page">Clear</button>
+            </div>
+          </div>
+
+          <div class="doc-iiif-pane" id="doc-canvas-pane">
+            <div class="doc-stage-row" id="doc-stage-row">
+              <div class="doc-stage-wrap">
+                <div class="doc-page-loader is-hidden" id="doc-page-loader" role="status" aria-live="polite">
+                  <span class="doc-spinner" aria-hidden="true"></span>
+                  <span id="doc-page-loader-text">Loading page…</span>
+                </div>
+                <div class="retrieval-error-banner doc-viewer-error is-hidden" id="doc-viewer-error" role="alert" aria-live="polite"></div>
+                <div class="iiif-zoom-stage" id="iiif-zoom-stage" title="Double-click to zoom, drag to pan when zoomed, Ctrl/⌘+scroll to zoom">
+                  <div class="doc-stage-canvas" id="doc-stage-canvas">
+                    <div class="doc-pdf-loading-note is-hidden" id="doc-pdf-loading-note">Loading annotatable PDF page…</div>
+                    <div class="doc-page-surface" id="doc-page-surface">
+                      <img id="iiif-zoom-img" class="iiif-zoom-img${mode === 'iiif' ? '' : ' is-hidden'}" src="" alt="" draggable="false" />
+                      <canvas id="doc-pdf-canvas" class="doc-pdf-canvas${mode === 'pdf' ? '' : ' is-hidden'}"></canvas>
+                      <div class="doc-ocr-layer" aria-hidden="true">
+                        <div class="doc-ocr-box is-hover" id="doc-ocr-box-hover"></div>
+                        <div class="doc-ocr-box is-selected" id="doc-ocr-box-selected"></div>
+                      </div>
+                      <svg id="doc-annot-svg" class="doc-annot-svg" viewBox="0 0 1000 1414" aria-label="Page annotations"></svg>
+                      <div class="doc-text-editor is-hidden" id="doc-text-editor" role="dialog" aria-label="Add text annotation">
+                        <div class="doc-text-editor-head">
+                          <div class="doc-text-head-left">
+                            <button type="button" class="doc-text-mozhi-btn" id="doc-text-mozhi-btn" aria-pressed="false" title="Mozhi 2 Malayalam typing (type Manglish, e.g. ente → എൻ്റെ, \word for English)">മ Mozhi</button>
+                            <span class="doc-text-char-count is-hidden" id="doc-text-char-count"></span>
+                          </div>
+                          <div class="doc-text-head-right">
+                            <button type="button" class="doc-tool-btn is-active doc-text-save-btn" id="doc-text-save" title="Save (Enter)">Add</button>
+                            <button type="button" class="doc-tool-btn doc-text-close-btn" id="doc-text-cancel" aria-label="Cancel" title="Cancel (Esc)">×</button>
+                          </div>
+                        </div>
+                        <textarea class="doc-text-input" id="doc-text-input" rows="2" maxlength="160" placeholder="Add note (English or മലയാളം)…"></textarea>
+                        <div class="doc-text-char-preview is-hidden" id="doc-text-char-preview" aria-live="polite"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="doc-split-handle is-hidden" id="doc-ocr-resizer" role="separator" aria-orientation="vertical" aria-label="Resize scan and OCR text panes" aria-valuemin="20" aria-valuemax="75" aria-valuenow="46" tabindex="0" title="Drag to resize (double-click to reset)"></div>
+              <aside class="doc-ocr-pane is-hidden" id="doc-ocr-pane" aria-label="OCR text of this page">
+                <div class="doc-ocr-inner">
+                  <div class="doc-ocr-scroll" id="doc-ocr-scroll" tabindex="0" role="region" aria-label="Machine-read text of this page">
+                    <div class="doc-ocr-body" id="doc-ocr-body">
+                      <div class="doc-ocr-surface" id="doc-ocr-surface">
+                        <div class="doc-ocr-lines" id="doc-ocr-lines"></div>
+                        <svg id="doc-ocr-annot-svg" class="doc-annot-svg doc-ocr-annot-svg" viewBox="0 0 1000 1000" aria-label="OCR text annotations"></svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+              <svg id="doc-bridge-annot-svg" class="doc-bridge-annot-svg" aria-label="Cross-pane annotations"></svg>
+            </div>
+            <div class="iiif-strip${mode === 'iiif' ? '' : ' is-hidden'}" id="iiif-strip" role="list"></div>
+          </div>
+
+          <div class="doc-pdf-pane is-hidden" id="doc-pdf-pane">
+            <div class="doc-pdf-status" id="doc-pdf-status">Loading embedded PDF viewer…</div>
+          </div>
         </div>
 
         <div class="ocr-char-popover is-hidden" id="ocr-char-popover" role="dialog" aria-label="Unicode character details"></div>
@@ -15567,12 +15949,17 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const canvasPane = container.querySelector('#doc-canvas-pane');
     const pdfFallbackPane = container.querySelector('#doc-pdf-pane');
     const countNoteEl = container.querySelector('#doc-count-note');
-    const expandBtn = container.querySelector('#doc-expand-btn');
     const fsBtn = container.querySelector('#doc-fullscreen-btn');
     const permalinkBtn = container.querySelector('#doc-permalink-btn');
     const permalinkLabel = container.querySelector('#doc-permalink-label');
     const permalinkCount = container.querySelector('#doc-permalink-count');
     const viewerSuggestBtn = container.querySelector('#doc-suggest-btn');
+    const moreBtn = container.querySelector('#doc-more-btn');
+    const moreMenu = container.querySelector('#doc-more-menu');
+    const stripToggleBtn = container.querySelector('#doc-strip-toggle-btn');
+    const annotToggleBtn = container.querySelector('#doc-annot-toggle');
+    const annotBadgeEl = container.querySelector('#doc-annot-badge');
+    const annotBarEl = container.querySelector('#doc-annot-bar');
     const viewerErrorEl = container.querySelector('#doc-viewer-error');
     const fsToastEl = container.querySelector('#doc-fs-toast');
 
@@ -15607,9 +15994,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const pageLoaderTextEl = container.querySelector('#doc-page-loader-text');
     const stageRowEl = container.querySelector('#doc-stage-row');
     const ocrToggleBtn = container.querySelector('#doc-ocr-toggle');
+    const ocrFindToggleBtn = container.querySelector('#doc-ocr-find-toggle');
     const ocrSearchWrapEl = container.querySelector('#doc-ocr-search-wrap');
     const ocrSearchInputEl = container.querySelector('#doc-ocr-search-input');
     const ocrSearchClearEl = container.querySelector('#doc-ocr-search-clear');
+    const ocrSearchCloseEl = container.querySelector('#doc-ocr-search-close');
     const ocrSearchMozhiBtn = container.querySelector('#doc-ocr-search-mozhi');
     const ocrSearchMetaEl = container.querySelector('#doc-ocr-search-meta');
     const ocrSearchNavEl = container.querySelector('#doc-ocr-search-nav');
@@ -15652,8 +16041,21 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     let markDragState = null;
     let hideCharPopover = () => {};
 
+    const currentPageNum = () => (displayedIdx >= 0 ? displayedIdx + 1 : activeIdx + 1);
+
+    const isViewerFullscreen = () =>
+      Boolean(
+        viewerSection &&
+          (viewerSection.classList.contains('is-fullscreen') ||
+            document.fullscreenElement === viewerSection)
+      );
+
     let fsToastTimer = null;
     const showViewerToast = (msg) => {
+      if (!isViewerFullscreen()) {
+        showToast(msg);
+        return;
+      }
       if (!fsToastEl) return;
       fsToastEl.textContent = msg;
       fsToastEl.classList.add('is-visible');
@@ -15663,14 +16065,40 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       }, 2400);
     };
 
-    const currentPageNum = () => (displayedIdx >= 0 ? displayedIdx + 1 : activeIdx + 1);
+    const setMoreMenuOpen = (open) => {
+      if (!moreMenu || !moreBtn) return;
+      moreMenu.classList.toggle('is-hidden', !open);
+      moreBtn.setAttribute('aria-expanded', String(open));
+    };
 
-    const isViewerFullscreen = () =>
-      Boolean(
-        viewerSection &&
-          (viewerSection.classList.contains('is-fullscreen') ||
-            document.fullscreenElement === viewerSection)
-      );
+    const setAnnotDrawerOpen = (open) => {
+      annotDrawerOpen = Boolean(open);
+      if (annotBarEl) annotBarEl.classList.toggle('is-hidden', !annotDrawerOpen);
+      if (annotToggleBtn) {
+        annotToggleBtn.classList.toggle('is-active', annotDrawerOpen);
+        annotToggleBtn.setAttribute('aria-expanded', String(annotDrawerOpen));
+      }
+    };
+
+    const setOcrSearchOpen = (open, focusInput = false) => {
+      ocrSearchOpen = Boolean(open);
+      if (!ocrSearchOpen && ocrSearchWrapEl && ocrSearchWrapEl.contains(document.activeElement)) {
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      }
+      if (ocrSearchWrapEl) ocrSearchWrapEl.classList.toggle('is-hidden', !ocrSearchOpen);
+      if (ocrFindToggleBtn) {
+        ocrFindToggleBtn.classList.toggle('is-active', ocrSearchOpen);
+        ocrFindToggleBtn.setAttribute('aria-expanded', String(ocrSearchOpen));
+      }
+      if (ocrSearchOpen && focusInput && ocrSearchInputEl) {
+        requestAnimationFrame(() => {
+          if (!destroyed) {
+            ocrSearchInputEl.focus();
+            ocrSearchInputEl.select();
+          }
+        });
+      }
+    };
 
     // Captures the exact normalized (0..1000) page point currently centered in the stage viewport
     const getViewportCenterNorm = () => {
@@ -16403,31 +16831,41 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         selectedAnnotIdx = -1;
       }
       annotDelBtn.disabled = selectedAnnotIdx < 0;
+      annotDelBtn.classList.toggle('is-hidden', selectedAnnotIdx < 0);
       annotUndoBtn.disabled = pageCount === 0;
+      annotUndoBtn.classList.toggle('is-hidden', pageCount === 0);
       annotClearBtn.disabled = pageCount === 0;
+      annotClearBtn.classList.toggle('is-hidden', pageCount === 0);
+
+      if (annotBadgeEl) {
+        if (annotations.length > 0) {
+          annotBadgeEl.textContent = String(annotations.length);
+          annotBadgeEl.classList.remove('is-hidden');
+        } else {
+          annotBadgeEl.classList.add('is-hidden');
+        }
+      }
 
       if (selectedAnnotIdx >= 0) {
         const selMark = annotations[selectedAnnotIdx];
         if (selMark && selMark.type === 't') {
-          annotHintEl.textContent = selMark.chars
-            ? 'Drag to move · double-click to edit · Delete to remove'
-            : 'Drag to move · double-click to edit · Delete to remove';
+          annotHintEl.textContent = 'Drag to move · dbl-click edit';
         } else if (selMark && (selMark.type === 'a' || selMark.type === 'u')) {
-          annotHintEl.textContent = 'Drag to move · drag middle diamond to curve (double-click to straighten) · Delete to remove';
+          annotHintEl.textContent = 'Drag ◆ to curve · dbl-click reset';
         } else {
-          annotHintEl.textContent = 'Drag to move · drag handles to resize · Delete to remove';
+          annotHintEl.textContent = 'Drag to move · handles resize';
         }
       } else if (activeTool === 'c') {
         annotHintEl.textContent = ocrPaneOpen
-          ? 'Click scan, divider, or OCR to add Unicode char card'
-          : 'Click on page to add Unicode char card';
+          ? 'Click scan, divider, or OCR to place U+ Chars'
+          : 'Click page to place U+ Chars';
       } else if (activeTool === 't') {
         annotHintEl.textContent = ocrPaneOpen
           ? 'Click scan, divider, or OCR to add note'
-          : 'Click on page to add text note';
+          : 'Click page to add note';
       } else if (activeTool !== 'pan') {
         const names = { b: 'box', u: 'underline', a: 'arrow' };
-        annotHintEl.textContent = `Drag to draw ${names[activeTool]} · click mark to edit`;
+        annotHintEl.textContent = `Drag to draw ${names[activeTool]}`;
       } else if (pageCount > 0) {
         annotHintEl.textContent =
           annotations.length > pageCount
@@ -16436,7 +16874,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       } else if (annotations.length > 0) {
         annotHintEl.textContent = `${annotations.length} total across book`;
       } else {
-        annotHintEl.textContent = 'Select a tool to annotate';
+        annotHintEl.textContent = 'Pick a tool (B/U/A/T/C)';
       }
 
       syncPermalinkBadge();
@@ -16641,7 +17079,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     const setActiveTool = (tool) => {
       closeTextEditor();
-      if (tool !== 'pan') hideCharPopover();
+      if (tool !== 'pan') {
+        hideCharPopover();
+        if (!annotDrawerOpen) setAnnotDrawerOpen(true);
+      }
       activeTool = tool;
       if (tool !== 'pan') selectedAnnotIdx = -1;
       container.querySelectorAll('[data-annot-tool]').forEach((btn) => {
@@ -16868,6 +17309,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         lastTextTap = mark.type === 't' ? { idx, time: now } : null;
         const selChanged = selectedAnnotIdx !== idx;
         selectedAnnotIdx = idx;
+        if (!annotDrawerOpen) setAnnotDrawerOpen(true);
         activeColor = mark.color || activeColor;
         container.querySelectorAll('[data-annot-color]').forEach((b) => {
           b.classList.toggle('is-active', b.dataset.annotColor === activeColor);
@@ -17126,6 +17568,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (raw.target2) done.target2 = raw.target2;
       if (isCrossPaneMark(done) || Math.hypot(done.x2 - done.x1, done.y2 - done.y1) >= 8) {
         annotations.push(done);
+        if (done.type === 'a' || done.type === 'u') {
+          selectedAnnotIdx = annotations.length - 1;
+        }
         renderAnnotations();
         syncBrowserPermalinkIfAnnotated();
       } else {
@@ -17210,13 +17655,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       { passive: true }
     );
 
-    // ---- Expand, Fullscreen & Permalink header controls ----
+    // ---- Fullscreen, Annotate Drawer, Overflow Menu & Permalink controls ----
 
-    const syncExpandBtn = () => {
-      if (!expandBtn) return;
-      expandBtn.textContent = isExpanded() ? '⤡ Compact' : '⤢ Expand';
-    };
-    // Keep annotation strokes constant screen-pixel width across Expand, Fullscreen & viewport resizes
+    // Keep annotation strokes constant screen-pixel width across OCR split, Fullscreen & viewport resizes
     let surfaceResizeObserver = null;
     let lastObservedSvgW = 0;
     let lastObservedOcrW = 0;
@@ -17254,25 +17695,64 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       if (ocrSurfaceEl) surfaceResizeObserver.observe(ocrSurfaceEl);
     }
 
-    if (expandBtn && modalCard) {
-      expandBtn.addEventListener('click', () => {
-        userChoseModalSize = true;
-        modalCard.classList.toggle('is-expanded');
-        syncExpandBtn();
-        requestAnimationFrame(() => {
-          if (!destroyed) {
-            syncOcrFontSize();
-            renderAnnotations();
-          }
-        });
+    if (annotToggleBtn) {
+      annotToggleBtn.addEventListener('click', () => {
+        const next = !annotDrawerOpen;
+        setAnnotDrawerOpen(next);
+        if (!next && activeTool !== 'pan') {
+          setActiveTool('pan');
+        }
       });
-      syncExpandBtn();
+    }
+
+    if (ocrFindToggleBtn) {
+      ocrFindToggleBtn.addEventListener('click', () => {
+        if (ocrSearchOpen) {
+          if (ocrSearchQuery) clearOcrSearch({ focusInput: false });
+          setOcrSearchOpen(false);
+        } else {
+          setOcrSearchOpen(true, true);
+        }
+      });
+    }
+
+    if (ocrSearchCloseEl) {
+      ocrSearchCloseEl.addEventListener('click', () => {
+        if (ocrSearchQuery) clearOcrSearch({ focusInput: false });
+        setOcrSearchOpen(false);
+      });
+    }
+
+    const onDocOutsideClick = (e) => {
+      if (moreMenu && !moreMenu.classList.contains('is-hidden')) {
+        if (!e.target.closest || !e.target.closest('.doc-more-wrap')) {
+          setMoreMenuOpen(false);
+        }
+      }
+    };
+    document.addEventListener('click', onDocOutsideClick);
+
+    if (moreBtn) {
+      moreBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = moreMenu && !moreMenu.classList.contains('is-hidden');
+        setMoreMenuOpen(!open);
+      });
+    }
+
+    if (stripToggleBtn) {
+      stripToggleBtn.addEventListener('click', () => {
+        stripUserHidden = !stripUserHidden;
+        if (stripEl) stripEl.classList.toggle('is-user-hidden', stripUserHidden);
+        stripToggleBtn.textContent = stripUserHidden ? 'Show page thumbnails' : 'Hide page thumbnails';
+        setMoreMenuOpen(false);
+      });
     }
 
     const syncFsBtn = () => {
       if (!fsBtn) return;
       const fs = isViewerFullscreen();
-      fsBtn.textContent = fs ? '✕ Exit Fullscreen' : '⛶ Fullscreen';
+      fsBtn.textContent = fs ? '✕ Exit' : '⛶ Fullscreen';
       fsBtn.classList.toggle('is-active', fs);
     };
 
@@ -17303,19 +17783,24 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       });
     }
 
+    const getViewerSuggestContext = () => {
+      const curPageObj = mode === 'iiif' && pageBases[activeIdx] ? pageBases[activeIdx] : null;
+      return {
+        page: currentPageNum(),
+        mode,
+        iiifImageUrl: curPageObj ? iiifUrlForPage(curPageObj, 'max') : '',
+        iiifManifest: iiifManifest || '',
+        pdfUrl: pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '',
+        fromViewer: true,
+      };
+    };
+
     if (viewerSuggestBtn) {
       viewerSuggestBtn.addEventListener('click', () => {
+        setMoreMenuOpen(false);
         const currentItem = ITEMS_BY_ID.get(Number(itemId));
         if (currentItem) {
-          const curPageObj = mode === 'iiif' && pageBases[activeIdx] ? pageBases[activeIdx] : null;
-          openSuggestCorrectionDialog(currentItem, {
-            page: currentPageNum(),
-            mode,
-            iiifImageUrl: curPageObj ? iiifUrlForPage(curPageObj, 'max') : '',
-            iiifManifest: iiifManifest || '',
-            pdfUrl: pdfFile && pdfFile.url ? normalizeGpuraOrigin(pdfFile.url) : '',
-            fromViewer: true,
-          });
+          openSuggestCorrectionDialog(currentItem, getViewerSuggestContext());
         }
       });
     }
@@ -17352,7 +17837,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             ? `Permalink copied · p. ${currentPageNum()} (${extras.join(', ')})`
             : `Permalink copied · p. ${currentPageNum()}`;
         showViewerToast(note);
-        if (!document.fullscreenElement) showToast(note);
       });
     }
 
@@ -17437,8 +17921,13 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     const loadNativePdfIframe = async (reasonNote, errorDetail) => {
       pdfUseNative = true;
+      if (viewerSection) viewerSection.classList.add('is-native-pdf');
       canvasPane.classList.add('is-hidden');
       pdfFallbackPane.classList.remove('is-hidden');
+      if (nativePdfSwitchBtn) {
+        nativePdfSwitchBtn.classList.remove('is-hidden');
+        nativePdfSwitchBtn.textContent = 'Switch to annotatable PDF';
+      }
       if (nativePdfLoaded && !errorDetail) return;
       nativePdfLoaded = true;
       const activeId = state.modalItemId;
@@ -18116,6 +18605,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       hidePageLoader();
       mode = nextMode;
       pdfUseNative = false;
+      if (viewerSection) viewerSection.classList.remove('is-native-pdf');
       container.querySelectorAll('[data-doc-mode]').forEach((b) => {
         b.classList.toggle('is-active', b.dataset.docMode === mode);
       });
@@ -18124,7 +18614,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       zoomImg.classList.toggle('is-hidden', mode !== 'iiif');
       pdfCanvas.classList.toggle('is-hidden', mode !== 'pdf');
       stripEl.classList.toggle('is-hidden', mode !== 'iiif' || !hasIiif);
-      nativePdfSwitchBtn.classList.toggle('is-hidden', mode !== 'pdf');
+      if (stripToggleBtn) stripToggleBtn.classList.toggle('is-hidden', mode !== 'iiif' || !hasIiif);
+      if (nativePdfSwitchBtn) {
+        nativePdfSwitchBtn.classList.toggle('is-hidden', mode !== 'pdf');
+        nativePdfSwitchBtn.textContent = 'Switch to browser PDF';
+      }
 
       if (mode === 'iiif') {
         pdfLoadingNote.classList.add('is-hidden');
@@ -18147,7 +18641,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     if (nativePdfSwitchBtn) {
       nativePdfSwitchBtn.addEventListener('click', () => {
-        loadNativePdfIframe('Browser PDF viewer · zoom, rotate, and text search inside PDF');
+        setMoreMenuOpen(false);
+        if (pdfUseNative) {
+          activateMode('pdf');
+        } else {
+          loadNativePdfIframe('Browser PDF viewer · zoom, rotate, and text search inside PDF');
+        }
       });
     }
 
@@ -18542,7 +19041,9 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           ? 'Show the machine-read (OCR) text of this page beside the scan'
           : 'This page has no OCR text yet. Open the text pane to jump to pages that do.';
       if (ocrCopyBtn) ocrCopyBtn.classList.toggle('is-hidden', !(available && ocrPaneOpen));
-      if (ocrSearchWrapEl) ocrSearchWrapEl.classList.toggle('is-hidden', !available);
+      if (ocrFindToggleBtn) ocrFindToggleBtn.classList.toggle('is-hidden', !available);
+      if (!available && ocrSearchOpen) setOcrSearchOpen(false);
+      if (ocrSearchWrapEl) ocrSearchWrapEl.classList.toggle('is-hidden', !(available && ocrSearchOpen));
       const showPartialNav = available && ocrPaneOpen && ocrIsPartialBook();
       if (ocrPrevBtn) ocrPrevBtn.classList.toggle('is-shown', showPartialNav);
       if (ocrNextBtn) ocrNextBtn.classList.toggle('is-shown', showPartialNav);
@@ -18746,10 +19247,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       ocrCharPopoverEl.innerHTML = `
         <div class="ocr-char-pop-head" title="Drag to pin as a U+ Chars annotation">
           <div class="ocr-char-pop-title">
+            <span class="ocr-char-pop-grip" aria-hidden="true">⋮⋮</span>
             <span class="ocr-char-pop-sample">${formatScriptHtml(raw)}</span>
             <span class="ocr-char-pop-count">${items.length} ${items.length === 1 ? 'char' : 'chars'}</span>
           </div>
           <div class="ocr-char-pop-actions">
+            <button type="button" class="doc-tool-btn ocr-char-pop-btn" data-char-action="pin" title="Pin as persistent U+ Chars annotation">Pin</button>
             <button type="button" class="doc-tool-btn ocr-char-pop-btn" data-char-action="copy" title="Copy character list">Copy</button>
             <button type="button" class="doc-tool-btn ocr-char-pop-btn ocr-char-pop-close" data-char-action="close" aria-label="Close character list">×</button>
           </div>
@@ -19070,6 +19573,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             annotations.push(newMark);
             drag.promotedIdx = annotations.length - 1;
             selectedAnnotIdx = drag.promotedIdx;
+            if (!annotDrawerOpen) setAnnotDrawerOpen(true);
             hideCharPopover();
             try {
               const sel = window.getSelection ? window.getSelection() : null;
@@ -19111,7 +19615,31 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       ocrCharPopoverEl.addEventListener('click', async (e) => {
         const btn = e.target.closest('[data-char-action]');
         if (!btn) return;
-        if (btn.dataset.charAction === 'copy' && lastCharCopyText) {
+        if (btn.dataset.charAction === 'pin' && lastCharRawText) {
+          const popRect = ocrCharPopoverEl.getBoundingClientRect();
+          const pt = resolvePanePoint(popRect.left, popRect.top, 'ocr');
+          const newMark = {
+            page: currentPageNum(),
+            type: 't',
+            x1: pt.nx,
+            y1: pt.ny,
+            color: activeColor,
+            text: lastCharRawText,
+            chars: true,
+          };
+          if (pt.target === 'ocr') newMark.target = 'ocr';
+          annotations.push(newMark);
+          selectedAnnotIdx = annotations.length - 1;
+          if (!annotDrawerOpen) setAnnotDrawerOpen(true);
+          hideCharPopover();
+          try {
+            const sel = window.getSelection ? window.getSelection() : null;
+            if (sel && sel.removeAllRanges) sel.removeAllRanges();
+          } catch (_) {}
+          renderAnnotations();
+          syncBrowserPermalinkIfAnnotated();
+          showViewerToast('Pinned as U+ Chars annotation');
+        } else if (btn.dataset.charAction === 'copy' && lastCharCopyText) {
           await copyTextToClipboard(lastCharCopyText);
           showViewerToast('Character list copied');
         } else if (btn.dataset.charAction === 'close') {
@@ -19498,7 +20026,6 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const setOcrPaneOpen = (open, persist) => {
       if (persist) {
         safeWriteStorage(STORAGE_KEY_OCR_PANE, open ? '1' : '0');
-        userChoseModalSize = false;
       }
       const next = Boolean(open) && Boolean(ocrCorpusItem) && mode === 'iiif';
       if (next !== ocrPaneOpen) {
@@ -19508,13 +20035,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         ocrPaneEl.classList.toggle('is-hidden', !next);
         if (ocrResizerEl) ocrResizerEl.classList.toggle('is-hidden', !next);
 
-        // Automatically switch modal between Expanded (OCR on) and Compact (OCR off)
+        // Automatically widen modal when side-by-side OCR opens (instant layout, no transition race)
         let modalSizeChanged = false;
-        if (modalCard && (persist || !userChoseModalSize)) {
+        if (modalCard) {
           const wasExpanded = isExpanded();
           if (wasExpanded !== next) {
             modalCard.classList.toggle('is-expanded', next);
-            syncExpandBtn();
             modalSizeChanged = true;
           }
         }
@@ -19526,23 +20052,24 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           setOcrAlignPads(0, 0);
         }
         if (modalSizeChanged) {
-          // Re-sync OCR typography, viewport center, line alignment, and annotations after .item-modal's 160ms transition
-          setTimeout(() => {
-            if (destroyed) return;
-            syncOcrFontSize();
-            const finishResync = () => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
               if (destroyed) return;
-              if (ocrPaneOpen && ocrSelectedLineId) {
-                const selLine = ocrLineById(ocrSelectedLineId);
-                const selEl = ocrLineEl(ocrSelectedLineId);
-                if (selLine && selEl) alignOcrTextToScanLine(selEl, selLine, true);
-              }
-              renderAnnotations();
-              repositionCharPopoverIfOpen();
-            };
-            if (vp) scrollToViewportNorm(vp, finishResync);
-            else finishResync();
-          }, 210);
+              syncOcrFontSize();
+              const finishResync = () => {
+                if (destroyed) return;
+                if (ocrPaneOpen && ocrSelectedLineId) {
+                  const selLine = ocrLineById(ocrSelectedLineId);
+                  const selEl = ocrLineEl(ocrSelectedLineId);
+                  if (selLine && selEl) alignOcrTextToScanLine(selEl, selLine, true);
+                }
+                renderAnnotations();
+                repositionCharPopoverIfOpen();
+              };
+              if (vp) scrollToViewportNorm(vp, finishResync);
+              else finishResync();
+            });
+          });
         } else if (vp) {
           scrollToViewportNorm(vp);
         }
@@ -19846,6 +20373,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           e.stopPropagation();
           if (ocrSearchInputEl.value || ocrSearchQuery) {
             clearOcrSearch({ focusInput: false });
+          } else {
+            setOcrSearchOpen(false);
           }
           ocrSearchInputEl.blur();
         }
@@ -19955,6 +20484,12 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     activeViewerControls = {
       isFullscreen: isViewerFullscreen,
       exitFullscreen,
+      getSuggestContext: getViewerSuggestContext,
+      toggleAnnotTool: (tool) => {
+        if (pdfUseNative) return false;
+        setActiveTool(tool === activeTool ? 'pan' : tool);
+        return true;
+      },
       stepPage: (delta) => {
         if (!pdfUseNative) loadPage(activeIdx + delta);
       },
@@ -19967,6 +20502,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       undoAnnotation: undoPageAnnotation,
       deleteSelectedAnnotation,
       closeTextEditorIfOpen: () => {
+        if (moreMenu && !moreMenu.classList.contains('is-hidden')) {
+          setMoreMenuOpen(false);
+          return true;
+        }
         if (textEditContext) {
           closeTextEditor();
           return true;
@@ -19977,6 +20516,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         }
         if (ocrSearchQuery) {
           clearOcrSearch({ focusInput: false });
+          return true;
+        }
+        if (ocrSearchOpen) {
+          setOcrSearchOpen(false);
           return true;
         }
         if (activeTool !== 'pan') {
@@ -20000,6 +20543,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (ocrSearchMozhi) ocrSearchMozhi.detach();
         clearTimeout(ocrSearchTimer);
         window.removeEventListener('pagehide', persistBookView);
+        document.removeEventListener('click', onDocOutsideClick);
         document.removeEventListener('selectionchange', onSelectionChange);
         if (modalScrollEl) modalScrollEl.removeEventListener('scroll', onModalScroll);
         clearTimeout(fsToastTimer);
@@ -20054,9 +20598,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             ? annotations[0].page
             : 1;
     const startIdx = Math.max(0, startPage - 1);
-    if (resumeView && resumeView.expanded === true && modalCard) {
-      modalCard.classList.add('is-expanded');
-      syncExpandBtn();
+    if (annotations.length > 0) {
+      setAnnotDrawerOpen(true);
     }
     if (hasIiif) {
       if (startIdx >= shownThumbs) {
@@ -20385,19 +20928,30 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const typeLabel = P.MEDIA_TYPE_LABELS[it.type] || it.type;
     const langLabel = P.LANGUAGE_LABELS[it.lang] || it.lang;
     elModalEyebrow.textContent = `${typeLabel} · ${langLabel}`;
+    if (elModalBarTitle) {
+      elModalBarTitle.innerHTML = formatScriptHtml(it.displayTitle);
+      elModalBarTitle.title = it.displayTitle;
+    }
     updateModalNavControls(it.id);
 
     const coverHtml = it.thumbLarge
-      ? `<a href="${escapeHtml(it.thumbLarge)}" target="_blank" rel="noopener noreferrer" title="Open full-size cover image">
+      ? `<a class="modal-cover-link" href="${escapeHtml(it.thumbLarge)}" target="_blank" rel="noopener noreferrer" title="Open full-size cover image">
            <img class="modal-cover" src="${escapeHtml(it.thumbLarge)}" alt="${escapeHtml(it.title)}" />
          </a>`
-      : `<div class="cover-box" style="border-radius:10px"><div class="cover-fallback">${formatScriptHtml(it.displayTitle)}</div></div>`;
+      : `<div class="modal-cover-fallback">${formatScriptHtml(it.displayTitle)}</div>`;
 
     const yearDisplay =
       it.year !== null
         ? it.yearEnd && it.yearEnd !== it.year
           ? `${it.year} to ${it.yearEnd} CE`
           : `${it.year} CE${it.yearInferred ? ' (inferred from title)' : ''}`
+        : 'Undated';
+
+    const yearCompact =
+      it.year !== null
+        ? it.yearEnd && it.yearEnd !== it.year
+          ? `${it.year} to ${it.yearEnd}`
+          : String(it.year)
         : 'Undated';
 
     const langBadgesHtml = it.langs
@@ -20411,7 +20965,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
 
     const pagesBadgeHtml =
       it.pageCount !== null
-        ? `<span class="badge-pages">${it.pageCount.toLocaleString()} pages</span>`
+        ? `<span class="badge-pages">${it.pageCount.toLocaleString()} pp</span>`
         : '';
 
     const altTitleSubtitle =
@@ -20438,6 +20992,16 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           )
           .join('')
       : '<span class="cell-empty">Not listed</span>';
+
+    const heroAuthorsHtml = it.authors.length
+      ? `<span class="modal-hero-dot" aria-hidden="true">·</span><span class="modal-hero-authors">${it.authors
+          .slice(0, 2)
+          .map(
+            (a) =>
+              `<button type="button" class="meta-pill-btn" data-search-term="${escapeHtml(a)}" title="Search all works by ${escapeHtml(a)}">${formatScriptHtml(a)}</button>`
+          )
+          .join('')}${it.authors.length > 2 ? `<span class="cell-empty">+${it.authors.length - 2}</span>` : ''}</span>`
+      : '';
 
     const siblings = SERIES_MAP_ALL.get(it.seriesInfo.key) || [];
     const seriesSection =
@@ -20484,11 +21048,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           (savedView && typeof savedView.ocrOpen === 'boolean'
             ? savedView.ocrOpen
             : safeReadStorage(STORAGE_KEY_OCR_PANE) !== '0'));
-      const startExpanded =
-        savedView && typeof savedView.expanded === 'boolean'
-          ? savedView.expanded
-          : willExpandForOcr;
-      openModalCard.classList.toggle('is-expanded', Boolean(startExpanded));
+      openModalCard.classList.toggle('is-expanded', Boolean(willExpandForOcr));
     }
 
     const localMetaCells = [
@@ -20503,50 +21063,64 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       .filter(Boolean)
       .join('');
 
+    const expectViewer = Boolean(it.pageCount > 0 || it.slug);
+
     elModalContent.innerHTML = `
-      <div class="modal-cover-wrap">
-        ${coverHtml}
-      </div>
-      <div class="modal-header-main">
-        <h2 class="modal-title" id="modal-heading">${formatScriptHtml(it.displayTitle)}</h2>
-        ${altTitleSubtitle}
-        <div class="modal-badges-actions-row">
-          <div class="modal-badges">
+      <div class="modal-hero-strip">
+        <div class="modal-cover-wrap">
+          ${coverHtml}
+        </div>
+        <div class="modal-header-main">
+          <h2 class="modal-title" id="modal-heading">${formatScriptHtml(it.displayTitle)}</h2>
+          ${altTitleSubtitle}
+          <div class="modal-hero-meta">
+            <span class="modal-hero-year">${escapeHtml(yearCompact)}</span>
             <span class="badge-type">${escapeHtml(typeLabel)}</span>
             ${langBadgesHtml}
             ${pagesBadgeHtml}
             ${siblings.length > 1 ? `<span class="series-count-pill">${siblings.length} in series</span>` : ''}
+            ${heroAuthorsHtml}
           </div>
-          <div class="modal-actions" id="modal-actions">
-            <a class="btn-primary-link" href="${escapeHtml(it.itemUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(it.itemUrl.replace(/^https?:\/\//, ''))}">
-              Open Book Reader ↗
-            </a>
-            <span id="modal-pdf-slot"></span>
-            <button type="button" class="btn-secondary" id="btn-copy-cite">
-              Copy Citation
+          <div class="modal-hero-actions-row">
+            <button type="button" class="btn-secondary modal-details-toggle" id="btn-modal-details" aria-expanded="false" aria-controls="modal-details-panel">
+              <span id="modal-details-toggle-label">Details &amp; writeup ▾</span>
             </button>
-            <button type="button" class="btn-secondary modal-correction-btn" id="btn-suggest-correction" title="Report a metadata or scan issue via gpura.org">
-              ✎ Suggest correction
-            </button>
+            <div class="modal-actions" id="modal-actions">
+              <a class="btn-primary-link" href="${escapeHtml(it.itemUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(it.itemUrl.replace(/^https?:\/\//, ''))}">
+                Open on gpura ↗
+              </a>
+              <span id="modal-pdf-slot"></span>
+              <button type="button" class="btn-secondary" id="btn-copy-cite">
+                Copy Citation
+              </button>
+              <button type="button" class="btn-secondary modal-correction-btn" id="btn-suggest-correction" title="Report a metadata or scan issue via gpura.org">
+                ✎ Suggest correction
+              </button>
+            </div>
           </div>
         </div>
+      </div>
 
+      <div id="modal-error-slot"></div>
+
+      <div class="modal-details-panel is-hidden" id="modal-details-panel">
         <div class="modal-meta-grid" id="modal-meta-grid">
           ${localMetaCells}
         </div>
-        <div id="modal-meta-loading" class="modal-loading-note">Loading archive metadata, viewer &amp; writeup…</div>
-        <div id="modal-error-slot"></div>
-      </div>
-
-      <div class="modal-full-span">
+        <div id="modal-meta-loading" class="modal-loading-note">Loading archive metadata &amp; writeup…</div>
         <div class="modal-notes-band" id="modal-notes-band">
           <div id="modal-abstract-slot"></div>
           <div id="modal-blog-slot"></div>
         </div>
-        <div id="modal-viewer-slot"></div>
         <div id="modal-ext-links-slot"></div>
-        ${seriesSection}
       </div>
+
+      <div id="modal-viewer-slot">${
+        expectViewer
+          ? '<div class="modal-viewer-skeleton"><span class="doc-spinner" aria-hidden="true"></span><span>Loading document viewer…</span></div>'
+          : ''
+      }</div>
+      ${seriesSection}
     `;
 
     elModalBackdrop.classList.remove('is-hidden');
@@ -20554,6 +21128,33 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     if (modalScrollEl) modalScrollEl.scrollTop = 0;
     document.body.style.overflow = 'hidden';
     bindModalInteractivePills(elModalContent);
+
+    const detailsToggleBtn = document.getElementById('btn-modal-details');
+    const detailsToggleLbl = document.getElementById('modal-details-toggle-label');
+    const detailsPanelEl = document.getElementById('modal-details-panel');
+    let detailsHasExtraNotes = false;
+    const setDetailsPanelOpen = (open) => {
+      if (!detailsPanelEl || !detailsToggleBtn) return;
+      detailsPanelEl.classList.toggle('is-hidden', !open);
+      detailsToggleBtn.classList.toggle('is-open', open);
+      detailsToggleBtn.setAttribute('aria-expanded', String(open));
+      if (detailsToggleLbl) {
+        detailsToggleLbl.innerHTML = open
+          ? 'Hide details ▴'
+          : detailsHasExtraNotes
+            ? '<span class="modal-details-dot" aria-hidden="true"></span>Details &amp; writeup ▾'
+            : 'Details &amp; writeup ▾';
+      }
+    };
+    if (detailsToggleBtn) {
+      detailsToggleBtn.addEventListener('click', () => {
+        const isOpen = detailsPanelEl && !detailsPanelEl.classList.contains('is-hidden');
+        setDetailsPanelOpen(!isOpen);
+      });
+    }
+    if (!expectViewer) {
+      setDetailsPanelOpen(true);
+    }
 
     const citeBtn = document.getElementById('btn-copy-cite');
     if (citeBtn) {
@@ -20572,7 +21173,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         if (state.modalItemId !== it.id) return;
         const wrap = elModalContent.querySelector('.modal-cover-wrap');
         if (wrap) {
-          wrap.innerHTML = `<div class="cover-box" style="border-radius:10px"><div class="cover-fallback">${formatScriptHtml(it.displayTitle)}</div></div>`;
+          wrap.innerHTML = `<div class="modal-cover-fallback">${formatScriptHtml(it.displayTitle)}</div>`;
         }
         recordRetrievalError({
           itemId: it.id,
@@ -20595,10 +21196,19 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const suggestBtn = document.getElementById('btn-suggest-correction');
     if (suggestBtn) {
       suggestBtn.addEventListener('click', () => {
-        openSuggestCorrectionDialog(it, { fromViewer: false });
+        const viewerCtx =
+          activeViewerControls && activeViewerControls.getSuggestContext
+            ? activeViewerControls.getSuggestContext()
+            : { fromViewer: false };
+        openSuggestCorrectionDialog(it, viewerCtx);
       });
     }
     updateSuggestButtonsErrorBadge(it.id);
+
+    const handleNoViewerAvailable = (viewerSlot) => {
+      if (viewerSlot) viewerSlot.innerHTML = '';
+      setDetailsPanelOpen(true);
+    };
 
     // Asynchronously load full rich metadata + direct PDF + notes (Abstract + Curator's Writeup) + zoomable viewer
     Promise.all([fetchExtendedItemDetail(it), fetchLegacyReferences(it)]).then(
@@ -20620,7 +21230,11 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           // directly from the local catalog slug and page count when available.
           if (viewerSlot && it.slug && it.pageCount > 0) {
             resolveIiifPageBases({ manifest: '' }, it.pageCount, it.slug, it.id).then((bases) => {
-              if (state.modalItemId !== it.id || !bases.length) return;
+              if (state.modalItemId !== it.id) return;
+              if (!bases.length) {
+                handleNoViewerAvailable(viewerSlot);
+                return;
+              }
               renderDocumentViewer(viewerSlot, {
                 itemId: it.id,
                 pageBases: bases,
@@ -20633,6 +21247,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               });
               updateSuggestButtonsErrorBadge(it.id);
             });
+          } else {
+            handleNoViewerAvailable(viewerSlot);
           }
           return;
         }
@@ -20646,7 +21262,14 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           }
 
           if (abstractSlot) {
-            abstractSlot.innerHTML = renderAbstractHtml(d.abstract);
+            const absHtml = renderAbstractHtml(d.abstract);
+            abstractSlot.innerHTML = absHtml;
+            if (absHtml) {
+              detailsHasExtraNotes = true;
+              if (detailsPanelEl && detailsPanelEl.classList.contains('is-hidden')) {
+                setDetailsPanelOpen(false);
+              }
+            }
           }
 
           const pdfSlot = document.getElementById('modal-pdf-slot');
@@ -20674,6 +21297,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           if (firstIiif) {
             resolveIiifPageBases(firstIiif, d.page_count || it.pageCount, it.slug, it.id).then((bases) => {
               if (state.modalItemId !== it.id) return;
+              if (!bases.length && !pdfFile) {
+                handleNoViewerAvailable(viewerSlot);
+                return;
+              }
               renderDocumentViewer(viewerSlot, {
                 itemId: it.id,
                 pageBases: bases,
@@ -20698,6 +21325,8 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
               savedView,
             });
             updateSuggestButtonsErrorBadge(it.id);
+          } else {
+            handleNoViewerAvailable(viewerSlot);
           }
           return;
         }
@@ -20739,8 +21368,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
         }
         if (abstractSlot && meta.description.length) {
           abstractSlot.innerHTML = renderAbstractHtml(meta.description.join('\n'));
+          detailsHasExtraNotes = true;
         }
         renderBlogWriteupSection(blogSlot, extLinksSlot, [...legacyRefs, ...meta.refs], it.slug, it.id);
+        handleNoViewerAvailable(viewerSlot);
       }
     );
   }
@@ -20779,7 +21410,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       : '';
     const initialDraft = hasErrors
       ? pgNum > 0 && !errorDraftSummary.includes(`Page ${pgNum}`)
-        ? `Page ${pgNum} — ${errorDraftSummary}`
+        ? `Page ${pgNum}: ${errorDraftSummary}`
         : errorDraftSummary
       : pgNum > 0
         ? `Page ${pgNum}: `
@@ -20835,7 +21466,7 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       ? `
         <div class="correction-error-callout" role="status">
           <div class="correction-error-callout-title">
-            <span>⚠ Captured retrieval ${retrievalErrors.length === 1 ? 'error' : `errors (${retrievalErrors.length})`} — included automatically</span>
+            <span>⚠ Captured retrieval ${retrievalErrors.length === 1 ? 'error' : `errors (${retrievalErrors.length})`} (included automatically)</span>
           </div>
           <ul class="correction-error-callout-list">
             ${retrievalErrors
@@ -20888,7 +21519,10 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
           <input type="checkbox" id="correction-include-api" checked />
           <span>${hasErrors ? 'Attach exact API URL, page reference &amp; retrieval error' : 'Attach exact API URL &amp; page reference'}</span>
         </label>
-        <pre class="correction-api-preview" id="correction-api-preview">${escapeHtml(apiFooterText)}</pre>
+        <details class="correction-api-details"${hasErrors ? ' open' : ''}>
+          <summary>Preview attached API &amp; page references</summary>
+          <pre class="correction-api-preview" id="correction-api-preview">${escapeHtml(apiFooterText)}</pre>
+        </details>
         <div class="correction-foot">
           <a class="correction-direct-link" href="${escapeHtml(directSuggestUrl)}" target="_blank" rel="noopener noreferrer">
             Open gpura.org directly ↗
@@ -21034,343 +21668,357 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
     const queryPill = (q, label) =>
       `<button type="button" class="guide-try-pill" data-guide-query="${escapeHtml(q)}" title="Try this query live">${formatScriptHtml(label || q)} <span class="guide-pill-go" aria-hidden="true">↗</span></button>`;
 
-    const navItems = [
-      { id: 'guide-search', num: '01', label: 'Smart Search' },
-      { id: 'guide-charts', num: '02', label: 'Interactive Charts' },
-      { id: 'guide-results', num: '03', label: 'Series & Results' },
-      { id: 'guide-viewer', num: '04', label: 'Viewer & Annotations' },
-      { id: 'guide-shortcuts', num: '05', label: 'Shortcuts & Offline' },
+    const tabs = [
+      { id: 'search', num: '01', label: 'Search & Charts' },
+      { id: 'reader', num: '02', label: 'Reader & Annotations' },
+      { id: 'shortcuts', num: '03', label: 'Shortcuts & Offline' },
     ];
 
     return `
-      <nav class="guide-nav" aria-label="Guide sections">
-        ${navItems
+      <div class="guide-tabs" role="tablist" aria-label="Guide sections">
+        ${tabs
           .map(
-            (n, i) =>
-              `<button type="button" class="guide-nav-btn${i === 0 ? ' is-active' : ''}" data-guide-target="${n.id}"><span class="guide-nav-num">${n.num}</span><span>${n.label}</span></button>`
+            (t, i) =>
+              `<button type="button" class="guide-tab-btn${i === 0 ? ' is-active' : ''}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" aria-controls="guide-panel-${t.id}" data-guide-tab="${t.id}"><span class="guide-tab-num">${t.num}</span><span>${t.label}</span></button>`
           )
           .join('')}
-      </nav>
+      </div>
       <div class="guide-body" id="guide-body">
-        <header class="guide-hero">
-          <p class="guide-hero-kicker">Interactive Reference · ${ITEMS.length.toLocaleString()} Archive Records</p>
-          <h2 class="guide-hero-title">Exploring Granthappura</h2>
-          <p class="guide-hero-lead">
-            Search Kerala’s digital archive in plain English, Malayalam, or phonetic Manglish, slice the catalog visually with interactive charts, inspect high-resolution scans up to 2000% zoom, and share annotated page permalinks. Click any example query below to run it live.
-          </p>
-        </header>
+        <!-- Tab 1: Search & Charts -->
+        <div class="guide-tab-panel" id="guide-panel-search" role="tabpanel" data-guide-panel="search">
+          <header class="guide-hero">
+            <p class="guide-hero-kicker">Interactive Reference · ${ITEMS.length.toLocaleString()} Archive Records</p>
+            <h2 class="guide-hero-title">Exploring Granthappura</h2>
+            <p class="guide-hero-lead">
+              Search Kerala’s digital archive in plain English, Malayalam, or phonetic Manglish (with optional Mozhi 2 Malayalam typing), slice the catalog visually with interactive charts, inspect high-resolution scans side by side with OCR text, and share annotated page permalinks. Click any example below to run it live.
+            </p>
+          </header>
 
-        <!-- 01. Smart Search -->
-        <section class="guide-section" id="guide-search">
-          <div class="guide-sec-head">
-            <span class="guide-sec-num">01</span>
-            <div>
-              <h3 class="guide-sec-title">Natural-Language &amp; Cross-Script Search</h3>
-              <p class="guide-sec-sub">Type naturally on every keystroke — dates, spans, page bounds, languages, collections, and authors parse instantly into editable filter chips.</p>
-            </div>
-          </div>
-
-          <figure class="guide-diagram-card">
-            <svg class="guide-svg" viewBox="0 0 640 132" role="img" aria-label="Diagram showing a plain-English query parsed into structured chips and phonetic cross-script matches">
-              <rect x="8" y="10" width="252" height="40" rx="6" class="gsvg-surface" stroke="var(--teal)" stroke-width="1.4"/>
-              <text x="22" y="34" class="gsvg-mono" font-size="11.5">books by pathmanabha before 1930</text>
-              <path d="M266 30 H298" stroke="var(--saff)" stroke-width="1.8" stroke-linecap="round"/>
-              <polygon points="304,30 296,25 296,35" fill="var(--saff)"/>
-              <rect x="310" y="14" width="66" height="32" rx="16" class="gsvg-pill-teal"/>
-              <text x="343" y="34" text-anchor="middle" class="gsvg-pill-txt">Books</text>
-              <rect x="384" y="14" width="140" height="32" rx="16" class="gsvg-pill-teal"/>
-              <text x="454" y="34" text-anchor="middle" class="gsvg-pill-txt">Author: pathmanabha</text>
-              <rect x="532" y="14" width="100" height="32" rx="16" class="gsvg-pill-saff"/>
-              <text x="582" y="34" text-anchor="middle" class="gsvg-pill-txt">Year ≤ 1929</text>
-
-              <rect x="8" y="68" width="624" height="54" rx="7" class="gsvg-tint"/>
-              <text x="22" y="88" class="gsvg-kicker" font-size="10.5">Cross-script phonetic bridge</text>
-              <rect x="22" y="95" width="94" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <text x="69" y="109" text-anchor="middle" class="gsvg-mono" font-size="10.2">pathmanabha</text>
-              <rect x="122" y="95" width="90" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <text x="167" y="109" text-anchor="middle" class="gsvg-mono" font-size="10.2">padmanabha</text>
-              <rect x="218" y="95" width="76" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <text x="256" y="109" text-anchor="middle" class="gsvg-body" font-size="10.8">പത്മനാഭ</text>
-              <path d="M302 105 H348" stroke="var(--teal)" stroke-width="1.6" stroke-dasharray="3 3"/>
-              <polygon points="354,105 346,100 346,110" fill="var(--teal)"/>
-              <rect x="360" y="92" width="260" height="25" rx="5" class="gsvg-surface" stroke="var(--saff)" stroke-width="1.3"/>
-              <text x="490" y="108" text-anchor="middle" class="gsvg-body" font-size="10.8" font-weight="600">പത്മനാഭമേനോൻ · Padmanabha Menon</text>
-            </svg>
-          </figure>
-
-          <div class="guide-grid-2">
-            <div class="guide-card">
-              <h4 class="guide-card-title">Years, Decades &amp; Relative Spans</h4>
-              <p class="guide-card-desc">Filter by exact years, centuries, decades, ranges, or durations starting from a year.</p>
-              <div class="guide-pill-list">
-                ${queryPill('books from 1896 onwards for 10 years oldest first')}
-                ${queryPill('1890s Malayalam periodicals കാലക്രമത്തിൽ')}
+          <section class="guide-section" id="guide-search">
+            <div class="guide-sec-head">
+              <span class="guide-sec-num">01</span>
+              <div>
+                <h3 class="guide-sec-title">Natural-Language, Cross-Script &amp; Mozhi 2 Search</h3>
+                <p class="guide-sec-sub">Dates, spans, page bounds, languages, collections, and authors parse into removable filter chips on every keystroke. Toggle <strong>മ Mozhi</strong> inside the search box (or inside OCR search and text annotations) to type Malayalam phonetically (e.g. <span class="guide-mono">malayaaLam → മലയാളം</span>, prefix <span class="guide-mono">\\word</span> for English).</p>
               </div>
             </div>
-            <div class="guide-card">
-              <h4 class="guide-card-title">Page Counts &amp; Length Superlatives</h4>
-              <p class="guide-card-desc">Combine page bounds with superlatives like <strong>longest</strong>, <strong>shortest</strong>, <strong>oldest</strong>, or <strong>first N</strong>.</p>
-              <div class="guide-pill-list">
-                ${queryPill('books over 300 pages before 1900 oldest first')}
-                ${queryPill('longest 10 Malayalam books before 1920')}
+
+            <figure class="guide-diagram-card">
+              <svg class="guide-svg" viewBox="0 0 640 132" role="img" aria-label="Diagram showing a plain-English query parsed into structured chips and phonetic cross-script matches">
+                <rect x="8" y="10" width="252" height="40" rx="6" class="gsvg-surface" stroke="var(--teal)" stroke-width="1.4"/>
+                <text x="22" y="34" class="gsvg-mono" font-size="11.5">books by pathmanabha before 1930</text>
+                <path d="M266 30 H298" stroke="var(--saff)" stroke-width="1.8" stroke-linecap="round"/>
+                <polygon points="304,30 296,25 296,35" fill="var(--saff)"/>
+                <rect x="310" y="14" width="66" height="32" rx="16" class="gsvg-pill-teal"/>
+                <text x="343" y="34" text-anchor="middle" class="gsvg-pill-txt">Books</text>
+                <rect x="384" y="14" width="140" height="32" rx="16" class="gsvg-pill-teal"/>
+                <text x="454" y="34" text-anchor="middle" class="gsvg-pill-txt">Author: pathmanabha</text>
+                <rect x="532" y="14" width="100" height="32" rx="16" class="gsvg-pill-saff"/>
+                <text x="582" y="34" text-anchor="middle" class="gsvg-pill-txt">Year ≤ 1929</text>
+
+                <rect x="8" y="68" width="624" height="54" rx="7" class="gsvg-tint"/>
+                <text x="22" y="88" class="gsvg-kicker" font-size="10.5">Cross-script phonetic bridge</text>
+                <rect x="22" y="95" width="94" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+                <text x="69" y="109" text-anchor="middle" class="gsvg-mono" font-size="10.2">pathmanabha</text>
+                <rect x="122" y="95" width="90" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+                <text x="167" y="109" text-anchor="middle" class="gsvg-mono" font-size="10.2">padmanabha</text>
+                <rect x="218" y="95" width="76" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+                <text x="256" y="109" text-anchor="middle" class="gsvg-body" font-size="10.8">പത്മനാഭ</text>
+                <path d="M302 105 H348" stroke="var(--teal)" stroke-width="1.6" stroke-dasharray="3 3"/>
+                <polygon points="354,105 346,100 346,110" fill="var(--teal)"/>
+                <rect x="360" y="92" width="260" height="25" rx="5" class="gsvg-surface" stroke="var(--saff)" stroke-width="1.3"/>
+                <text x="490" y="108" text-anchor="middle" class="gsvg-body" font-size="10.8" font-weight="600">പത്മനാഭമേനോൻ · Padmanabha Menon</text>
+              </svg>
+            </figure>
+
+            <div class="guide-grid-2">
+              <div class="guide-card">
+                <h4 class="guide-card-title">Years, Decades &amp; Relative Spans</h4>
+                <p class="guide-card-desc">Filter by exact years, centuries, decades, ranges, or durations starting from a year.</p>
+                <div class="guide-pill-list">
+                  ${queryPill('books from 1896 onwards for 10 years oldest first')}
+                  ${queryPill('1890s Malayalam periodicals കാലക്രമത്തിൽ')}
+                </div>
+              </div>
+              <div class="guide-card">
+                <h4 class="guide-card-title">Page Counts &amp; Length Superlatives</h4>
+                <p class="guide-card-desc">Combine page bounds with superlatives like <strong>longest</strong>, <strong>shortest</strong>, <strong>oldest</strong>, or <strong>first N</strong>.</p>
+                <div class="guide-pill-list">
+                  ${queryPill('books over 300 pages before 1900 oldest first')}
+                  ${queryPill('longest 10 Malayalam books before 1920')}
+                </div>
+              </div>
+              <div class="guide-card">
+                <h4 class="guide-card-title">Curated Collections &amp; Official Shelves</h4>
+                <p class="guide-card-desc">Query gpura.org’s curated collections and official <strong>Rare</strong> and <strong>Featured</strong> shelves directly.</p>
+                <div class="guide-pill-list">
+                  ${queryPill('rare documents oldest first')}
+                  ${queryPill('featured documents')}
+                  ${queryPill('textbooks before 1950 oldest first')}
+                  ${queryPill('film songbooks from 1950 to 1970 oldest first')}
+                </div>
+              </div>
+              <div class="guide-card">
+                <h4 class="guide-card-title">Phonetic, Bilingual &amp; Exclusions</h4>
+                <p class="guide-card-desc">Match Manglish spellings to Malayalam titles, find multilingual works, or exclude languages.</p>
+                <div class="guide-pill-list">
+                  ${queryPill('books about angaganitham oldest first', 'books about angaganitham → അങ്കഗണിതം')}
+                  ${queryPill('bilingual books before 1900 oldest first')}
+                  ${queryPill('non-Malayalam books before 1900 oldest first')}
+                </div>
               </div>
             </div>
-            <div class="guide-card">
-              <h4 class="guide-card-title">Curated Collections &amp; Official Shelves</h4>
-              <p class="guide-card-desc">Query gpura.org’s curated collections and official <strong>Rare</strong> and <strong>Featured</strong> shelves directly.</p>
-              <div class="guide-pill-list">
-                ${queryPill('rare documents oldest first')}
-                ${queryPill('featured documents')}
-                ${queryPill('textbooks before 1950 oldest first')}
-                ${queryPill('film songbooks from 1950 to 1970 oldest first')}
+          </section>
+
+          <section class="guide-section" id="guide-charts">
+            <div class="guide-sec-head">
+              <span class="guide-sec-num">02</span>
+              <div>
+                <h3 class="guide-sec-title">Interactive Charts &amp; 3-State Filtering</h3>
+                <p class="guide-sec-sub">Every chart bar, tile, and donut slice filters the archive with saffron hover brushing onto the Publication Timeline. On phones, tap <strong>Show charts</strong> to switch between charts in one compact tab view.</p>
               </div>
             </div>
-            <div class="guide-card">
-              <h4 class="guide-card-title">Phonetic, Bilingual &amp; Exclusions</h4>
-              <p class="guide-card-desc">Match Manglish spellings to Malayalam titles, find multilingual works, or exclude languages.</p>
-              <div class="guide-pill-list">
-                ${queryPill('books about angaganitham oldest first', 'books about angaganitham → അങ്കഗണിതം')}
-                ${queryPill('bilingual books before 1900 oldest first')}
-                ${queryPill('non-Malayalam books before 1900 oldest first')}
+
+            <div class="guide-tristate-row">
+              <div class="guide-tristate-step is-inc">
+                <span class="guide-tristate-badge">1st click</span>
+                <strong>Include</strong>
+                <span>Keep matching records (teal highlight)</span>
+              </div>
+              <span class="guide-tristate-arrow" aria-hidden="true">→</span>
+              <div class="guide-tristate-step is-exc">
+                <span class="guide-tristate-badge">2nd click</span>
+                <strong>Exclude</strong>
+                <span>Hide matching records (crimson strikethrough)</span>
+              </div>
+              <span class="guide-tristate-arrow" aria-hidden="true">→</span>
+              <div class="guide-tristate-step is-clr">
+                <span class="guide-tristate-badge">3rd click</span>
+                <strong>Reset</strong>
+                <span>Return item to neutral</span>
               </div>
             </div>
-          </div>
-        </section>
 
-        <!-- 02. Interactive Charts -->
-        <section class="guide-section" id="guide-charts">
-          <div class="guide-sec-head">
-            <span class="guide-sec-num">02</span>
-            <div>
-              <h3 class="guide-sec-title">Interactive Charts &amp; 3-State Filtering</h3>
-              <p class="guide-sec-sub">Every chart bar, tile, and donut slice is an interactive filter with cross-chart saffron hover brushing onto the Publication Timeline.</p>
+            <figure class="guide-diagram-card">
+              <svg class="guide-svg" viewBox="0 0 640 138" role="img" aria-label="Schematic of the Publication Timeline drag zoom, Media Types mosaic, and Languages donut chart">
+                <rect x="8" y="8" width="286" height="122" rx="7" class="gsvg-surface" stroke="var(--line-strong)"/>
+                <text x="20" y="26" class="gsvg-kicker" font-size="10.5">Publication Timeline · drag to zoom</text>
+                <rect x="108" y="34" width="92" height="62" rx="3" fill="var(--saff)" fill-opacity="0.16" stroke="var(--saff)" stroke-dasharray="3 2"/>
+                <g fill="var(--teal)">
+                  <rect x="26" y="84" width="10" height="12" rx="1" opacity="0.35"/>
+                  <rect x="42" y="78" width="10" height="18" rx="1" opacity="0.35"/>
+                  <rect x="58" y="72" width="10" height="24" rx="1" opacity="0.35"/>
+                  <rect x="74" y="68" width="10" height="28" rx="1" opacity="0.35"/>
+                  <rect x="90" y="64" width="10" height="32" rx="1" opacity="0.35"/>
+                  <rect x="114" y="54" width="10" height="42" rx="1"/>
+                  <rect x="130" y="44" width="10" height="52" rx="1"/>
+                  <rect x="146" y="40" width="10" height="56" rx="1"/>
+                  <rect x="162" y="48" width="10" height="48" rx="1"/>
+                  <rect x="178" y="52" width="10" height="44" rx="1"/>
+                  <rect x="206" y="62" width="10" height="34" rx="1" opacity="0.35"/>
+                  <rect x="222" y="66" width="10" height="30" rx="1" opacity="0.35"/>
+                  <rect x="238" y="74" width="10" height="22" rx="1" opacity="0.35"/>
+                  <rect x="254" y="80" width="10" height="16" rx="1" opacity="0.35"/>
+                </g>
+                <line x1="20" y1="98" x2="282" y2="98" stroke="var(--line-strong)"/>
+                <polygon points="48,103 52,107 48,111 44,107" fill="var(--saff)"/>
+                <polygon points="118,103 122,107 118,111 114,107" fill="var(--saff)"/>
+                <polygon points="166,103 170,107 166,111 162,107" fill="var(--saff)"/>
+                <polygon points="228,103 232,107 228,111 224,107" fill="var(--saff)"/>
+                <text x="20" y="122" class="gsvg-muted" font-size="9.5">5 clickable print milestones (1772 · 1821 · 1847 · 1889 · 1956)</text>
+
+                <rect x="306" y="8" width="158" height="122" rx="7" class="gsvg-surface" stroke="var(--line-strong)"/>
+                <text x="318" y="26" class="gsvg-kicker" font-size="10.5">Media Types ▾</text>
+                <rect x="318" y="36" width="84" height="14" rx="3" fill="var(--teal)"/>
+                <rect x="404" y="36" width="32" height="14" rx="3" fill="var(--saff)"/>
+                <rect x="438" y="36" width="14" height="14" rx="3" fill="var(--indigo)"/>
+                <rect x="318" y="60" width="64" height="24" rx="4" class="gsvg-tint" stroke="var(--teal)"/>
+                <text x="326" y="76" class="gsvg-body" font-size="10">Books</text>
+                <rect x="388" y="60" width="64" height="24" rx="4" class="gsvg-tint" stroke="var(--line-strong)"/>
+                <text x="394" y="76" class="gsvg-body" font-size="10">Periodicals</text>
+                <rect x="318" y="92" width="64" height="24" rx="4" class="gsvg-tint" stroke="var(--line-strong)"/>
+                <text x="324" y="108" class="gsvg-body" font-size="10">Manuscripts</text>
+                <rect x="388" y="92" width="64" height="24" rx="4" class="gsvg-tint" stroke="var(--line-strong)"/>
+                <text x="394" y="108" class="gsvg-body" font-size="10">More…</text>
+
+                <rect x="476" y="8" width="156" height="122" rx="7" class="gsvg-surface" stroke="var(--line-strong)"/>
+                <text x="488" y="26" class="gsvg-kicker" font-size="10.5">Languages ▾</text>
+                <circle cx="524" cy="78" r="28" fill="none" stroke="var(--teal)" stroke-width="11" stroke-dasharray="122 54"/>
+                <circle cx="524" cy="78" r="28" fill="none" stroke="var(--saff)" stroke-width="11" stroke-dasharray="36 140" stroke-dashoffset="-122"/>
+                <circle cx="524" cy="78" r="28" fill="none" stroke="var(--indigo)" stroke-width="11" stroke-dasharray="18 158" stroke-dashoffset="-158"/>
+                <text x="524" y="81" text-anchor="middle" class="gsvg-mono" font-size="10">76%</text>
+                <circle cx="570" cy="60" r="3.5" fill="var(--teal)"/><text x="579" y="63" class="gsvg-body" font-size="10">Malayalam</text>
+                <circle cx="570" cy="78" r="3.5" fill="var(--saff)"/><text x="579" y="81" class="gsvg-body" font-size="10">English</text>
+                <circle cx="570" cy="96" r="3.5" fill="var(--indigo)"/><text x="579" y="99" class="gsvg-body" font-size="10">Sanskrit</text>
+              </svg>
+            </figure>
+
+            <p class="guide-lens-row">
+              <strong>Switchable lenses:</strong>
+              <span class="guide-tag">Media Types</span>
+              <span class="guide-tag">Languages</span>
+              <span class="guide-tag">Title Scripts</span>
+              <span class="guide-tag">Collections</span>
+              <span class="guide-tag">Page Count</span>
+              <span class="guide-tag">Top Authors</span>
+              <span class="guide-tag">Top Series</span>
+              <span class="guide-tag">Top Decades</span>
+            </p>
+          </section>
+
+          <section class="guide-section" id="guide-results">
+            <div class="guide-sec-head">
+              <span class="guide-sec-num">03</span>
+              <div>
+                <h3 class="guide-sec-title">Series Coalescing, Run Strips &amp; Views</h3>
+                <p class="guide-sec-sub">Multi-issue periodicals and multi-volume sets fold into one expandable row so single books never get buried under 70 periodical issues.</p>
+              </div>
             </div>
-          </div>
 
-          <div class="guide-tristate-row">
-            <div class="guide-tristate-step is-inc">
-              <span class="guide-tristate-badge">1st click</span>
-              <strong>Include</strong>
-              <span>Keep matching records (teal highlight)</span>
+            <div class="guide-mock-series">
+              <div class="guide-mock-series-head">
+                <span><strong>▾ മലങ്കര ഇടവക പത്രിക</strong> · 78 issues (1892 to 1924)</span>
+                <span class="guide-mock-badge">Archive Coverage Strip</span>
+              </div>
+              <div class="guide-mock-strip" aria-hidden="true">
+                <span class="gms-hit">1892</span><span class="gms-hit">93</span><span class="gms-hit">94</span><span class="gms-gap">95</span><span class="gms-hit">96</span><span class="gms-hit">97</span><span class="gms-hit">98</span><span class="gms-hit">99</span><span class="gms-hit">1900</span><span class="gms-hit">01</span><span class="gms-gap">02</span><span class="gms-hit">03</span>
+              </div>
+              <p class="guide-mock-cap">Click any digitized year cell inside an expanded series to filter down to that year’s issues; dotted cells reveal digitization gaps at a glance.</p>
             </div>
-            <span class="guide-tristate-arrow" aria-hidden="true">→</span>
-            <div class="guide-tristate-step is-exc">
-              <span class="guide-tristate-badge">2nd click</span>
-              <strong>Exclude</strong>
-              <span>Hide matching records (crimson strikethrough)</span>
+
+            <div class="guide-grid-2">
+              <div class="guide-card">
+                <h4 class="guide-card-title">Title-Page Peek &amp; 1-Click Authors</h4>
+                <p class="guide-card-desc">Hover over any title text on desktop for a cover preview. Click any author name in a row or record details panel to filter all works by that author.</p>
+              </div>
+              <div class="guide-card">
+                <h4 class="guide-card-title">List, Covers &amp; Show All</h4>
+                <p class="guide-card-desc">Sort by Year, Pages, or Added date in either <strong>List</strong> or <strong>Covers</strong> view, or click <strong>Show all</strong> to stream every row for browser Find (<kbd>Ctrl/⌘+F</kbd>).</p>
+              </div>
             </div>
-            <span class="guide-tristate-arrow" aria-hidden="true">→</span>
-            <div class="guide-tristate-step is-clr">
-              <span class="guide-tristate-badge">3rd click</span>
-              <strong>Reset</strong>
-              <span>Return item to neutral</span>
+          </section>
+        </div>
+
+        <!-- Tab 2: Reader & Annotations -->
+        <div class="guide-tab-panel is-hidden" id="guide-panel-reader" role="tabpanel" data-guide-panel="reader">
+          <section class="guide-section" id="guide-viewer">
+            <div class="guide-sec-head">
+              <span class="guide-sec-num">04</span>
+              <div>
+                <h3 class="guide-sec-title">Document Viewer, Side-by-Side OCR &amp; Annotations</h3>
+                <p class="guide-sec-sub">Read scans or PDFs right above the fold inside the item modal or in Fullscreen, search OCR text across the whole book, draw cross-pane curved marks, and share ultra-short permalinks.</p>
+              </div>
             </div>
-          </div>
 
-          <figure class="guide-diagram-card">
-            <svg class="guide-svg" viewBox="0 0 640 138" role="img" aria-label="Schematic of the Publication Timeline drag zoom, Media Types mosaic, and Languages donut chart">
-              <!-- Timeline panel -->
-              <rect x="8" y="8" width="286" height="122" rx="7" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <text x="20" y="26" class="gsvg-kicker" font-size="10.5">Publication Timeline · drag to zoom</text>
-              <rect x="108" y="34" width="92" height="62" rx="3" fill="var(--saff)" fill-opacity="0.16" stroke="var(--saff)" stroke-dasharray="3 2"/>
-              <g fill="var(--teal)">
-                <rect x="26" y="84" width="10" height="12" rx="1" opacity="0.35"/>
-                <rect x="42" y="78" width="10" height="18" rx="1" opacity="0.35"/>
-                <rect x="58" y="72" width="10" height="24" rx="1" opacity="0.35"/>
-                <rect x="74" y="68" width="10" height="28" rx="1" opacity="0.35"/>
-                <rect x="90" y="64" width="10" height="32" rx="1" opacity="0.35"/>
-                <rect x="114" y="54" width="10" height="42" rx="1"/>
-                <rect x="130" y="44" width="10" height="52" rx="1"/>
-                <rect x="146" y="40" width="10" height="56" rx="1"/>
-                <rect x="162" y="48" width="10" height="48" rx="1"/>
-                <rect x="178" y="52" width="10" height="44" rx="1"/>
-                <rect x="206" y="62" width="10" height="34" rx="1" opacity="0.35"/>
-                <rect x="222" y="66" width="10" height="30" rx="1" opacity="0.35"/>
-                <rect x="238" y="74" width="10" height="22" rx="1" opacity="0.35"/>
-                <rect x="254" y="80" width="10" height="16" rx="1" opacity="0.35"/>
-              </g>
-              <line x1="20" y1="98" x2="282" y2="98" stroke="var(--line-strong)"/>
-              <polygon points="48,103 52,107 48,111 44,107" fill="var(--saff)"/>
-              <polygon points="118,103 122,107 118,111 114,107" fill="var(--saff)"/>
-              <polygon points="166,103 170,107 166,111 162,107" fill="var(--saff)"/>
-              <polygon points="228,103 232,107 228,111 224,107" fill="var(--saff)"/>
-              <text x="20" y="122" class="gsvg-muted" font-size="9.5">5 clickable print milestones (1772 · 1821 · 1847 · 1889 · 1956)</text>
+            <figure class="guide-diagram-card">
+              <svg class="guide-svg" viewBox="0 0 640 176" role="img" aria-label="Schematic of the unified viewer bar, side-by-side scan and OCR split, curved cross-pane arrow, and U+ Chars card">
+                <!-- Merged primary bar -->
+                <rect x="8" y="6" width="624" height="28" rx="5" class="gsvg-tint" stroke="var(--line-strong)"/>
+                <text x="20" y="24" class="gsvg-mono" font-size="10">‹ 32 / 162 ›</text>
+                <text x="108" y="24" class="gsvg-mono" font-size="10">− 100% + Fit</text>
+                <rect x="278" y="10" width="56" height="20" rx="4" fill="var(--teal)"/>
+                <text x="306" y="24" text-anchor="middle" fill="#fff" font-family="var(--font-body)" font-size="9.5">OCR text</text>
+                <rect x="339" y="10" width="44" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+                <text x="361" y="24" text-anchor="middle" class="gsvg-body" font-size="9.5">Find</text>
+                <rect x="388" y="10" width="62" height="20" rx="4" class="gsvg-surface" stroke="var(--saff)"/>
+                <text x="419" y="24" text-anchor="middle" class="gsvg-body" font-size="9.5">✎ Annotate</text>
+                <rect x="455" y="10" width="68" height="20" rx="4" class="gsvg-surface" stroke="var(--teal)"/>
+                <text x="489" y="24" text-anchor="middle" class="gsvg-body" font-size="9.5">🔗 Permalink</text>
+                <rect x="528" y="10" width="64" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+                <text x="560" y="24" text-anchor="middle" class="gsvg-body" font-size="9.5">⛶ Fullscreen</text>
+                <rect x="597" y="10" width="26" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
+                <text x="610" y="24" text-anchor="middle" class="gsvg-body" font-size="10">⋯</text>
 
-              <!-- Switchable Lenses panel -->
-              <rect x="306" y="8" width="158" height="122" rx="7" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <text x="318" y="26" class="gsvg-kicker" font-size="10.5">Media Types ▾</text>
-              <rect x="318" y="36" width="84" height="14" rx="3" fill="var(--teal)"/>
-              <rect x="404" y="36" width="32" height="14" rx="3" fill="var(--saff)"/>
-              <rect x="438" y="36" width="14" height="14" rx="3" fill="var(--indigo)"/>
-              <rect x="318" y="60" width="64" height="24" rx="4" class="gsvg-tint" stroke="var(--teal)"/>
-              <text x="326" y="76" class="gsvg-body" font-size="10">Books</text>
-              <rect x="388" y="60" width="64" height="24" rx="4" class="gsvg-tint" stroke="var(--line-strong)"/>
-              <text x="394" y="76" class="gsvg-body" font-size="10">Periodicals</text>
-              <rect x="318" y="92" width="64" height="24" rx="4" class="gsvg-tint" stroke="var(--line-strong)"/>
-              <text x="324" y="108" class="gsvg-body" font-size="10">Manuscripts</text>
-              <rect x="388" y="92" width="64" height="24" rx="4" class="gsvg-tint" stroke="var(--line-strong)"/>
-              <text x="394" y="108" class="gsvg-body" font-size="10">More…</text>
+                <!-- Side-by-side Scan | OCR split -->
+                <rect x="8" y="40" width="308" height="128" rx="5" class="gsvg-surface" stroke="var(--line-strong)"/>
+                <rect x="18" y="49" width="288" height="110" rx="3" fill="var(--saff)" fill-opacity="0.08" stroke="var(--line)"/>
+                <text x="30" y="64" class="gsvg-kicker" font-size="9">High-res scan (50% to 2000%)</text>
+                <text x="30" y="92" class="gsvg-body" font-size="13.5" opacity="0.86">ന്യൂട്ടൻ തൻെറ കോളേജ്</text>
+                <rect x="26" y="75" width="158" height="24" rx="3" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="1.8"/>
 
-              <!-- Donut panel -->
-              <rect x="476" y="8" width="156" height="122" rx="7" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <text x="488" y="26" class="gsvg-kicker" font-size="10.5">Languages ▾</text>
-              <circle cx="524" cy="78" r="28" fill="none" stroke="var(--teal)" stroke-width="11" stroke-dasharray="122 54"/>
-              <circle cx="524" cy="78" r="28" fill="none" stroke="var(--saff)" stroke-width="11" stroke-dasharray="36 140" stroke-dashoffset="-122"/>
-              <circle cx="524" cy="78" r="28" fill="none" stroke="var(--indigo)" stroke-width="11" stroke-dasharray="18 158" stroke-dashoffset="-158"/>
-              <text x="524" y="81" text-anchor="middle" class="gsvg-mono" font-size="10">76%</text>
-              <circle cx="570" cy="60" r="3.5" fill="var(--teal)"/><text x="579" y="63" class="gsvg-body" font-size="10">Malayalam</text>
-              <circle cx="570" cy="78" r="3.5" fill="var(--saff)"/><text x="579" y="81" class="gsvg-body" font-size="10">English</text>
-              <circle cx="570" cy="96" r="3.5" fill="var(--indigo)"/><text x="579" y="99" class="gsvg-body" font-size="10">Sanskrit</text>
-            </svg>
-          </figure>
+                <line x1="322" y1="44" x2="322" y2="164" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="4 3"/>
 
-          <p class="guide-lens-row">
-            <strong>Switchable lenses:</strong>
-            <span class="guide-tag">Media Types</span>
-            <span class="guide-tag">Languages</span>
-            <span class="guide-tag">Title Scripts</span>
-            <span class="guide-tag">Collections</span>
-            <span class="guide-tag">Page Count</span>
-            <span class="guide-tag">Top Authors</span>
-            <span class="guide-tag">Top Series</span>
-            <span class="guide-tag">Top Decades</span>
-          </p>
-        </section>
+                <rect x="328" y="40" width="304" height="128" rx="5" class="gsvg-surface" stroke="var(--line-strong)"/>
+                <text x="340" y="58" class="gsvg-kicker" font-size="9">Synchronized OCR text + Unicode inspector</text>
+                <text x="340" y="92" class="gsvg-body" font-size="13.5">ന്യൂട്ടൻ തന്റെ കോളേജ്</text>
 
-        <!-- 03. Series & Results -->
-        <section class="guide-section" id="guide-results">
-          <div class="guide-sec-head">
-            <span class="guide-sec-num">03</span>
-            <div>
-              <h3 class="guide-sec-title">Series Coalescing, Run Strips &amp; Views</h3>
-              <p class="guide-sec-sub">Multi-issue periodicals and multi-volume sets fold into one expandable row so single books never get buried under 70 periodical issues.</p>
+                <!-- Cross-pane curved arrow with mid diamond -->
+                <path d="M130 75 Q 260 36 392 78" fill="none" stroke="#d63333" stroke-width="2.2"/>
+                <polygon points="397,80 387,73 386,83" fill="#d63333"/>
+                <polygon points="260,51 265,56 260,61 255,56" fill="#d97706" stroke="#fff" stroke-width="1"/>
+
+                <!-- Pinned U+ Chars card -->
+                <rect x="342" y="106" width="248" height="52" rx="5" class="gsvg-surface" stroke="var(--teal)" stroke-width="1.3"/>
+                <text x="352" y="121" class="gsvg-body" font-size="10.5" font-weight="700">ൻെറ · 3 chars</text>
+                <text x="352" y="136" class="gsvg-mono" font-size="9.5">ൻ U+0D7B CHILLU N · ◌െ U+0D46 SIGN E</text>
+                <text x="352" y="150" class="gsvg-mono" font-size="9.5">റ U+0D31 RRA (drag or Pin to keep)</text>
+              </svg>
+            </figure>
+
+            <div class="guide-grid-2">
+              <div class="guide-card">
+                <h4 class="guide-card-title">Deep Zoom &amp; Clean Reading View</h4>
+                <p class="guide-card-desc">Record metadata and abstracts tuck cleanly behind <strong>Details &amp; writeup</strong> so pages appear immediately. Zoom from <strong>50% to 2000%</strong> via <kbd>+</kbd>/<kbd>−</kbd>, <kbd>Ctrl/⌘+Scroll</kbd>, or double-click (<span class="guide-mono">100% → 250% → 600% → 100%</span>). Toggle page thumbnails or browser PDF from the <strong>⋯</strong> menu.</p>
+              </div>
+              <div class="guide-card">
+                <h4 class="guide-card-title">Contextual Annotate Drawer &amp; Curves</h4>
+                <p class="guide-card-desc">Click <strong>✎ Annotate</strong> (or press <kbd>B</kbd>/<kbd>U</kbd>/<kbd>A</kbd>/<kbd>T</kbd>/<kbd>C</kbd>) for <strong>Box</strong>, <strong>Underline</strong>, <strong>Arrow</strong>, <strong>Text</strong>, and <strong>U+ Chars</strong> cards spanning scan, divider, and OCR text. New arrows and underlines auto-select so you can drag the amber diamond (<span class="guide-mono">◆</span>) in 2D to curve (double-click to straighten).</p>
+              </div>
+              <div class="guide-card">
+                <h4 class="guide-card-title">Side-by-Side OCR &amp; Whole-Book Find</h4>
+                <p class="guide-card-desc">For Gpura Corpus books, <strong>OCR text</strong> opens beside the scan with synchronized scrolling and a resizable split. Click <strong>Find</strong> to search across the entire book with optional <strong>മ Mozhi</strong> Malayalam typing; the thumbnail carousel filters to matching pages with hit badges. Select short OCR text for a Unicode breakdown, then drag its <strong>⋮⋮</strong> grip or click <strong>Pin</strong> to save it as a card.</p>
+              </div>
+              <div class="guide-card">
+                <h4 class="guide-card-title">Ultra-Short Permalinks &amp; Reading Memory</h4>
+                <p class="guide-card-desc">Click <strong>Permalink</strong> in modal or Fullscreen to copy a compact <span class="guide-mono">?p=…</span> link restoring the exact page, zoom, viewport center, OCR line/selection, and all marks. Closing a book remembers your exact reading position when you return.</p>
+              </div>
             </div>
-          </div>
 
-          <div class="guide-mock-series">
-            <div class="guide-mock-series-head">
-              <span><strong>▾ മലങ്കര ഇടവക പത്രിക</strong> · 78 issues (1892 to 1924)</span>
-              <span class="guide-mock-badge">Archive Coverage Strip</span>
+            <div class="guide-demo-bar">
+              <span>Want to try the viewer &amp; annotations right now?</span>
+              <div class="guide-demo-actions">
+                <button type="button" class="btn-primary-link guide-demo-btn" id="guide-open-sample">Open annotated sample page →</button>
+                <button type="button" class="btn-secondary" data-guide-query="rare documents oldest first">Explore Rare documents</button>
+              </div>
             </div>
-            <div class="guide-mock-strip" aria-hidden="true">
-              <span class="gms-hit">1892</span><span class="gms-hit">93</span><span class="gms-hit">94</span><span class="gms-gap">95</span><span class="gms-hit">96</span><span class="gms-hit">97</span><span class="gms-hit">98</span><span class="gms-hit">99</span><span class="gms-hit">1900</span><span class="gms-hit">01</span><span class="gms-gap">02</span><span class="gms-hit">03</span>
-            </div>
-            <p class="guide-mock-cap">Click any digitized year cell inside an expanded series to filter down to that year’s issues; dotted cells reveal digitization gaps at a glance.</p>
-          </div>
+          </section>
+        </div>
 
-          <div class="guide-grid-2">
-            <div class="guide-card">
-              <h4 class="guide-card-title">Title-Page Peek &amp; 1-Click Authors</h4>
-              <p class="guide-card-desc">Hover over any title on desktop for an instant cover preview. Click any author name in a row or detail drawer to filter all works by that author.</p>
+        <!-- Tab 3: Shortcuts & Offline -->
+        <div class="guide-tab-panel is-hidden" id="guide-panel-shortcuts" role="tabpanel" data-guide-panel="shortcuts">
+          <section class="guide-section" id="guide-shortcuts">
+            <div class="guide-sec-head">
+              <span class="guide-sec-num">05</span>
+              <div>
+                <h3 class="guide-sec-title">Keyboard Shortcuts, Live Sync &amp; Offline Copy</h3>
+                <p class="guide-sec-sub">Navigate records, pages, and annotations rapidly from the keyboard, or save the entire archive app as one portable file.</p>
+              </div>
             </div>
-            <div class="guide-card">
-              <h4 class="guide-card-title">Table, Cover Grid &amp; Show All</h4>
-              <p class="guide-card-desc">Sort by Year, Pages, or Added date, switch between Table and Cover Grid views, or click <strong>Show all</strong> to stream every row for browser Find (<kbd>Ctrl/⌘+F</kbd>).</p>
+
+            <div class="guide-kbd-grid">
+              <div class="guide-kbd-item"><kbd>/</kbd><span>Focus main search box</span></div>
+              <div class="guide-kbd-item"><kbd>?</kbd><span>Open or close this user guide</span></div>
+              <div class="guide-kbd-item"><kbd>B</kbd> <kbd>U</kbd> <kbd>A</kbd> <kbd>T</kbd> <kbd>C</kbd><span>Toggle Box, Underline, Arrow, Text, or U+ Chars tool</span></div>
+              <div class="guide-kbd-item"><kbd>←</kbd> <kbd>→</kbd><span>Step items in modal, or turn pages in Fullscreen</span></div>
+              <div class="guide-kbd-item"><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd><span>Zoom in, zoom out, or Fit width in Fullscreen</span></div>
+              <div class="guide-kbd-item"><kbd>Ctrl/⌘</kbd>+<kbd>Scroll</kbd><span>Pointer-anchored smooth zoom</span></div>
+              <div class="guide-kbd-item"><kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd><span>Undo last annotation on current page</span></div>
+              <div class="guide-kbd-item"><kbd>Delete</kbd><span>Remove selected annotation</span></div>
+              <div class="guide-kbd-item"><kbd>Esc</kbd><span>Unwind menu → editor → char popup → OCR search → tool → selection → fullscreen → modal</span></div>
             </div>
-          </div>
-        </section>
 
-        <!-- 04. Viewer & Annotations -->
-        <section class="guide-section" id="guide-viewer">
-          <div class="guide-sec-head">
-            <span class="guide-sec-num">04</span>
-            <div>
-              <h3 class="guide-sec-title">Document Viewer, Deep Zoom &amp; Annotations</h3>
-              <p class="guide-sec-sub">Inspect every scan or PDF right inside the item modal or in Fullscreen, mark individual words or glyphs, and share an ultra-short permalink.</p>
+            <div class="guide-offline-note">
+              <div>
+                <strong>Live sync &amp; single-file offline portability:</strong> On open, the app runs a fast incremental check against gpura.org and caches newly cataloged records locally in IndexedDB. Save the entire searchable catalog and app into one standalone HTML file that works offline on phones and desktops:
+              </div>
+              <div class="guide-offline-actions">
+                <button type="button" class="btn-primary-link guide-download-btn" id="guide-download-app">
+                  <span class="btn-label">Download offline copy</span>
+                </button>
+              </div>
             </div>
-          </div>
-
-          <figure class="guide-diagram-card">
-            <svg class="guide-svg" viewBox="0 0 640 162" role="img" aria-label="Schematic of the zoomable document viewer with Box, Underline, Arrow, and Malayalam Text annotations">
-              <!-- Toolbar -->
-              <rect x="8" y="8" width="624" height="30" rx="5" class="gsvg-tint" stroke="var(--line-strong)"/>
-              <rect x="16" y="13" width="44" height="20" rx="4" fill="var(--teal)"/>
-              <text x="38" y="27" text-anchor="middle" fill="#fff" font-family="var(--font-body)" font-size="10">Box</text>
-              <rect x="66" y="13" width="64" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <text x="98" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Underline</text>
-              <rect x="136" y="13" width="50" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <text x="161" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Arrow</text>
-              <rect x="192" y="13" width="44" height="20" rx="4" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <text x="214" y="27" text-anchor="middle" class="gsvg-body" font-size="10">Text</text>
-              <circle cx="256" cy="23" r="5" fill="#d63333"/>
-              <circle cx="271" cy="23" r="5" fill="#d97706"/>
-              <circle cx="286" cy="23" r="5" fill="#1f7a8c"/>
-              <circle cx="301" cy="23" r="5" fill="#1b2a41"/>
-              <text x="454" y="27" class="gsvg-mono" font-size="10.5">50% to 2000% zoom</text>
-              <rect x="556" y="13" width="68" height="20" rx="4" class="gsvg-surface" stroke="var(--teal)"/>
-              <text x="590" y="27" text-anchor="middle" class="gsvg-body" font-size="10">🔗 ?p=…</text>
-
-              <!-- Simulated manuscript scan -->
-              <rect x="8" y="44" width="624" height="110" rx="5" class="gsvg-surface" stroke="var(--line-strong)"/>
-              <rect x="24" y="54" width="592" height="90" rx="3" fill="var(--saff)" fill-opacity="0.08" stroke="var(--line)"/>
-              <text x="48" y="84" class="gsvg-body" font-size="14.5" opacity="0.86">മഹാരാജാവിൻ്റെ ചരിത്രം (1902)</text>
-              <text x="48" y="118" class="gsvg-body" font-size="13" opacity="0.72">ഗുണനപ്പട്ടികകൾ അക്ഷരരൂപത്തിൽ</text>
-
-              <!-- Sample constant-width marks -->
-              <rect x="44" y="65" width="132" height="27" rx="3" fill="rgba(214,51,51,0.12)" stroke="#d63333" stroke-width="2.2"/>
-              <circle cx="44" cy="65" r="3.5" fill="#faf7f2" stroke="#1f7a8c" stroke-width="1.4"/>
-              <circle cx="176" cy="92" r="3.5" fill="#faf7f2" stroke="#1f7a8c" stroke-width="1.4"/>
-              <line x1="48" y1="126" x2="294" y2="126" stroke="#1f7a8c" stroke-width="2.5" stroke-linecap="round"/>
-              <line x1="364" y1="104" x2="262" y2="82" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/>
-              <polygon points="256,80 268,78 265,88" fill="#d97706"/>
-              <rect x="368" y="92" width="224" height="28" rx="4" class="gsvg-surface" stroke="var(--teal)" stroke-width="1.5"/>
-              <text x="380" y="110" class="gsvg-body" font-size="11.5" font-weight="600">Stacked ൻ്റ (constant pixel width)</text>
-            </svg>
-          </figure>
-
-          <div class="guide-grid-2">
-            <div class="guide-card">
-              <h4 class="guide-card-title">Deep Zoom &amp; Smooth Page Turns</h4>
-              <p class="guide-card-desc">Zoom from <strong>50% to 2000%</strong> via <kbd>+</kbd>/<kbd>−</kbd>, pointer-anchored <kbd>Ctrl/⌘+Scroll</kbd>, or double-click (<span class="guide-mono">100% → 250% → 600% → 100%</span>). Scans auto-sharpen to full native IIIF resolution at 300%+, while new pages preload off-screen without jumping to the top.</p>
-            </div>
-            <div class="guide-card">
-              <h4 class="guide-card-title">Precision Annotations (Constant Width)</h4>
-              <p class="guide-card-desc">Toggle <strong>Box</strong>, <strong>Underline</strong> (auto-horizontal; hold <kbd>Shift</kbd> for angled), <strong>Arrow</strong>, <strong>Text</strong>, or <strong>U+ Chars</strong> (Unicode codepoint &amp; short-name card) on to annotate the scan, OCR text, or across both, and click again (or press <kbd>Esc</kbd>) to turn off. Click any mark in any mode to move, resize, pull the middle diamond on arrows or lines to curve (double-click to straighten), edit, recolor, or delete.</p>
-            </div>
-            <div class="guide-card">
-              <h4 class="guide-card-title">Ultra-Short Permalinks</h4>
-              <p class="guide-card-desc">Click <strong>Permalink</strong> in either the modal or Fullscreen header to copy a compact <span class="guide-mono">?p=…</span> link restoring the exact page, zoom level, viewport center, fullscreen mode, and all annotations.</p>
-            </div>
-            <div class="guide-card">
-              <h4 class="guide-card-title">Curator Notes, OCR Text &amp; Corrections</h4>
-              <p class="guide-card-desc">Abstracts and linked curator blog writeups appear together right above the viewer. For books covered by the Gpura Corpus, <strong>OCR text</strong> opens in expanded view beside the scan with scan-matched text size, resizable divider, Box/Underline/Arrow/Text annotations (shared via Permalink), and a Unicode character inspector when selecting short OCR text. Closing a book remembers your exact page and view position when you return.</p>
-            </div>
-          </div>
-
-          <div class="guide-demo-bar">
-            <span>Want to try the viewer &amp; annotations right now?</span>
-            <div class="guide-demo-actions">
-              <button type="button" class="btn-primary-link guide-demo-btn" id="guide-open-sample">Open annotated sample page →</button>
-              <button type="button" class="btn-secondary" data-guide-query="rare documents oldest first">Explore Rare documents</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- 05. Shortcuts & Offline -->
-        <section class="guide-section" id="guide-shortcuts">
-          <div class="guide-sec-head">
-            <span class="guide-sec-num">05</span>
-            <div>
-              <h3 class="guide-sec-title">Keyboard Shortcuts, Sync &amp; Offline Copy</h3>
-              <p class="guide-sec-sub">Navigate records, pages, and annotations rapidly from the keyboard, or save the entire app as one portable file.</p>
-            </div>
-          </div>
-
-          <div class="guide-kbd-grid">
-            <div class="guide-kbd-item"><kbd>/</kbd><span>Focus search box</span></div>
-            <div class="guide-kbd-item"><kbd>?</kbd><span>Open or close this user guide</span></div>
-            <div class="guide-kbd-item"><kbd>←</kbd> <kbd>→</kbd><span>Step items in modal, or turn pages in Fullscreen</span></div>
-            <div class="guide-kbd-item"><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd><span>Zoom in, zoom out, or Fit width in Fullscreen</span></div>
-            <div class="guide-kbd-item"><kbd>Ctrl/⌘</kbd>+<kbd>Scroll</kbd><span>Pointer-anchored smooth zoom</span></div>
-            <div class="guide-kbd-item"><kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd><span>Undo last annotation on current page</span></div>
-            <div class="guide-kbd-item"><kbd>Delete</kbd><span>Remove selected annotation</span></div>
-            <div class="guide-kbd-item"><kbd>Esc</kbd><span>Close text editor → exit Fullscreen → close modal</span></div>
-          </div>
-
-          <div class="guide-offline-note">
-            <strong>Live sync &amp; single-file offline portability:</strong> On open, the app performs a fast 1-request incremental check against gpura.org and caches newly cataloged records locally in IndexedDB. Click <strong>Download offline copy</strong> in the footer anytime to save the entire searchable catalog and app into a single standalone HTML file.
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
     `;
   }
@@ -21383,33 +22031,30 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
       guideRendered = true;
 
       const bodyEl = elGuideShell.querySelector('#guide-body');
-      const navBtns = [...elGuideShell.querySelectorAll('.guide-nav-btn')];
-      const sections = [...elGuideShell.querySelectorAll('.guide-section')];
+      const tabBtns = [...elGuideShell.querySelectorAll('.guide-tab-btn')];
+      const panels = [...elGuideShell.querySelectorAll('.guide-tab-panel')];
 
-      navBtns.forEach((btn) => {
+      const activateGuideTab = (tabId) => {
+        tabBtns.forEach((b) => {
+          const active = b.dataset.guideTab === tabId;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('is-hidden', p.dataset.guidePanel !== tabId);
+        });
+        if (bodyEl) bodyEl.scrollTop = 0;
+      };
+
+      tabBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const target = elGuideShell.querySelector(`#${btn.dataset.guideTarget}`);
-          if (target && bodyEl) {
-            bodyEl.scrollTo({ top: Math.max(0, target.offsetTop - 16), behavior: 'smooth' });
-          }
+          activateGuideTab(btn.dataset.guideTab || 'search');
         });
       });
 
-      if (bodyEl && sections.length) {
-        bodyEl.addEventListener(
-          'scroll',
-          () => {
-            const scrollY = bodyEl.scrollTop + 48;
-            let activeId = sections[0].id;
-            for (let i = 0; i < sections.length; i++) {
-              if (sections[i].offsetTop <= scrollY) activeId = sections[i].id;
-            }
-            navBtns.forEach((b) => {
-              b.classList.toggle('is-active', b.dataset.guideTarget === activeId);
-            });
-          },
-          { passive: true }
-        );
+      const guideDlBtn = elGuideShell.querySelector('#guide-download-app');
+      if (guideDlBtn) {
+        guideDlBtn.addEventListener('click', () => downloadSingleFileApp(guideDlBtn));
       }
 
       elGuideShell.addEventListener('click', (e) => {
@@ -22208,6 +22853,17 @@ window.GPURA_CATALOG = {"syncedAt":"2026-11-22","latestAdded":"2026-11-21","tota
             if (
               activeViewerControls.deleteSelectedAnnotation &&
               activeViewerControls.deleteSelectedAnnotation()
+            ) {
+              e.preventDefault();
+              return;
+            }
+          }
+          if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+            const k = e.key.toLowerCase();
+            if (
+              (k === 'b' || k === 'u' || k === 'a' || k === 't' || k === 'c') &&
+              activeViewerControls.toggleAnnotTool &&
+              activeViewerControls.toggleAnnotTool(k)
             ) {
               e.preventDefault();
               return;
